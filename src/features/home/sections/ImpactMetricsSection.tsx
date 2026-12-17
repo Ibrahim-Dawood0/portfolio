@@ -3,19 +3,20 @@
 import React from "react";
 import { useTranslation } from "@/context/LanguageContext";
 
-/** 8-point starburst divider matching the portfolio warm-gold visual accent. */
-function StarburstDivider() {
+/** Architectural hollow diamond with core dot divider in warm gold. */
+function DiamondDivider() {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="w-4 h-4 sm:w-5 sm:h-5 text-[#E58A2B] shrink-0"
+      className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E58A2B] shrink-0"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
     >
-      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+      <path d="M12 2.5L21.5 12L12 21.5L2.5 12Z" />
+      <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -43,7 +44,7 @@ export const ImpactMetricsSection = () => {
           <span className="px-6 sm:px-9 font-display text-sm sm:text-base md:text-lg font-bold tracking-wide text-gray-100 whitespace-nowrap">
             {label}
           </span>
-          <StarburstDivider />
+          <DiamondDivider />
         </div>
       ))}
     </div>

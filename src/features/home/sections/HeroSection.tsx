@@ -108,7 +108,7 @@ export const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Center Column (4 cols): Portrait + Textured Studio Arch Backdrop + Dual-Pill CTA */}
+        {/* Center Column (4 cols): Portrait inside Studio Arch + Dual-Pill CTA */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -116,42 +116,39 @@ export const HeroSection = () => {
           className="order-1 lg:order-2 lg:col-span-4 relative flex justify-center items-end"
         >
           <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[410px] h-[370px] sm:h-[430px] lg:h-[460px] flex items-end justify-center">
-            {/* Architectural Textured Studio Backdrop Arch */}
+            {/* Ambient Gold Halo behind Arch */}
             <div
               aria-hidden="true"
-              className="absolute bottom-0 w-[300px] sm:w-[350px] lg:w-[380px] h-[340px] sm:h-[400px] lg:h-[430px] rounded-t-full overflow-hidden border-t border-x border-[#E58A2B]/35 bg-[#191C26] shadow-[0_0_80px_rgba(229,138,43,0.12)]"
-            >
-              {/* Warm Studio Spotlight Behind Head & Shoulders */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 34%, rgba(229,138,43,0.28) 0%, rgba(229,138,43,0.08) 42%, rgba(16,18,24,0.95) 82%)",
-                }}
-              />
-              {/* Subtle Architectural Diagonal Studio Bands (Reference-Inspired) */}
-              <div
-                className="absolute inset-0 opacity-60"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(-16deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 18px, transparent 18px, transparent 42px)",
-                }}
-              />
-              {/* Bottom Seamless Fade */}
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0C0E]/80 to-transparent" />
-            </div>
+              className="absolute bottom-4 w-[280px] sm:w-[330px] lg:w-[360px] h-[320px] sm:h-[380px] lg:h-[410px] rounded-t-full bg-[#E58A2B]/12 blur-3xl pointer-events-none"
+            />
 
-            {/* Cutout Portrait */}
-            <div className="relative z-10 w-[300px] sm:w-[345px] lg:w-[375px] h-[365px] sm:h-[420px] lg:h-[450px]">
+            {/* Architectural Portrait Frame preserving Original Studio Backdrop */}
+            <div className="relative z-10 w-[300px] sm:w-[350px] lg:w-[380px] h-[350px] sm:h-[410px] lg:h-[440px] rounded-t-full overflow-hidden border-t border-x border-[#E58A2B]/40 bg-[#15171E] shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
               <Image
-                src="/assets/images/me1-cutout.png"
+                src="/assets/images/me1.jpeg"
                 alt={personalInfo.name}
                 fill
-                sizes="(max-width: 640px) 300px, (max-width: 1024px) 345px, 375px"
+                sizes="(max-width: 640px) 300px, (max-width: 1024px) 350px, 380px"
                 priority
                 fetchPriority="high"
-                quality={90}
-                className="object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,0,0,0.9)]"
+                quality={92}
+                className="object-cover object-[50%_14%] scale-[1.04] contrast-[1.03]"
+              />
+
+              {/* Subtle Dark Studio Edge Vignette for Seamless #0B0C0E Integration */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 36%, transparent 48%, rgba(11,12,14,0.62) 100%)",
+                }}
+              />
+
+              {/* Seamless Bottom Fade into CTA Dock & Marquee */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/65 to-transparent pointer-events-none"
               />
             </div>
 
