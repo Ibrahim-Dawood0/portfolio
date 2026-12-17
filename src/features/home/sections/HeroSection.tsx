@@ -10,7 +10,7 @@ import { useTranslation } from "@/context/LanguageContext";
 
 /**
  * Editorial Centered Typographic Hero featuring a prominent cutout portrait
- * inside a warm top-lit arch, flanked by vertically balanced proof & stack blocks.
+ * framed inside a textured studio-lit arch, flanked by balanced proof & stack blocks.
  */
 export const HeroSection = () => {
   const { t } = useTranslation();
@@ -24,20 +24,21 @@ export const HeroSection = () => {
   const stackChips = [
     { label: "Flutter", variant: "dark" as const },
     { label: "Desktop POS", variant: "accent" as const },
-    { label: "Clean Arch", variant: "dark" as const },
+    { label: "Next.js 16", variant: "dark" as const },
     { label: "Python RAG", variant: "outline" as const },
     { label: ".NET Core", variant: "dark" as const },
+    { label: "Clean Arch", variant: "dark" as const },
   ];
 
   return (
     <section
       id="hero"
-      className="relative pt-20 sm:pt-24 md:pt-26 pb-0 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative pt-20 sm:pt-24 pb-0 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 overflow-hidden"
     >
       {/* Subtle Ambient Warm Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-14 mx-auto w-[340px] sm:w-[500px] h-[340px] sm:h-[500px] rounded-full bg-[#E58A2B]/10 blur-[110px]"
+        className="pointer-events-none absolute inset-x-0 top-12 mx-auto w-[340px] sm:w-[520px] h-[340px] sm:h-[520px] rounded-full bg-[#E58A2B]/10 blur-[120px]"
       />
 
       {/* Top Centered Eyebrow & Editorial Serif Headline */}
@@ -79,8 +80,8 @@ export const HeroSection = () => {
         </motion.p>
       </div>
 
-      {/* Main 12-Col Editorial Stage: Left Proof | Center Portrait & CTA | Right Quote & Stack */}
-      <div className="relative z-10 mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-6">
+      {/* Main 12-Col Editorial Stage */}
+      <div className="relative z-10 mt-5 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-6">
         {/* Left/Start Column (4 cols): Vertically Centered Pitch & Flagship Roles */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -107,22 +108,41 @@ export const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Center Column (4 cols): Scaled Cutout Portrait + Top-Lit Arch + Dual-Pill CTA */}
+        {/* Center Column (4 cols): Portrait + Textured Studio Arch Backdrop + Dual-Pill CTA */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="order-1 lg:order-2 lg:col-span-4 relative flex justify-center items-end"
         >
-          <div className="relative w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[400px] h-[360px] sm:h-[420px] lg:h-[450px] flex items-end justify-center">
-            {/* Top-Lit Architectural Arch Backdrop */}
+          <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[410px] h-[370px] sm:h-[430px] lg:h-[460px] flex items-end justify-center">
+            {/* Architectural Textured Studio Backdrop Arch */}
             <div
               aria-hidden="true"
-              className="absolute bottom-0 w-[290px] sm:w-[335px] lg:w-[360px] h-[300px] sm:h-[360px] lg:h-[385px] rounded-t-full bg-[radial-gradient(ellipse_at_top,rgba(229,138,43,0.18),rgba(21,23,30,0.96)_62%)] border-t border-x border-[#E58A2B]/25 shadow-2xl"
-            />
+              className="absolute bottom-0 w-[300px] sm:w-[350px] lg:w-[380px] h-[340px] sm:h-[400px] lg:h-[430px] rounded-t-full overflow-hidden border-t border-x border-[#E58A2B]/35 bg-[#191C26] shadow-[0_0_80px_rgba(229,138,43,0.12)]"
+            >
+              {/* Warm Studio Spotlight Behind Head & Shoulders */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 34%, rgba(229,138,43,0.28) 0%, rgba(229,138,43,0.08) 42%, rgba(16,18,24,0.95) 82%)",
+                }}
+              />
+              {/* Subtle Architectural Diagonal Studio Bands (Reference-Inspired) */}
+              <div
+                className="absolute inset-0 opacity-60"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(-16deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 18px, transparent 18px, transparent 42px)",
+                }}
+              />
+              {/* Bottom Seamless Fade */}
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0C0E]/80 to-transparent" />
+            </div>
 
             {/* Cutout Portrait */}
-            <div className="relative z-10 w-[300px] sm:w-[345px] lg:w-[375px] h-[360px] sm:h-[420px] lg:h-[450px]">
+            <div className="relative z-10 w-[300px] sm:w-[345px] lg:w-[375px] h-[365px] sm:h-[420px] lg:h-[450px]">
               <Image
                 src="/assets/images/me1-cutout.png"
                 alt={personalInfo.name}
@@ -131,11 +151,11 @@ export const HeroSection = () => {
                 priority
                 fetchPriority="high"
                 quality={90}
-                className="object-contain object-bottom drop-shadow-[0_16px_36px_rgba(0,0,0,0.9)]"
+                className="object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,0,0,0.9)]"
               />
             </div>
 
-            {/* Unified Floating Dual-Pill CTA Bar (Proportioned inside Arch) */}
+            {/* Unified Floating Dual-Pill CTA Bar */}
             <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center p-1 rounded-full bg-[#0B0C0E]/95 border border-white/15 shadow-2xl shadow-black/90 whitespace-nowrap max-w-[92vw]">
               <Link
                 href="/contact"
@@ -156,17 +176,17 @@ export const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Right/End Column (4 cols): Vertically Centered Quote & Stack Pills */}
+        {/* Right/End Column (4 cols): Vertically Centered Quote & Balanced 6-Chip Stack */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2 }}
           className="order-3 lg:order-3 lg:col-span-4 lg:self-center pb-8 lg:pb-10 space-y-4 text-center lg:text-end"
         >
-          <div className="space-y-1 max-w-xs mx-auto lg:mx-0 lg:ms-auto">
+          <div className="space-y-1.5 max-w-xs mx-auto lg:mx-0 lg:ms-auto">
             <span
               aria-hidden="true"
-              className="block font-display text-3xl leading-none text-[#E58A2B]"
+              className="block font-display text-4xl leading-none text-[#E58A2B]"
             >
               “
             </span>
@@ -175,7 +195,7 @@ export const HeroSection = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center lg:justify-end gap-2 font-mono text-[11px] max-w-sm mx-auto lg:mx-0 lg:ms-auto">
+          <div className="flex flex-wrap justify-center lg:justify-end gap-2 font-mono text-[11px] max-w-[330px] mx-auto lg:mx-0 lg:ms-auto">
             {stackChips.map((chip) => (
               <span
                 key={chip.label}
