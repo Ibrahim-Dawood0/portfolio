@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectModel } from "@/data/portfolioData";
-import { ArrowUpRight, Eye, Sparkles } from "lucide-react";
+import { ArrowUpRight, Eye, Layers } from "lucide-react";
 import { Github } from "@/components/icons/SocialIcons";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { useTranslation } from "@/context/LanguageContext";
@@ -22,19 +22,47 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const { t } = useTranslation();
 
+  const mediaSrc = project.mockupUrl || project.imageUrl;
+
   return (
     <TiltCard className="h-full">
       <div className="group relative flex flex-col h-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#15171E] hover:border-[#E58A2B]/60 transition-all duration-500 hover:-translate-y-1 shadow-2xl shadow-black/80">
-        {/* Card Media Banner */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0C10]">
-          <Image
-            src={project.mockupUrl || project.imageUrl}
-            alt={project.name}
-            fill
-            sizes="(max-width: 640px) 360px, (max-width: 1024px) 360px, 360px"
-            quality={65}
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-          />
+        {/* Card Media Banner or Architectural Blueprint Fallback */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0C0E]">
+          {mediaSrc ? (
+            <Image
+              src={mediaSrc}
+              alt={project.name}
+              fill
+              sizes="(max-width: 640px) 360px, (max-width: 1024px) 360px, 360px"
+              quality={65}
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          ) : (
+            <div className="absolute inset-0 p-5 flex flex-col justify-end bg-[radial-gradient(circle_at_top_right,rgba(229,138,43,0.18),transparent_60%),linear-gradient(135deg,#0B0C0E_0%,#15171E_100%)]">
+              <div className="space-y-2 relative z-10">
+                {project.roleBadge && (
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E58A2B]">
+                    {project.roleBadge}
+                  </p>
+                )}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {project.architectureFlow.slice(0, 3).map((node, i) => (
+                    <span
+                      key={node}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[9px] text-gray-300"
+                    >
+                      <Layers className="w-2.5 h-2.5 text-[#E58A2B]" />
+                      <span>{node}</span>
+                      {i < Math.min(project.architectureFlow.length, 3) - 1 && (
+                        <span className="text-[#E58A2B] opacity-70 ml-0.5">→</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#15171E] via-[#15171E]/20 to-transparent opacity-85" />
 
           {/* Top Badges Bar */}
@@ -104,12 +132,25 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <div className="flex items-center gap-2.5">
                 <button
                   onClick={() => onQuickView(project)}
-                  className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-[11px]"
+                  className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-[11px] cursor-pointer"
                   aria-label="Quick View Modal"
                 >
                   <Eye className="w-3.5 h-3.5 text-[#E58A2B]" />
                   <span>Quick View</span>
                 </button>
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#E58A2B] hover:text-[#F5A642] transition-colors p-1"
+                    aria-label="Live Website"
+                    title="Live Website"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
 
                 <a
                   href={project.githubUrl}

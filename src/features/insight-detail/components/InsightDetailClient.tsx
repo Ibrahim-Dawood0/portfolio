@@ -27,7 +27,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
         {/* Navigation Breadcrumbs */}
         <div className="flex items-center justify-between">
           <Link
-            href="/insights"
+            href="/blog"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] font-mono text-xs font-semibold transition-all group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#E58A2B] rtl:rotate-180" />
@@ -124,7 +124,7 @@ class GetUserProfileUseCase {
             </div>
 
             <Link
-              href="/insights"
+              href="/blog"
               className="text-xs font-mono font-bold text-[#E58A2B] hover:underline"
             >
               {t("insightDetail.moreArticles")}

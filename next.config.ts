@@ -12,6 +12,20 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "swiper"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/insights",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/insights/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

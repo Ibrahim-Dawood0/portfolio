@@ -3,14 +3,15 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { DeveloperTerminalModal } from "@/components/shared/DeveloperTerminalModal";
 import { ProjectsSection } from "@/features/work/sections/ProjectsSection";
-import { ProcessWorkflowSection } from "@/features/home/sections/ProcessWorkflowSection";
-import { ContactSection } from "@/components/shared/ContactSection";
+import { EngineeringEdgeSection } from "@/features/home/sections/EngineeringEdgeSection";
 import { Footer } from "@/components/shared/Footer";
 
 export const metadata = {
   title: "Selected Case Studies & Work · Ibrahim Nasser",
-  description: "Enterprise mobile, desktop, and cross-platform applications built with Flutter, Clean Architecture, and SOLID principles.",
+  description:
+    "Enterprise mobile, desktop, and cross-platform applications built with Flutter, Clean Architecture, and SOLID principles.",
 };
 
 export default function WorkPage() {
@@ -19,11 +20,11 @@ export default function WorkPage() {
       <CustomCursor />
       <Navbar />
       <RightSectionNav />
-      <div className="pt-16">
+      <main className="pt-16">
         <ProjectsSection />
-        <ProcessWorkflowSection />
-        <ContactSection />
-      </div>
+        <EngineeringEdgeSection />
+      </main>
+      <DeveloperTerminalModal />
       <Footer />
     </AuroraBackground>
   );

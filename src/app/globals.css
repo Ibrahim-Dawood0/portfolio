@@ -33,7 +33,7 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -62,7 +62,8 @@ body {
 [dir="rtl"] .text-base { font-size: 1.0625rem !important; } /* 17px */
 
 .font-display {
-  font-family: var(--font-display), 'Fraunces', serif;
+  font-family: var(--font-display), 'Fraunces', Georgia, serif;
+  font-variation-settings: "opsz" 72;
 }
 
 .font-sans {
@@ -110,4 +111,36 @@ body {
 
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Infinite Horizontal Capability Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }

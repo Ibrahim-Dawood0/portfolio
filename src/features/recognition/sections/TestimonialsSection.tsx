@@ -2,182 +2,212 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { recommendations, RecommendationModel } from "@/data/portfolioData";
-import { Sparkles, X, CheckCircle2, ArrowUpRight, Quote } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+} from "lucide-react";
+import { recommendations } from "@/data/portfolioData";
 import { Linkedin } from "@/components/icons/SocialIcons";
-import { TiltCard } from "@/components/ui/TiltCard";
 import { useTranslation } from "@/context/LanguageContext";
+import { en } from "@/i18n/locales/en";
+import { ar } from "@/i18n/locales/ar";
 
+/**
+ * Editorial Endorsement Stage pairing a selectable peer-author rail
+ * with an un-truncated quote stage, endorsed highlights, and LinkedIn verification.
+ */
 export const TestimonialsSection = () => {
-  const { t } = useTranslation();
-  const [activeRecommendation, setActiveRecommendation] =
-    useState<RecommendationModel | null>(null);
+  const { locale, t } = useTranslation();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const current = recommendations[activeIndex];
+  const dict = locale === "ar" ? ar : en;
+  const itemCopy =
+    dict.testimonials.items[current.id as keyof typeof dict.testimonials.items];
+
+  const handlePrev = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + recommendations.length) % recommendations.length
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % recommendations.length);
+  };
 
   return (
-    <section id="testimonials" className="py-24 md:py-32 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
-      {/* Section Header */}
-      <div className="space-y-4 mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-          <span className="text-[#94A3B8] font-mono font-bold">// 07</span>
-          <span className="text-white/20">|</span>
-          <span>{t("testimonials.badge")}</span>
+    <section
+      id="testimonials"
+      className="py-14 sm:py-20 md:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+    >
+      {/* Header Row */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+        <div className="max-w-3xl space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+            <span className="text-[#94A3B8] font-mono font-bold">{"// 04"}</span>
+            <span className="text-white/20">|</span>
+            <span>{t("testimonials.badge")}</span>
+          </div>
+
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            {t("testimonials.title")}
+          </h2>
+
+          <p className="text-gray-300 text-sm sm:text-base md:text-lg font-light leading-relaxed">
+            {t("testimonials.subtitle")}
+          </p>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-          {t("testimonials.title")}
-        </h2>
-
-        <p className="max-w-2xl text-gray-300 text-base font-light leading-relaxed">
-          {t("testimonials.subtitle")}
-        </p>
+        {/* Prev / Next Controls */}
+        <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous recommendation"
+            className="p-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
+          </button>
+          <span className="font-mono text-xs text-gray-400 px-2 tabular-nums">
+            0{activeIndex + 1} / 0{recommendations.length}
+          </span>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next recommendation"
+            className="p-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+          </button>
+        </div>
       </div>
 
-      {/* Grid of Recommendations */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {recommendations.map((rec, idx) => {
-          const textToShow = t(`testimonials.items.${rec.id}.text`);
-          const headlineToShow = t(`testimonials.items.${rec.id}.headline`);
+      {/* Editorial Split Stage: 4-Col Author Rail + 8-Col Full Quote Spotlight */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Author Selector Rail */}
+        <div className="lg:col-span-4 space-y-2.5">
+          {recommendations.map((rec, idx) => {
+            const isSelected = idx === activeIndex;
+            const recHeadline = t(`testimonials.items.${rec.id}.headline`);
 
-          return (
-            <motion.div
-              key={rec.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-            >
-              <TiltCard className="h-full">
-                <div
-                  onClick={() => setActiveRecommendation(rec)}
-                  className="relative cursor-pointer p-8 rounded-3xl bg-[#15171E]/90 border border-white/10 hover:border-[#E58A2B]/60 transition-all duration-500 flex flex-col justify-between h-full group shadow-2xl space-y-6 hover:-translate-y-1.5 hover:shadow-[0_0_35px_rgba(229,138,43,0.15)] backdrop-blur-xl overflow-hidden"
-                >
-                  {/* Subtle Background Quote Mark Watermark */}
-                  <Quote className="absolute -bottom-6 -right-6 rtl:-right-auto rtl:-left-6 w-32 h-32 text-white/[0.03] group-hover:text-[#E58A2B]/[0.08] transition-colors pointer-events-none" />
-
-                  <div className="space-y-4 relative z-10">
-                    {/* Top Badge Bar & Avatar Initials */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-[#E58A2B]/10 border border-[#E58A2B]/30 flex items-center justify-center font-mono font-bold text-xs text-[#E58A2B] group-hover:bg-[#E58A2B] group-hover:text-black transition-all">
-                          {rec.avatarInitials || "LI"}
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0077B5]/15 border border-[#0077B5]/30 text-[#0077B5] font-mono text-[10px] font-bold uppercase tracking-wider">
-                          <Linkedin className="w-3 h-3 fill-current" />
-                          <span>{t("testimonials.linkedinVerified")}</span>
-                        </span>
-                      </div>
-
-                      <span className="font-mono text-[11px] text-gray-400">
-                        {rec.date}
-                      </span>
-                    </div>
-
-                    {/* Recommendation Text Preview */}
-                    <p className="text-gray-300 text-sm font-light leading-relaxed italic line-clamp-5 pt-2">
-                      &quot;{textToShow}&quot;
-                    </p>
-                  </div>
-
-                  {/* Card Footer Author Meta */}
-                  <div className="pt-4 border-t border-white/10 space-y-3 relative z-10">
-                    <div className="flex items-center justify-between">
-                      <div className="min-w-0 pr-2 rtl:pr-0 rtl:pl-2">
-                        <h3 className="font-display text-lg font-bold text-white group-hover:text-[#E58A2B] transition-colors truncate">
-                          {rec.name}
-                        </h3>
-                        <p className="text-xs font-mono text-gray-400 truncate mt-0.5">
-                          {headlineToShow}
-                        </p>
-                      </div>
-
-                      <div className="p-2 rounded-full bg-white/5 group-hover:bg-[#E58A2B] text-gray-400 group-hover:text-black transition-all shrink-0">
-                        <ArrowUpRight className="w-4 h-4 rtl:rotate-180" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
-          );
-        })}
-      </div>
-
-      {/* Full Recommendation Modal */}
-      <AnimatePresence>
-        {activeRecommendation && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#15171E] border border-[#E58A2B]/40 rounded-3xl p-6 sm:p-10 text-white shadow-2xl space-y-6"
-            >
+            return (
               <button
-                onClick={() => setActiveRecommendation(null)}
-                className="absolute top-4 right-4 rtl:right-auto rtl:left-4 p-2.5 rounded-full bg-white/10 hover:bg-[#E58A2B] hover:text-black text-gray-300 transition-colors z-10"
+                key={rec.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`w-full text-start p-4 rounded-2xl border transition-all duration-300 flex items-center gap-3.5 cursor-pointer ${
+                  isSelected
+                    ? "bg-[#15171E] border-[#E58A2B] shadow-xl shadow-[#E58A2B]/10"
+                    : "bg-[#15171E]/45 border-white/10 hover:border-white/25"
+                }`}
               >
-                <X className="w-5 h-5" />
-              </button>
+                <div
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-colors ${
+                    isSelected
+                      ? "bg-[#E58A2B] text-black"
+                      : "bg-[#0B0C0E] border border-white/10 text-[#E58A2B]"
+                  }`}
+                >
+                  {rec.avatarInitials || "LI"}
+                </div>
 
-              <div className="space-y-4 border-b border-white/10 pb-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-[#E58A2B]/10 border border-[#E58A2B]/30 flex items-center justify-center font-mono font-bold text-sm text-[#E58A2B]">
-                      {activeRecommendation.avatarInitials || "LI"}
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0077B5]/20 border border-[#0077B5]/40 text-[#0077B5] font-mono text-xs font-bold uppercase">
-                      <Linkedin className="w-3.5 h-3.5 fill-current" />
-                      <span>{t("testimonials.verifiedRecommendation")}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3
+                      className={`font-display text-base font-bold truncate ${
+                        isSelected ? "text-white" : "text-gray-200"
+                      }`}
+                    >
+                      {rec.name}
+                    </h3>
+                    <span className="font-mono text-[10px] text-gray-400 shrink-0">
+                      {rec.date}
                     </span>
                   </div>
-                  <span className="font-mono text-xs text-gray-400">
-                    {activeRecommendation.date}
+                  <p className="font-mono text-[11px] text-gray-400 truncate mt-0.5">
+                    {recHeadline}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Un-truncated Quote Spotlight */}
+        <div className="lg:col-span-8">
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={current.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.24 }}
+              className="rounded-3xl bg-[#15171E] border border-white/10 p-6 sm:p-10 shadow-2xl space-y-6"
+            >
+              {/* Quote Header Meta */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-5xl leading-none text-[#E58A2B] select-none"
+                  >
+                    “
                   </span>
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                      {current.name}
+                    </h3>
+                    <p className="font-mono text-xs text-[#E58A2B]">
+                      {itemCopy.relationship}
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                    {activeRecommendation.name}
-                  </h3>
-                  <p className="text-xs font-mono text-[#E58A2B] mt-1">
-                    {t(`testimonials.items.${activeRecommendation.id}.headline`)}
-                  </p>
-                  <p className="text-xs text-gray-400 font-mono mt-1">
-                    {t(`testimonials.items.${activeRecommendation.id}.relationship`)}
-                  </p>
-                </div>
-              </div>
-
-              {/* Full Text */}
-              <div className="space-y-4 text-gray-200 text-sm sm:text-base font-light leading-relaxed">
-                <p className="whitespace-pre-line italic">
-                  &quot;{t(`testimonials.items.${activeRecommendation.id}.text`)}&quot;
-                </p>
-              </div>
-
-              {/* Modal Actions */}
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between">
                 <a
-                  href={activeRecommendation.linkedinUrl || "https://www.linkedin.com/in/ibrahim-nasser-mobile/details/recommendations/"}
+                  href={
+                    current.linkedinUrl ||
+                    "https://www.linkedin.com/in/ibrahim-nasser-mobile/details/recommendations/"
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs font-bold text-[#0077B5] hover:underline flex items-center gap-1"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 hover:border-sky-400 text-sky-300 font-mono text-[11px] font-bold transition-colors"
                 >
-                  <span>{t("testimonials.verifyOnLinkedin")}</span>
+                  <Linkedin className="w-3.5 h-3.5 fill-current" />
+                  <span>{t("testimonials.linkedinVerified")}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </a>
-
-                <button
-                  onClick={() => setActiveRecommendation(null)}
-                  className="px-6 py-2 rounded-full bg-white/10 hover:bg-[#E58A2B] hover:text-black font-mono text-xs font-bold transition-colors"
-                >
-                  {t("testimonials.closeEndorsement")}
-                </button>
               </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+
+              {/* Full Recommendation Quote */}
+              <blockquote className="text-gray-200 text-sm sm:text-base md:text-lg font-light leading-relaxed">
+                {itemCopy.text}
+              </blockquote>
+
+              {/* Endorsed Key Strengths */}
+              {itemCopy.highlights && itemCopy.highlights.length > 0 && (
+                <div className="pt-4 border-t border-white/10 space-y-2.5">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-gray-400 block">
+                    {t("testimonials.keyStrengths")}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {itemCopy.highlights.map((hl) => (
+                      <span
+                        key={hl}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0C0E] border border-white/10 font-mono text-xs text-gray-200"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#E58A2B] shrink-0" />
+                        <span>{hl}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.article>
+          </AnimatePresence>
+        </div>
+      </div>
     </section>
   );
 };

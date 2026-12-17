@@ -88,12 +88,12 @@ export const CertificatesSection = () => {
           <span>{t("certificates.badge")}</span>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.02]">
+        <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.02]">
           {t("certificates.title")} <br className="hidden sm:block" />
           <span className="text-gray-400 font-normal hover:text-[#E58A2B] transition-colors">
             {t("certificates.subtitle")}
           </span>
-        </h1>
+        </h2>
 
         <p className="max-w-2xl text-gray-300 text-base sm:text-lg font-light leading-relaxed">
           A verified collection of 25 accredited certificates organized into interactive Swiper carousel sliders for each domain category.

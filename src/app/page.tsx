@@ -19,15 +19,15 @@ const DeveloperTerminalModal = dynamic(() =>
   )
 );
 
-const ServicesCapabilitiesSection = dynamic(() =>
-  import("@/features/home/sections/ServicesCapabilitiesSection").then(
-    (mod) => mod.ServicesCapabilitiesSection
-  )
-);
-
 const ImpactMetricsSection = dynamic(() =>
   import("@/features/home/sections/ImpactMetricsSection").then(
     (mod) => mod.ImpactMetricsSection
+  )
+);
+
+const ServicesCapabilitiesSection = dynamic(() =>
+  import("@/features/home/sections/ServicesCapabilitiesSection").then(
+    (mod) => mod.ServicesCapabilitiesSection
   )
 );
 
@@ -37,39 +37,15 @@ const FeaturedProjectsSection = dynamic(() =>
   )
 );
 
-const ArchitectureVisualizerSection = dynamic(() =>
-  import("@/features/home/sections/ArchitectureVisualizerSection").then(
-    (mod) => mod.ArchitectureVisualizerSection
-  )
-);
-
-const ArchitecturePrinciplesSection = dynamic(() =>
-  import("@/features/home/sections/ArchitecturePrinciplesSection").then(
-    (mod) => mod.ArchitecturePrinciplesSection
-  )
-);
-
-const PerformanceMatrixSection = dynamic(() =>
-  import("@/features/home/sections/PerformanceMatrixSection").then(
-    (mod) => mod.PerformanceMatrixSection
+const ProcessWorkflowSection = dynamic(() =>
+  import("@/features/home/sections/ProcessWorkflowSection").then(
+    (mod) => mod.ProcessWorkflowSection
   )
 );
 
 const TestimonialsSection = dynamic(() =>
   import("@/features/recognition/sections/TestimonialsSection").then(
     (mod) => mod.TestimonialsSection
-  )
-);
-
-const ToolsSetupSection = dynamic(() =>
-  import("@/features/stack/sections/ToolsSetupSection").then(
-    (mod) => mod.ToolsSetupSection
-  )
-);
-
-const AboutSection = dynamic(() =>
-  import("@/features/about/sections/AboutSection").then(
-    (mod) => mod.AboutSection
   )
 );
 
@@ -87,15 +63,11 @@ export default function HomePage() {
       <RightSectionNav />
       <main>
         <HeroSection />
-        <ServicesCapabilitiesSection />
         <ImpactMetricsSection />
+        <ServicesCapabilitiesSection />
         <FeaturedProjectsSection />
-        <ArchitectureVisualizerSection />
-        <ArchitecturePrinciplesSection />
-        <PerformanceMatrixSection />
+        <ProcessWorkflowSection />
         <TestimonialsSection />
-        <ToolsSetupSection />
-        <AboutSection />
       </main>
 
       <DeveloperTerminalModal />

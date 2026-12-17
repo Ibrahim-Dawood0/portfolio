@@ -165,7 +165,7 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0B0C0E] text-[#F3F4F6] overflow-x-hidden font-sans grain-overlay">
+    <div className="relative min-h-screen w-full bg-[#0B0C0E] text-[#F3F4F6] overflow-x-clip font-sans grain-overlay">
       {/* Canvas for interactive dust specks & mouse spotlight */}
       <canvas
         ref={canvasRef}

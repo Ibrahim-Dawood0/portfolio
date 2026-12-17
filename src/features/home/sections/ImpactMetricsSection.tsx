@@ -1,131 +1,65 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, Layers, Smartphone, Monitor, Award, ChevronDown } from "lucide-react";
+import React from "react";
 import { useTranslation } from "@/context/LanguageContext";
 
+/** 8-point starburst divider matching the portfolio warm-gold visual accent. */
+function StarburstDivider() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="w-4 h-4 sm:w-5 sm:h-5 text-[#E58A2B] shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+    >
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+    </svg>
+  );
+}
+
+/**
+ * Full-bleed horizontal capability marquee bridging the Hero and Solutions sections.
+ */
 export const ImpactMetricsSection = () => {
   const { t } = useTranslation();
-  const [expandedMetric, setExpandedMetric] = useState<string | null>(null);
 
-  const metrics = [
-    {
-      id: "totalProjects",
-      title: t("impact.totalProjects"),
-      stat: t("impact.totalProjectsStat"),
-      desc: t("impact.totalProjectsDesc"),
-      icon: Layers,
-      color: "text-[#E58A2B]",
-      borderColor: "border-[#E58A2B]/30",
-    },
-    {
-      id: "mobileApps",
-      title: t("impact.mobileApps"),
-      stat: t("impact.mobileAppsStat"),
-      desc: t("impact.mobileAppsDesc"),
-      icon: Smartphone,
-      color: "text-[#E58A2B]",
-      borderColor: "border-[#E58A2B]/30",
-    },
-    {
-      id: "desktopApps",
-      title: t("impact.desktopApps"),
-      stat: t("impact.desktopAppsStat"),
-      desc: t("impact.desktopAppsDesc"),
-      icon: Monitor,
-      color: "text-[#E58A2B]",
-      borderColor: "border-[#E58A2B]/30",
-    },
-    {
-      id: "crashFreeRate",
-      title: t("impact.crashFreeRate"),
-      stat: t("impact.crashFreeStat"),
-      desc: t("impact.crashFreeDesc"),
-      icon: Award,
-      color: "text-[#E58A2B]",
-      borderColor: "border-[#E58A2B]/30",
-    },
+  const marqueeItems = [
+    t("marquee.item1"),
+    t("marquee.item2"),
+    t("marquee.item3"),
+    t("marquee.item4"),
+    t("marquee.item5"),
+    t("marquee.item6"),
+    t("marquee.item7"),
   ];
 
-  const toggleExpand = (id: string) => {
-    setExpandedMetric(expandedMetric === id ? null : id);
-  };
+  const renderTrack = (keyPrefix: string) => (
+    <div className="flex items-center shrink-0" aria-hidden={keyPrefix === "dup"}>
+      {marqueeItems.map((label, idx) => (
+        <div key={`${keyPrefix}-${idx}`} className="flex items-center">
+          <span className="px-6 sm:px-9 font-display text-sm sm:text-base md:text-lg font-bold tracking-wide text-gray-100 whitespace-nowrap">
+            {label}
+          </span>
+          <StarburstDivider />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
-    <section id="impact" className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
-      <div className="max-w-3xl space-y-2 sm:space-y-3 mb-8 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold">
-          <TrendingUp className="w-3.5 h-3.5" />
-          <span className="text-[#94A3B8] font-mono font-bold">// 01</span>
-          <span className="text-white/20">|</span>
-          <span>{t("impact.badge")}</span>
+    <section
+      id="impact"
+      aria-label={t("marquee.ariaLabel")}
+      className="marquee-wrapper relative w-full bg-[#15171E]/95 border-t border-white/10 border-b-2 border-b-[#E58A2B] py-4 sm:py-5 overflow-hidden select-none"
+    >
+      <div className="marquee-mask w-full overflow-hidden dir-ltr" dir="ltr">
+        <div className="marquee-track">
+          {renderTrack("main")}
+          {renderTrack("dup")}
         </div>
-        <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-          {t("impact.title")}
-        </h2>
-        <p className="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed">
-          {t("impact.subtitle")}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        {metrics.map((m, idx) => {
-          const Icon = m.icon;
-          const isExpanded = expandedMetric === m.id;
-
-          return (
-            <motion.div
-              key={m.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              onClick={() => toggleExpand(m.id)}
-              className={`p-4 sm:p-6 rounded-2xl bg-[#15171E]/90 border transition-all duration-300 group cursor-pointer backdrop-blur-xl flex flex-col justify-between ${
-                isExpanded
-                  ? "border-[#E58A2B] shadow-[0_0_25px_rgba(229,138,43,0.3)] bg-[#1c1f28]"
-                  : "border-white/10 hover:border-[#E58A2B]/60 shadow-xl hover:-translate-y-1"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] group-hover:scale-105 group-hover:bg-[#E58A2B] group-hover:text-black transition-all duration-300">
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <span className="font-mono text-[9px] sm:text-[10px] text-gray-500 font-bold uppercase tracking-widest">
-                  0{idx + 1}
-                </span>
-              </div>
-
-              <div className="space-y-1 sm:space-y-1.5">
-                <span className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold block text-white group-hover:text-[#E58A2B] transition-colors">
-                  {m.stat}
-                </span>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xs sm:text-sm md:text-base font-bold text-white leading-tight">{m.title}</h3>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#E58A2B] sm:hidden transition-transform ${isExpanded ? "rotate-180" : ""}`} />
-                </div>
-
-                <p className="text-[10px] sm:text-xs text-gray-300 font-light leading-relaxed hidden sm:block pt-0.5">{m.desc}</p>
-                
-                {/* Mobile Tap-to-Expand Description Drawer */}
-                <AnimatePresence>
-                  {isExpanded && (
-                    <motion.p
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-[11px] text-amber-200/90 font-light leading-tight sm:hidden pt-1 border-t border-white/10"
-                    >
-                      {m.desc}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          );
-        })}
       </div>
     </section>
   );

@@ -1,86 +1,329 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
-import { FileCode, SearchCheck, Workflow, Rocket } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import {
+  SearchCheck,
+  FileCode,
+  Workflow,
+  Rocket,
+  CheckCircle2,
+  ArrowUpRight,
+  Clock,
+} from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 
+interface WorkflowStepData {
+  step: string;
+  title: string;
+  description: string;
+  duration: string;
+  deliverable: string;
+  checkpoints: string[];
+  icon: React.ElementType;
+}
+
+interface TimelineStepCardProps {
+  item: WorkflowStepData;
+  index: number;
+  isActive: boolean;
+  onBecomeActive: (index: number) => void;
+  setStepRef: (index: number, el: HTMLElement | null) => void;
+}
+
+/** Individual scroll-tracked phase node along the vertical timeline beam. */
+function TimelineStepCard({
+  item,
+  index,
+  isActive,
+  onBecomeActive,
+  setStepRef,
+}: TimelineStepCardProps) {
+  const { t } = useTranslation();
+  const localRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(localRef, { margin: "-36% 0px -44% 0px" });
+  const Icon = item.icon;
+
+  useEffect(() => {
+    if (inView) {
+      onBecomeActive(index);
+    }
+  }, [inView, index, onBecomeActive]);
+
+  return (
+    <motion.article
+      ref={(el) => {
+        localRef.current = el;
+        setStepRef(index, el);
+      }}
+      initial={{ opacity: 0, x: 16 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.4, delay: 0.05 }}
+      onClick={() => onBecomeActive(index)}
+      className="relative ps-12 sm:ps-16 cursor-pointer group"
+    >
+      {/* Glowing Node Mounted Directly on the Vertical Scroll Beam */}
+      <div
+        aria-hidden="true"
+        className={`absolute start-0 top-6 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all duration-300 z-10 ${
+          isActive
+            ? "bg-[#E58A2B] border-[#F5A642] text-black scale-110 shadow-[0_0_24px_rgba(229,138,43,0.55)]"
+            : "bg-[#15171E] border-white/20 text-gray-300 group-hover:border-[#E58A2B]/60"
+        }`}
+      >
+        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+      </div>
+
+      {/* Phase Card */}
+      <div
+        className={`rounded-3xl p-6 sm:p-8 border transition-all duration-300 space-y-4 ${
+          isActive
+            ? "bg-[#15171E] border-[#E58A2B]/60 shadow-2xl shadow-[#E58A2B]/10"
+            : "bg-[#15171E]/55 border-white/10 hover:border-white/25"
+        }`}
+      >
+        {/* Top Meta Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <span className="font-bold text-[#E58A2B] uppercase tracking-widest">
+              {t("common.step")} {item.step}
+            </span>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0C0E] border border-white/10 font-mono text-[11px] font-semibold text-gray-300">
+            <Clock className="w-3.5 h-3.5 text-[#E58A2B]" />
+            <span>{item.duration}</span>
+          </span>
+        </div>
+
+        {/* Title & Description */}
+        <div className="space-y-2">
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+            {item.title}
+          </h3>
+          <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+            {item.description}
+          </p>
+        </div>
+
+        {/* Checkpoints */}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          {item.checkpoints.map((cp, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-2 text-xs sm:text-sm text-gray-300 font-light"
+            >
+              <CheckCircle2 className="w-4 h-4 text-[#E58A2B] shrink-0 mt-0.5" />
+              <span>{cp}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Concrete Deliverable Pill */}
+        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+          <span className="text-gray-400">{t("workflow.outputPrefix")}</span>
+          <span className="px-3 py-1 rounded-full bg-[#E58A2B]/15 border border-[#E58A2B]/30 text-[#E58A2B] font-bold">
+            {item.deliverable}
+          </span>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+/**
+ * Scroll-driven "How I Work" section featuring a sticky summary/progress rail
+ * alongside a vertical timeline beam animated directly by scroll progress.
+ */
 export const ProcessWorkflowSection = () => {
   const { t } = useTranslation();
+  const [activeStep, setActiveStep] = useState(0);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const stepRefs = useRef<Array<HTMLElement | null>>([]);
 
-  const steps = [
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 70%", "end 60%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const steps: WorkflowStepData[] = [
     {
       step: "01",
       title: t("workflow.step1Title"),
       description: t("workflow.step1Desc"),
+      duration: t("workflow.step1Duration"),
+      deliverable: t("workflow.step1Deliverable"),
+      checkpoints: [t("workflow.step1C1"), t("workflow.step1C2")],
       icon: SearchCheck,
     },
     {
       step: "02",
       title: t("workflow.step2Title"),
       description: t("workflow.step2Desc"),
+      duration: t("workflow.step2Duration"),
+      deliverable: t("workflow.step2Deliverable"),
+      checkpoints: [t("workflow.step2C1"), t("workflow.step2C2")],
       icon: FileCode,
     },
     {
       step: "03",
       title: t("workflow.step3Title"),
       description: t("workflow.step3Desc"),
+      duration: t("workflow.step3Duration"),
+      deliverable: t("workflow.step3Deliverable"),
+      checkpoints: [t("workflow.step3C1"), t("workflow.step3C2")],
       icon: Workflow,
     },
     {
       step: "04",
       title: t("workflow.step4Title"),
       description: t("workflow.step4Desc"),
+      duration: t("workflow.step4Duration"),
+      deliverable: t("workflow.step4Deliverable"),
+      checkpoints: [t("workflow.step4C1"), t("workflow.step4C2")],
       icon: Rocket,
     },
   ];
 
+  const current = steps[activeStep];
+
+  const handleJumpToStep = (idx: number) => {
+    setActiveStep(idx);
+    const el = stepRefs.current[idx];
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="py-24 md:py-32 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
-      <div className="mb-16">
-        <p className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em]">
-          {t("workflow.badge")}
-        </p>
-        <h2 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-          {t("workflow.title")}
-        </h2>
-      </div>
+    <section
+      id="process"
+      className="py-14 sm:py-20 md:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        {/* Sticky Left/Start Editorial Summary & Live Scroll Progress */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold uppercase tracking-[0.2em]">
+              <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
+              <span className="text-white/20">|</span>
+              <span>{t("workflow.badge")}</span>
+            </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map((s, idx) => {
-          const Icon = s.icon;
-          return (
-            <motion.div
-              key={s.step}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="p-7 rounded-3xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/40 transition-all duration-300 flex flex-col justify-between space-y-4 group shadow-xl"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="p-3 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] group-hover:scale-110 transition-transform">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="font-mono text-xs font-bold text-[#E58A2B]">
-                    {t("common.step")}{s.step}
-                  </span>
-                </div>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+              {t("workflow.title")}
+            </h2>
 
-                <h3 className="font-display text-lg font-bold text-white group-hover:text-[#E58A2B] transition-colors">
-                  {s.title}
-                </h3>
+            <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
+              {t("workflow.subtitle")}
+            </p>
+          </div>
 
-                <p className="text-gray-300 text-xs font-light leading-relaxed">
-                  {s.description}
-                </p>
+          {/* Live Scroll Progress & Active Deliverable Card */}
+          <div className="p-5 sm:p-6 rounded-3xl bg-[#15171E] border border-white/10 space-y-5 shadow-2xl">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className="text-gray-400 uppercase tracking-wider">
+                  {t("workflow.progressLabel")}
+                </span>
+                <span className="text-[#E58A2B] font-bold">
+                  {current.step} / 0{steps.length}
+                </span>
               </div>
-            </motion.div>
-          );
-        })}
+
+              {/* Scroll-Driven Horizontal Progress Bar */}
+              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <motion.div
+                  style={{ scaleX: smoothProgress }}
+                  className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-[#E58A2B] to-[#F5A642]"
+                />
+              </div>
+            </div>
+
+            {/* Interactive Stepper Pills */}
+            <div className="grid grid-cols-4 gap-2">
+              {steps.map((s, idx) => (
+                <button
+                  key={s.step}
+                  type="button"
+                  onClick={() => handleJumpToStep(idx)}
+                  className={`py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                    activeStep === idx
+                      ? "bg-[#E58A2B] text-black shadow-md shadow-[#E58A2B]/25"
+                      : "bg-[#0B0C0E] border border-white/10 text-gray-400 hover:text-white"
+                  }`}
+                >
+                  {s.step}
+                </button>
+              ))}
+            </div>
+
+            {/* Active Phase Deliverable Summary */}
+            <div className="p-4 rounded-2xl bg-[#0B0C0E] border border-[#E58A2B]/30 space-y-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px]">
+                <span className="text-[#E58A2B] font-bold uppercase tracking-wider">
+                  {current.title}
+                </span>
+                <span className="text-gray-400">{current.duration}</span>
+              </div>
+              <p className="text-xs sm:text-sm font-semibold text-white">
+                {t("workflow.outputPrefix")} {current.deliverable}
+              </p>
+            </div>
+
+            <Link
+              href="/contact"
+              className="w-full py-3 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#E58A2B]/20 group"
+            >
+              <span>{t("workflow.startPhaseCta")}</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Right/End Scroll-Driven Vertical Timeline */}
+        <div ref={timelineRef} className="lg:col-span-7 relative space-y-8">
+          {/* Static Background Track Line */}
+          <div
+            aria-hidden="true"
+            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] bg-white/10 rounded-full"
+          />
+
+          {/* Scroll-Driven Glowing Gold Beam */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: smoothProgress }}
+            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] origin-top bg-gradient-to-b from-[#E58A2B] via-[#F5A642] to-[#E58A2B] rounded-full shadow-[0_0_12px_rgba(229,138,43,0.6)]"
+          />
+
+          {steps.map((item, idx) => (
+            <TimelineStepCard
+              key={item.step}
+              item={item}
+              index={idx}
+              isActive={activeStep === idx}
+              onBecomeActive={setActiveStep}
+              setStepRef={(i, el) => {
+                stepRefs.current[i] = el;
+              }}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 };
-

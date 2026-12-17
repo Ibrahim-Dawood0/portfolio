@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, X, CornerDownLeft } from "lucide-react";
+import { X, CornerDownLeft } from "lucide-react";
 import { personalInfo, projects, skillCategories } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -133,20 +133,7 @@ export const DeveloperTerminalModal = () => {
 
   return (
     <>
-      {/* Floating Trigger Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 left-6 rtl:left-auto rtl:right-6 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#15171E]/90 border border-white/10 hover:border-[#E58A2B] text-xs font-mono text-gray-300 hover:text-white backdrop-blur-xl shadow-2xl transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E58A2B]"
-        aria-label="Open Interactive Developer Terminal"
-      >
-        <Terminal className="w-4 h-4 text-[#E58A2B] group-hover:scale-110 transition-transform" />
-        <span>{t("terminal.triggerLabel")}</span>
-        <span className="hidden sm:inline-block ml-1 rtl:ml-0 rtl:mr-1 px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-gray-400 group-hover:text-white font-mono">
-          Ctrl K
-        </span>
-      </button>
-
-      {/* Terminal Modal Drawer */}
+      {/* Terminal Modal Drawer (Triggered via Ctrl+K or Navbar CLI button) */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">

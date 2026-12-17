@@ -7,11 +7,8 @@ import {
   ArrowUp,
   Copy,
   Check,
-  Mail,
   MapPin,
   Download,
-  Cpu,
-  History,
   Send,
   CheckCircle2,
   Home,
@@ -28,7 +25,11 @@ import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import confetti from "canvas-confetti";
 import { useTranslation } from "@/context/LanguageContext";
 
-export const Footer = () => {
+interface FooterProps {
+  hideContactCard?: boolean;
+}
+
+export const Footer = ({ hideContactCard = false }: FooterProps) => {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -64,6 +65,10 @@ export const Footer = () => {
     e.preventDefault();
     if (!formData.email || !formData.message) return;
 
+    const subject = encodeURIComponent(`[Portfolio Inquiry] from ${formData.email}`);
+    const body = encodeURIComponent(`From: ${formData.email}\n\n${formData.message}`);
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+
     setSubmitted(true);
     confetti({
       particleCount: 80,
@@ -85,12 +90,16 @@ export const Footer = () => {
   const whatsappUrl = `https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, "")}`;
 
   return (
-    <footer id="contact" className="relative z-10 border-t border-white/10 bg-[#0B0C0E] text-gray-300 pt-14 sm:pt-16 pb-10 px-4 sm:px-8 lg:px-12 overflow-hidden">
+    <footer
+      id={hideContactCard ? undefined : "contact"}
+      className="relative z-10 border-t border-white/10 bg-[#0B0C0E] text-gray-300 pt-14 sm:pt-16 pb-10 px-4 sm:px-8 lg:px-12 overflow-hidden"
+    >
       {/* Subtle Background Radial Glow */}
       <div className="absolute bottom-0 right-1/4 w-[450px] h-[250px] bg-[#E58A2B]/10 blur-[140px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-14 relative z-10">
         {/* Streamlined Contact Card */}
+        {!hideContactCard && (
         <div className="relative p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/40 transition-all duration-500 shadow-2xl backdrop-blur-xl overflow-hidden group/card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
@@ -230,6 +239,7 @@ export const Footer = () => {
             </div>
           </div>
         </div>
+        )}
 
         {/* Clean 3-Column Sitemap Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-white/10 pb-16">
@@ -288,15 +298,15 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/insights" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group">
+                <Link href="/blog" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group">
                   <BookOpen className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform" />
-                  <span>{t("footer.insights")}</span>
+                  <span>{t("footer.blog")}</span>
                 </Link>
               </li>
               <li>
-                <Link href="/stack" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group">
-                  <Cpu className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform" />
-                  <span>{t("footer.stack")}</span>
+                <Link href="/contact" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform" />
+                  <span>{t("nav.contact")}</span>
                 </Link>
               </li>
             </ul>
@@ -309,33 +319,27 @@ export const Footer = () => {
             </p>
             <ul className="space-y-2.5 text-sm font-mono">
               <li>
-                <Link href="/project/hungry-app" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
+                <Link href="/project/mot7km" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
                   <Utensils className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="truncate">Hungry (Food App)</span>
+                  <span className="truncate">Mot7km (F&B SaaS)</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/project/studysync" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
+                  <Book className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
+                  <span className="truncate">StudySync (Academic AI)</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/project/noorak" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
+                  <HeartHandshake className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
+                  <span className="truncate">Noorak (نُورَك)</span>
                 </Link>
               </li>
               <li>
                 <Link href="/project/donors-management" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
-                  <HeartHandshake className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="truncate">Donors System</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/project/bookly" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
-                  <Book className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="truncate">Bookly App</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/project/portfolio-web" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
                   <Globe className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="truncate">Developer Portfolio</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/changelog" className="text-gray-400 hover:text-white transition-colors flex items-center gap-2.5 group truncate">
-                  <History className="w-3.5 h-3.5 text-[#E58A2B] group-hover:scale-110 transition-transform shrink-0" />
-                  <span className="truncate">{t("footer.changelog")}</span>
+                  <span className="truncate">Donation Ecosystem</span>
                 </Link>
               </li>
             </ul>

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Ismailia Egypt Software Engineer",
     "Suez Canal University Computer Science",
   ],
-  authors: [{ name: "Ibrahim Nasser", url: "https://github.com/Ebrahim-Nasser" }],
+  authors: [{ name: "Ibrahim Nasser", url: "https://github.com/Ibrahim-Nasser0" }],
   creator: "Ibrahim Nasser",
   openGraph: {
     type: "website",
@@ -76,10 +76,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ibrahim Nasser",
-    jobTitle: "Full-Stack Mobile Developer & Flutter Lead",
+    jobTitle: "Flutter & Cross-Platform Software Engineer",
     worksFor: {
       "@type": "Organization",
-      name: "3AMI Team",
+      name: "Mot7km",
     },
     alumniOf: {
       "@type": "EducationalOrganization",
@@ -87,7 +87,7 @@ export default function RootLayout({
     },
     url: "https://ibrahim-nasser.vercel.app",
     sameAs: [
-      "https://github.com/Ebrahim-Nasser",
+      "https://github.com/Ibrahim-Nasser0",
       "https://www.linkedin.com/in/ibrahim-nasser-mobile/",
     ],
     knowsAbout: [
@@ -109,9 +109,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Fraunces:wght@400;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
         />
-        <link rel="preload" as="image" href="/assets/images/me1.jpeg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/assets/images/me1-cutout.png" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

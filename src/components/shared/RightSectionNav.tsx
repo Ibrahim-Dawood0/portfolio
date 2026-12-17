@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -11,27 +11,23 @@ interface SectionConfig {
 
 export const RightSectionNav = () => {
   const pathname = usePathname();
-  const { isRTL, t } = useTranslation();
+  const { t } = useTranslation();
   const [activeSection, setActiveSection] = useState<string>("");
 
-  // Determine sections dynamically based on active page route
-  const getPageSections = (): SectionConfig[] => {
+  const sections = useMemo((): SectionConfig[] => {
     if (pathname === "/") {
       return [
         { id: "hero", label: t("rightNav.intro") },
         { id: "capabilities", label: t("rightNav.solutions") },
-        { id: "impact", label: t("rightNav.impact") },
         { id: "projects", label: t("rightNav.work") },
-        { id: "architecture", label: t("rightNav.architecture") },
-        { id: "performance", label: t("rightNav.profiling") },
+        { id: "process", label: t("rightNav.process") },
         { id: "testimonials", label: t("rightNav.testimonials") },
-        { id: "stack", label: t("rightNav.stack") },
-        { id: "about", label: t("rightNav.about") },
         { id: "contact", label: t("rightNav.contact") },
       ];
     } else if (pathname === "/work") {
       return [
         { id: "projects", label: t("rightNav.caseStudies") },
+        { id: "engineering", label: t("rightNav.engineering") },
         { id: "contact", label: t("rightNav.contact") },
       ];
     } else if (pathname === "/about") {
@@ -39,47 +35,33 @@ export const RightSectionNav = () => {
         { id: "about", label: t("rightNav.bioMatrix") },
         { id: "experience", label: t("rightNav.timeline") },
         { id: "skills", label: t("rightNav.capabilities") },
-        { id: "contact", label: t("rightNav.contact") },
-      ];
-    } else if (pathname === "/playground") {
-      return [
-        { id: "playground", label: t("rightNav.flutterEngine") },
-        { id: "contact", label: t("rightNav.contact") },
-      ];
-    } else if (pathname === "/stack") {
-      return [
-        { id: "stack", label: t("rightNav.workspace") },
-        { id: "contact", label: t("rightNav.contact") },
-      ];
-    } else if (pathname === "/changelog") {
-      return [
-        { id: "changelog", label: t("rightNav.activityStream") },
-        { id: "contact", label: t("rightNav.contact") },
-      ];
-    } else if (pathname === "/recognition") {
-      return [
+        { id: "stack", label: t("rightNav.stack") },
         { id: "certificates", label: t("rightNav.credentials") },
         { id: "contact", label: t("rightNav.contact") },
       ];
-    } else if (pathname === "/insights") {
+    } else if (pathname === "/blog") {
       return [
-        { id: "insights", label: t("rightNav.publications") },
+        { id: "featured", label: t("rightNav.featured") },
+        { id: "articles", label: t("rightNav.publications") },
         { id: "contact", label: t("rightNav.contact") },
+      ];
+    } else if (pathname === "/contact") {
+      return [
+        { id: "contact-form", label: t("rightNav.inquiry") },
+        { id: "faq", label: t("rightNav.faq") },
       ];
     }
     return [
       { id: "hero", label: t("rightNav.intro") },
       { id: "contact", label: t("rightNav.contact") },
     ];
-  };
+  }, [pathname, t]);
 
-  const sections = getPageSections();
+  const currentActive = sections.some((s) => s.id === activeSection)
+    ? activeSection
+    : sections[0]?.id ?? "";
 
   useEffect(() => {
-    if (sections.length > 0) {
-      setActiveSection(sections[0].id);
-    }
-
     const handleScroll = () => {
       const scrollPos = window.scrollY + 250;
       for (const section of sections) {
@@ -97,13 +79,13 @@ export const RightSectionNav = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
+  }, [sections]);
 
   const handleSectionClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -80; // Navbar height offset
+      const yOffset = -80;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
       setActiveSection(id);
@@ -122,7 +104,7 @@ export const RightSectionNav = () => {
       dir="ltr"
     >
       {sections.map((sec) => {
-        const isActive = activeSection === sec.id;
+        const isActive = currentActive === sec.id;
         return (
           <a
             key={sec.id}
@@ -130,7 +112,6 @@ export const RightSectionNav = () => {
             onClick={(e) => handleSectionClick(e, sec.id)}
             className="group flex items-center justify-end gap-2.5 py-0.5 cursor-pointer"
           >
-            {/* Label Text (Always on the inside / left side of the dash line) */}
             <span
               className={`whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 ${
                 isActive
@@ -141,7 +122,6 @@ export const RightSectionNav = () => {
               {sec.label}
             </span>
 
-            {/* Dash Bar Line (Always on the outside / right edge) */}
             <span
               className={`w-6 h-[2px] rounded-full transition-transform duration-300 origin-right ${
                 isActive

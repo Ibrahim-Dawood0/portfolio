@@ -7,11 +7,13 @@ import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Sparkles,
   Smartphone,
   Server,
   Database,
+  Layers,
 } from "lucide-react";
 import { Github } from "@/components/icons/SocialIcons";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
@@ -34,6 +36,7 @@ export const ProjectDetailClient = ({
   nextProject,
 }: ProjectDetailClientProps) => {
   const { t } = useTranslation();
+  const mediaSrc = project.mockupUrl || project.imageUrl;
 
   return (
     <AuroraBackground>
@@ -79,11 +82,26 @@ export const ProjectDetailClient = ({
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono font-bold text-sm shadow-xl shadow-[#E58A2B]/20 transition-all"
+                >
+                  <span>Live Website</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono font-bold text-sm shadow-xl shadow-[#E58A2B]/20 transition-all"
+                className={`flex items-center gap-2 px-7 py-3.5 rounded-full font-mono font-bold text-sm transition-all ${
+                  project.liveUrl
+                    ? "bg-[#15171E] border border-white/15 hover:border-[#E58A2B] text-white"
+                    : "bg-[#E58A2B] hover:bg-[#F5A642] text-black shadow-xl shadow-[#E58A2B]/20"
+                }`}
               >
                 <Github className="w-4 h-4" />
                 <span>{t("projectDetail.exploreSource")}</span>
@@ -100,7 +118,7 @@ export const ProjectDetailClient = ({
             <div className="space-y-4 font-mono text-xs">
               <div className="flex justify-between items-center py-2 border-b border-white/5">
                 <span className="text-gray-400 uppercase">{t("projectDetail.roleLabel")}</span>
-                <span className="font-bold text-white">{t("projectDetail.roleValue")}</span>
+                <span className="font-bold text-white">{project.roleBadge || t("projectDetail.roleValue")}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-white/5">
                 <span className="text-gray-400 uppercase">{t("projectDetail.archLabel")}</span>
@@ -122,18 +140,49 @@ export const ProjectDetailClient = ({
           </div>
         </div>
 
-        {/* High-Fidelity Mockup Showcase Frame */}
-        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-[#0B0C10] border border-white/10 shadow-2xl group">
-          <Image
-            src={project.mockupUrl || project.imageUrl}
-            alt={project.name}
-            fill
-            sizes="(max-width: 1280px) 100vw, 1200px"
-            className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#15171E] via-transparent to-transparent opacity-60" />
-        </div>
+        {/* High-Fidelity Mockup or Architectural Blueprint Showcase */}
+        {mediaSrc ? (
+          <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-[#0B0C10] border border-white/10 shadow-2xl group">
+            <Image
+              src={mediaSrc}
+              alt={project.name}
+              fill
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#15171E] via-transparent to-transparent opacity-60" />
+          </div>
+        ) : (
+          <div className="p-8 sm:p-12 rounded-3xl bg-[radial-gradient(circle_at_top_right,rgba(229,138,43,0.14),transparent_55%),#15171E] border border-white/10 shadow-2xl space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E58A2B]">
+                {project.roleBadge || project.category}
+              </span>
+              {project.statusBadge && (
+                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-xs text-gray-300">
+                  {project.statusBadge}
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {project.architectureFlow.map((node, i) => (
+                <div
+                  key={node}
+                  className="p-4 rounded-2xl bg-[#0B0C0E] border border-white/10 flex items-center gap-3"
+                >
+                  <div className="p-2 rounded-xl bg-[#E58A2B]/15 text-[#E58A2B] font-mono text-xs font-bold">
+                    0{i + 1}
+                  </div>
+                  <span className="font-mono text-xs text-white font-semibold flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#E58A2B] shrink-0" />
+                    <span>{node}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Bento Grid Section 01: Product Strategy & Overview */}
         <div className="p-8 sm:p-10 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">

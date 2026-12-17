@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { skillCategories } from "@/data/portfolioData";
-import { Smartphone, ShieldCheck, Server, Palette, Wrench, Sparkles, CheckCircle2 } from "lucide-react";
+import { Smartphone, ShieldCheck, Server, Database, Palette, Wrench, Sparkles, CheckCircle2 } from "lucide-react";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -18,6 +18,8 @@ export const SkillsSection = () => {
         return ShieldCheck;
       case "Server":
         return Server;
+      case "Database":
+        return Database;
       case "Palette":
         return Palette;
       case "Wrench":

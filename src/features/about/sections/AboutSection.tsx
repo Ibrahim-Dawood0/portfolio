@@ -53,12 +53,12 @@ export const AboutSection = () => {
           <span>{t("about.badge")}</span>
         </div>
 
-        <h2 className="font-display text-2xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
+        <h1 className="font-display text-2xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
           {t("about.title")} <br className="hidden sm:block" />
           <span className="text-gray-400 font-normal hover:text-[#E58A2B] transition-colors">
             {t("about.titleAccent")}
           </span>
-        </h2>
+        </h1>
 
         <p className="max-w-3xl text-gray-300 text-sm sm:text-lg font-light leading-relaxed">
           {t("about.bio")}

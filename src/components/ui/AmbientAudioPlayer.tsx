@@ -13,7 +13,7 @@ export const AmbientAudioPlayer = () => {
       onClick={toggleAudio}
       title={isPlaying ? "Mute Background Music" : "Play Background Music"}
       aria-label={isPlaying ? "Mute Background Music" : "Play Background Music"}
-      className="group relative flex items-center gap-1.5 p-2.5 rounded-full bg-[#15171E]/90 hover:bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 backdrop-blur-xl text-xs font-mono transition-all duration-300 shadow-md active:scale-95"
+      className="group relative flex items-center gap-1.5 p-2 rounded-full bg-[#15171E]/90 hover:bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 backdrop-blur-xl text-xs font-mono transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
     >
       <div className="relative flex items-center justify-center w-4 h-4 text-[#E58A2B]">
         {isPlaying ? (
@@ -23,30 +23,24 @@ export const AmbientAudioPlayer = () => {
         )}
       </div>
 
-      {/* Animated Equalizer Waveform Bars */}
-      <div className="flex items-end gap-[2px] h-3 px-0.5">
-        {[0.5, 1.0, 0.4, 0.8].map((_, i) => (
-          <motion.span
-            key={i}
-            animate={
-              isPlaying
-                ? {
-                    height: ["30%", "100%", "40%", "80%", "30%"],
-                  }
-                : { height: "25%" }
-            }
-            transition={{
-              duration: 1.2 + i * 0.3,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-            }}
-            className={`w-[2px] rounded-full transition-colors ${
-              isPlaying ? "bg-[#E58A2B]" : "bg-white/20 group-hover:bg-[#E58A2B]/50"
-            }`}
-          />
-        ))}
-      </div>
+      {/* Show equalizer bars only while audio is actively playing */}
+      {isPlaying && (
+        <div className="flex items-end gap-[2px] h-3 px-0.5">
+          {[0.5, 1.0, 0.4, 0.8].map((_, i) => (
+            <motion.span
+              key={i}
+              animate={{ height: ["30%", "100%", "40%", "80%", "30%"] }}
+              transition={{
+                duration: 1.2 + i * 0.3,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+              }}
+              className="w-[2px] rounded-full bg-[#E58A2B]"
+            />
+          ))}
+        </div>
+      )}
     </button>
   );
 };

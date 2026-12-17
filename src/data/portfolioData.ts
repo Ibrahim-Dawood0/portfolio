@@ -6,11 +6,14 @@ export interface ChallengeSolution {
 export interface ProjectModel {
   id: string;
   name: string;
-  category: 'Mobile' | 'Desktop' | 'Other';
+  category: "Mobile" | "Desktop" | "Other";
   isFeatured?: boolean;
+  roleBadge?: string;
+  statusBadge?: string;
   heroDescription: string;
   githubUrl: string;
-  imageUrl: string;
+  liveUrl?: string;
+  imageUrl?: string;
   mockupUrl?: string;
   videoUrl?: string;
   skillsUsed: string[];
@@ -34,7 +37,7 @@ export interface CertificateModel {
   title: string;
   issuer: string;
   date: string;
-  category: 'Mobile' | 'Backend' | 'UI/UX' | 'Tools & Core';
+  category: "Mobile" | "Backend" | "UI/UX" | "Tools & Core";
   credentialId?: string;
   imageUrl: string;
   description?: string;
@@ -53,17 +56,18 @@ export interface ExperienceItem {
 export const personalInfo = {
   introName: "Ibrahim Nasser",
   name: "Ibrahim Nasser Ibrahim",
-  title: "Flutter Developer | Cross-Platform Mobile & Desktop Developer",
+  title: "Flutter & Cross-Platform Software Engineer · Co-Founder & Tech Lead @ Mot7km",
   profileImage: "/assets/images/me1.jpeg",
   cvUrl: "/assets/cv/Ibrahim NasserCV (Flutter).pdf",
-  email: "ibrahimnasser.mobile@gmail.com",
+  email: "12baraka34@gmail.com",
   phone: "+201055810234",
   location: "Ismailia, Egypt",
   linkedinUrl: "https://www.linkedin.com/in/ibrahim-nasser-mobile/",
   githubUrl: "https://github.com/Ibrahim-Nasser0",
-  summaryHeadline: "Flutter Developer | Building Scalable Cross-Platform Mobile & Desktop Apps",
+  summaryHeadline:
+    "Flutter & Cross-Platform Software Engineer · Offline-First Mobile, Desktop & AI Systems",
   summaryDetails:
-    "Flutter Developer focused on building scalable cross-platform mobile and desktop applications using Flutter and Dart. Experienced with Clean Architecture, BLoC/Cubit, REST APIs, and responsive UI development. Currently expanding backend development skills with .NET.",
+    "Computer Science @ Suez Canal University (2027). Co-Founder & Technical Lead at Mot7km, Team Lead at StudySync, and Author of Noorak (نُورَك) — shipping resilient, offline-first Mobile, Desktop & AI-powered products through Agentic AI-Native, Spec-Driven Engineering with Clean Architecture (BLoC/Cubit, get_it, dartz), Drift/SQLite, Python RAG, ASP.NET Core, NestJS, and automated CI/CD.",
 };
 
 export interface RecommendationModel {
@@ -102,19 +106,41 @@ export const education = {
   university: "Suez Canal University",
   degree: "Bachelor of Science (B.Sc.) in Computer Science",
   year: "Year: Third",
-  expectedGraduation: "Expected Jun 2027",
+  expectedGraduation: "Expected 2027",
 };
 
 export const experiences: ExperienceItem[] = [
   {
-    title: "Co-Founder, CTO & Software Engineer",
-    company: "Mot7km",
+    title: "Co-Founder & Technical Lead",
+    company: "Mot7km (متحكم) — Multi-Tenant F&B SaaS",
     date: "May 2026 – Present",
     startDate: "2026-05-01",
     descriptionPoints: [
-      "Co-Founder: Helping transform ideas into scalable SaaS products at Mot7km.",
-      "CTO: Leading technical strategy, product architecture, and engineering decisions.",
-      "Software Engineer: Actively developing mobile and desktop applications while overseeing web and backend development, ensuring seamless integration, scalability, performance, and a consistent user experience across the platform.",
+      "Guiding product and technical architecture across PostgreSQL data flows, ASP.NET Core / NestJS API contracts, Next.js owner dashboards, and client apps.",
+      "Designing and building the offline-resilient Flutter Desktop POS and role-based Mobile Ops apps with bilingual (Cairo / Inter) RTL/LTR UX.",
+      "Implemented branch-level tenant isolation, 4-tier RBAC (Owner, Manager, Cashier, Worker), JWT/Refresh token handling, and live SignalR floor sync.",
+    ],
+  },
+  {
+    title: "Team Lead & Sole Owner (Mobile App & AI System)",
+    company: "StudySync · Suez Canal University",
+    date: "2025 – Present",
+    startDate: "2025-10-01",
+    descriptionPoints: [
+      "Leading engineering alignment across Web, Landing Portal, and Backend teams while enforcing clean API contracts and unified release standards.",
+      "Sole owner of the offline-first Flutter multi-role app (Student, Instructor, Admin) built with BLoC/Cubit, GetIt, Either<Failure, T>, QR attendance, and an on-device academic bylaw & clash engine.",
+      "Sole owner of the bilingual Python RAG system (ChromaDB ONNX + BM25) with page citations, SSE streaming, auto-generated quizzes, and a 3-branch GitHub Actions CI/CD pipeline.",
+    ],
+  },
+  {
+    title: "Creator & Maintainer",
+    company: "Noorak (نُورَك) · Open Source",
+    date: "2025 – Present",
+    startDate: "2025-09-01",
+    descriptionPoints: [
+      "Built an ad-free, zero-tracker Islamic worship sanctuary combining native OS lockscreen Adhan reliability (adhan2, AlarmManager.setAlarmClock) and an offline Qibla compass.",
+      "Engineered a complete offline worship suite with a 114-Surah Uthmani Mushaf, sequential DailyWirdCubit, synchronized Azkar, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
+      "Paired with a Next.js 16 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
     ],
   },
   {
@@ -153,312 +179,338 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: ProjectModel[] = [
   {
-    id: "portfolio-web",
-    name: "Interactive Developer Portfolio",
-    category: "Other",
+    id: "mot7km",
+    name: "Mot7km (متحكم) — Multi-Tenant F&B SaaS",
+    category: "Desktop",
     isFeatured: true,
+    roleBadge: "Co-Founder & Technical Lead",
+    statusBadge: "Proprietary (Active)",
     heroDescription:
-      "A high-performance, fully responsive portfolio featuring glassmorphism, fluid animations, and custom interactive timelines.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0/portfolio-web",
-    imageUrl: "/assets/projectImages/Hungry.jpg",
+      "End-to-end restaurant and café ecosystem uniting an owner web dashboard, customer QR menus, offline-resilient Flutter Desktop POS, and live SignalR floor operations.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0",
     skillsUsed: [
+      "Flutter Desktop POS",
+      "ASP.NET Core",
+      "NestJS",
+      "SignalR",
+      "PostgreSQL",
       "Next.js",
-      "TypeScript",
-      "Flutter Web",
-      "Responsive Design",
-      "Glassmorphism UI",
-      "Framer Motion",
     ],
     descriptionPoints: [
-      "Designed and engineered a personal portfolio to showcase development skills across platforms.",
-      "Implemented a highly interactive UI with glassmorphism, dynamic glowing components, and hover-triggered micro-animations.",
-      "Engineered a responsive layout architecture that adapts seamlessly from ultra-wide desktops to compact mobile viewports.",
+      "Guiding product and technical direction across PostgreSQL data flows, ASP.NET Core / NestJS API contracts, Next.js owner dashboards, and client applications.",
+      "Designing and building the offline-resilient Flutter Desktop POS and role-based Mobile Ops apps with bilingual (Cairo / Inter) RTL/LTR UX from day one.",
+      "Architected multi-branch tenant isolation, 4-tier RBAC (Owner, Manager, Cashier, Worker), JWT/Refresh token rotation, and real-time SignalR floor synchronization.",
     ],
     features: [
-      "Responsive, state-of-the-art Glassmorphism UI",
-      "Interactive Project Filtering and Carousels",
-      "Animated Experience Timeline & Education Cards",
-      "Hover-reactive Glow and Scaling effects",
+      "Offline-Resilient Flutter Desktop POS & Mobile Ops",
+      "Multi-Branch Tenant Isolation & 4-Tier RBAC",
+      "Live Floor & Kitchen Sync via SignalR",
+      "Customer QR Menus & Owner Next.js Dashboard",
+      "Bilingual RTL/LTR Design System (Cairo / Inter)",
     ],
-    techMobile: ["Next.js / React", "Flutter Web"],
-    techBackend: ["Static Hosting (Vercel / GitHub Pages)"],
-    techTools: ["Git", "GitHub Actions", "Figma"],
+    techMobile: ["Flutter (Mobile & Desktop POS)", "Dart", "BLoC / Cubit", "get_it"],
+    techBackend: ["ASP.NET Core", "NestJS", "SignalR", "PostgreSQL", "Next.js"],
+    techTools: ["Clean Architecture", "JWT / Refresh Auth", "GitHub Workflows"],
     architectureFlow: [
-      "Component-Based UI Architecture",
-      "Declarative State Management",
+      "Desktop POS & Mobile Ops",
+      "SignalR Live Hub",
+      "ASP.NET / NestJS APIs",
+      "PostgreSQL Multi-Tenant",
     ],
     challenges: [
       {
-        challenge: "Computing accurate dynamic layouts for responsive viewports.",
-        solution: "Implemented CSS Grid and Flexbox with dynamic breakpoints and smooth Framer Motion animations."
-      }
+        challenge:
+          "Keeping multi-branch POS terminals synchronized during unstable restaurant Wi-Fi without blocking cashier checkout.",
+        solution:
+          "Designed an offline-resilient local state queue paired with SignalR floor sync and idempotent order reconciliation.",
+      },
+      {
+        challenge:
+          "Enforcing strict permission boundaries across branches and staff roles.",
+        solution:
+          "Implemented branch-scoped tenant isolation and 4-tier RBAC (Owner, Manager, Cashier, Worker) with secure JWT/Refresh token flows.",
+      },
     ],
   },
   {
-    id: "hungry-app",
-    name: "Hungry (E-Commerce Food App)",
+    id: "studysync",
+    name: "StudySync — Academic Ecosystem & Hybrid AI",
     category: "Mobile",
     isFeatured: true,
+    roleBadge: "Team Lead · Mobile & AI Owner",
+    statusBadge: "Suez Canal University",
     heroDescription:
-      "A fully-featured cross-platform food delivery app integrating dynamic screens, multi-step cart logic, and robust state management via BLoC.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0/hungry",
-    imageUrl: "/assets/projectImages/Hungry.jpg",
-    mockupUrl: "/assets/projectImages/hungry_mockup.png",
+      "Complete university ecosystem for Suez Canal University spanning Web, Backend, a bilingual Python RAG AI tutor, and an offline-first multi-role Flutter app.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0",
     skillsUsed: [
-      "Flutter",
-      "Clean Architecture",
-      "BLoC/Cubit",
-      "REST API",
-      "SOLID",
+      "Offline-First Flutter",
+      "BLoC / Cubit",
+      "Python RAG",
+      "ChromaDB ONNX",
+      "BM25",
+      "GitHub Actions",
     ],
     descriptionPoints: [
-      "Architected a scalable system using Feature-Driven Clean Architecture and SOLID principles.",
-      "Implemented the Repository Pattern for data abstraction and utilized get_it for Dependency Injection.",
-      "Developed full commerce workflows with robust API error handling and state management using BLoC/Cubit.",
-      "Integrated RESTful APIs ensuring seamless data flow and high-performance user experience.",
+      "Leading the engineering team across Web, Landing, and Backend deliverables while enforcing clean API contracts, bilingual RTL/LTR tokens, and unified release standards.",
+      "Sole owner of the offline-first Flutter app serving Students, Instructors, and Admins (BLoC/Cubit, GetIt, Either<Failure, T>, QR attendance, course media vault, and deterministic academic bylaw & timetable clash engine).",
+      "Sole owner of the CPU-friendly Python RAG pipeline ingesting .pdf/.pptx/.md lectures with hybrid ChromaDB (ONNX) + BM25 retrieval, page citations, SSE streaming, Bayesian course ratings, and auto-generated quizzes.",
     ],
     features: [
-      "Feature-Driven Clean Architecture",
-      "Repository Pattern & Dependency Injection (get_it)",
-      "Robust API Error Handling",
-      "State Management via BLoC/Cubit",
-      "Cross-platform Support (iOS, Android, Web)",
+      "Multi-Role Offline-First Flutter App (Student · Instructor · Admin)",
+      "Hybrid Python RAG (ChromaDB ONNX + BM25) with Page Citations",
+      "On-Device Deterministic Bylaw & Timetable Clash Engine",
+      "SSE Streaming AI Tutor & Auto-Generated Quizzes",
+      "3-Branch CI/CD Pipeline (Split-ABI APKs, Universal APK & AAB)",
     ],
-    techMobile: ["Flutter", "Dart", "BLoC/Cubit", "Dio", "get_it"],
-    techBackend: ["RESTful APIs", "JSON Data Handling", "JWT Authentication"],
-    techTools: ["Figma", "Git / GitHub", "Postman", "VS Code"],
+    techMobile: ["Flutter", "Dart", "BLoC / Cubit", "GetIt", "Either<Failure, T>"],
+    techBackend: ["Python RAG", "ChromaDB (ONNX)", "BM25", "SSE Streaming", "REST API"],
+    techTools: ["GitHub Actions CI/CD", "Split-ABI Releases", "QR Attendance"],
     architectureFlow: [
-      "Flutter UI",
-      "BLoC Layer",
-      "Repository Layer",
-      "REST API",
+      "Multi-Role Flutter App",
+      "Clean UseCases & Cache",
+      "SSE / REST Contracts",
+      "Python Hybrid RAG Engine",
     ],
     challenges: [
       {
-        challenge: "Managing complex shopping cart state across multiple screens efficiently.",
-        solution: "Implemented the BLoC pattern to decouple UI from business logic, centralizing cart state to remain synchronized application-wide."
-      }
+        challenge:
+          "Delivering accurate bilingual lecture Q&A on CPU-constrained infrastructure without hallucinations.",
+        solution:
+          "Built a hybrid ChromaDB (ONNX embeddings) + BM25 retrieval pipeline with exact page citations and streamed responses via SSE.",
+      },
+      {
+        challenge:
+          "Shipping reliable multi-role releases across active development branches.",
+        solution:
+          "Automated a 3-branch CI/CD pipeline (development → test → main) producing verified Split-ABI APKs, Universal APK, and AAB artifacts.",
+      },
+    ],
+  },
+  {
+    id: "noorak",
+    name: "Noorak (نُورَك) — Offline Worship Sanctuary",
+    category: "Mobile",
+    isFeatured: true,
+    roleBadge: "Creator & Maintainer",
+    statusBadge: "Open Source · 0 Trackers",
+    heroDescription:
+      "Open-source, ad-free Islamic companion combining native OS lockscreen Adhan reliability, 16,674 offline FTS5-indexed Hadiths, and a Next.js 16 + Supabase release portal.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0/islamic_app",
+    liveUrl: "https://noorak.vercel.app/",
+    imageUrl: "/assets/projectImages/noorak-web.jpg",
+    mockupUrl: "/assets/projectImages/noorak-web.jpg",
+    skillsUsed: [
+      "Flutter",
+      "Drift SQLite + FTS5",
+      "Clean Architecture",
+      "Next.js 16",
+      "Supabase",
+    ],
+    descriptionPoints: [
+      "Built an open-source, 100% free, zero-tracker Islamic companion featuring a 14-day rolling astronomical Adhan engine (adhan2, AlarmManager.setAlarmClock, isolated MediaPlayback foreground service).",
+      "Engineered a complete offline worship suite: 114-Surah Uthmani Mushaf in Amiri calligraphy, sequential DailyWirdCubit, synchronized Azkar, offline Qibla compass, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
+      "Paired with a bilingual Next.js 16 + Tailwind v4 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
+    ],
+    features: [
+      "Native Lockscreen Adhan Engine (AlarmManager + Foreground Service)",
+      "16,674 Hadiths Indexed Offline via Drift SQLite + FTS5",
+      "114-Surah Uthmani Mushaf & Sequential DailyWirdCubit",
+      "Next.js 16 + Supabase Portal with CPU ABI APK Routing",
+      "SHA-256 Release Verification & SEO/GEO (llms.txt)",
+    ],
+    techMobile: ["Flutter (Android & iOS)", "Clean Architecture", "Drift SQLite + FTS5", "adhan2"],
+    techBackend: ["Next.js 16", "Tailwind v4", "Supabase", "Open Islamic APIs"],
+    techTools: ["AlarmManager", "GitHub Releases", "SHA-256 Checksums"],
+    architectureFlow: [
+      "Flutter UI & DailyWirdCubit",
+      "Drift SQLite + FTS5",
+      "Native Alarm Foreground Service",
+      "Next.js 16 & Supabase Portal",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Ensuring Adhan alarms fire reliably across strict Android OEM battery optimizations without trackers or background bloat.",
+        solution:
+          "Implemented a 14-day rolling astronomical schedule via adhan2, AlarmManager.setAlarmClock, and an isolated MediaPlayback foreground service.",
+      },
+      {
+        challenge:
+          "Instant offline full-text search across 16,674 Hadiths in Arabic and English.",
+        solution:
+          "Indexed the entire Hadith corpus locally inside SQLite using Drift with FTS5 virtual tables for sub-50ms offline search.",
+      },
     ],
   },
   {
     id: "donors-management",
-    name: "Donors Management System (Flutter Desktop)",
+    name: "Donation Management Ecosystem",
     category: "Desktop",
-    isFeatured: true,
+    roleBadge: "Mobile, Desktop & C# API",
+    statusBadge: "Cross-Platform Ecosystem",
     heroDescription:
-      "A robust desktop application designed for donor tracking and administrative management using MVVM architecture.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0",
-    imageUrl: "/assets/projectImages/Hungry.jpg",
-    skillsUsed: ["Flutter Desktop", "MVVM", "SOLID", "Dependency Injection"],
+      "Cross-platform donation ecosystem spanning an Android app, Windows Desktop dashboard, and C# ASP.NET Core backend with Clean Architecture and donor impact scoring.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0/donation_management_system_mobile",
+    skillsUsed: ["Flutter", "Flutter Desktop", "BLoC / Cubit", "Dio", "C# API"],
     descriptionPoints: [
-      "Developed a desktop application using MVVM and Feature-Driven architecture, adhering to SOLID principles.",
-      "Integrated Dependency Injection and implemented comprehensive error handling for data persistence and API tracking.",
-      "Designed intuitive administrative dashboards focusing on data integrity and optimized desktop performance.",
+      "Architected a unified donation ecosystem across Android mobile, Windows desktop administration, and a C# backend API.",
+      "Applied Clean Architecture, BLoC/Cubit state management, Dio networking with error handling, and donor impact scoring.",
+      "Designed intuitive administrative dashboards focused on data integrity, auditability, and desktop performance.",
     ],
     features: [
-      "MVVM & Feature-Driven Architecture",
-      "Comprehensive Error Handling",
-      "Administrative Dashboards",
-      "Desktop Performance Optimization",
+      "Clean Architecture Across Mobile & Desktop",
+      "Donor Impact Scoring & Campaign Tracking",
+      "C# REST API Integration via Dio",
+      "Administrative Dashboards & Reporting",
     ],
-    techMobile: ["Flutter Desktop", "MVVM", "Dart", "get_it"],
-    techBackend: ["Local Storage / API Integration", "Data Persistence"],
-    techTools: ["VS Code", "Git", "Flutter DevTools"],
+    techMobile: ["Flutter (Android & Desktop)", "Dart", "BLoC / Cubit", "Dio", "get_it"],
+    techBackend: ["C# / ASP.NET Core API", "Relational DB Persistence"],
+    techTools: ["VS Code", "Git / GitHub", "Flutter DevTools"],
     architectureFlow: [
-      "Desktop UI",
-      "ViewModel",
-      "Repository Layer",
-      "Data Persistence",
+      "Mobile & Desktop UI",
+      "BLoC / Cubit",
+      "Repository & Dio",
+      "C# Backend API",
     ],
     challenges: [
       {
-        challenge: "Ensuring data integrity across complex administrative forms.",
-        solution: "Implemented strict validation layers within the MVVM ViewModels to catch errors before persistence."
-      }
-    ],
-  },
-  {
-    id: "bookly",
-    name: "Bookly (E-Book Store)",
-    category: "Mobile",
-    heroDescription:
-      "A modern e-book store app with Clean Architecture and immersive animations.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0",
-    imageUrl: "/assets/projectImages/OpenFashion.jpg",
-    mockupUrl: "/assets/projectImages/bookly_mockup.png",
-    skillsUsed: ["Flutter", "Clean Architecture", "Dio", "Animations"],
-    descriptionPoints: [
-      "Built an e-book app with Clean Architecture, featuring robust error handling and Dio for network layers.",
-      "Leveraged BLoC for state management and integrated image caching to enhance performance.",
-      "Delivered a responsive UI with smooth animations and Hero transitions for a premium reading experience.",
-    ],
-    features: [
-      "Clean Architecture Layout",
-      "Dio Network Layer with Interceptors",
-      "Dynamic Image Caching",
-      "Hero Transitions & Smooth Animations",
-    ],
-    techMobile: ["Flutter", "Dart", "BLoC", "Dio"],
-    techBackend: ["Google Books API", "Image Caching"],
-    techTools: ["Postman", "Git", "VS Code"],
-    architectureFlow: [
-      "Presentation Layer",
-      "Domain Layer",
-      "Data Layer",
-      "External API",
-    ],
-    challenges: [
-      {
-        challenge: "Handling large image loading without stuttering the UI.",
-        solution: "Implemented an advanced image caching layer and reused cached network images strategically."
-      }
+        challenge:
+          "Keeping donor records, pledges, and impact metrics consistent across mobile and desktop clients.",
+        solution:
+          "Enforced strict repository contracts, validation layers, and centralized C# API endpoints consumed cleanly via Dio.",
+      },
     ],
   },
   {
     id: "student-info-system",
-    name: "Student Information System (Flutter Desktop)",
+    name: "Student Information System (Desktop)",
     category: "Desktop",
+    roleBadge: "Windows Desktop (MVVM + Cubit)",
+    statusBadge: "Open Source",
     heroDescription:
-      "A Windows desktop application managing over 500 student records with real-time analytics.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0",
-    imageUrl: "/assets/projectImages/Hungry.jpg",
-    mockupUrl: "/assets/projectImages/hungry_mockup.png",
-    skillsUsed: ["Flutter Desktop", "MVVM", "CRUD", "Custom Storage"],
+      "Windows desktop dashboard managing 500+ student records with real-time analytics, full CRUD workflows, and structured data export.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0/student_info_system",
+    skillsUsed: ["Flutter Desktop", "MVVM", "Cubit", "Analytics", "Export"],
     descriptionPoints: [
-      "Developed a Windows desktop app managing 500+ student records with custom file-based storage.",
-      "Built an interactive analytics dashboard with real-time statistics, complete CRUD operations, and data export functionality.",
-      "Achieved high code quality through MVVM + Cubit architecture with clean, maintainable code.",
+      "Developed a Windows desktop application managing 500+ student records with structured local persistence.",
+      "Built an interactive analytics dashboard with real-time statistics, full CRUD workflows, and CSV/PDF data export.",
+      "Achieved clean, testable separation through MVVM + Cubit architecture.",
     ],
     features: [
-      "500+ Record Management",
+      "500+ Student Records Management",
       "Interactive Analytics Dashboard",
-      "Real-time Statistics",
-      "Data Export (CSV/PDF)",
+      "Real-Time Statistics & Search",
+      "Structured CSV/PDF Data Export",
     ],
     techMobile: ["Flutter Windows", "Dart", "MVVM", "Cubit"],
-    techBackend: ["Custom File-based storage", "Local Persistence"],
+    techBackend: ["Local Persistence & File Storage"],
     techTools: ["VS Code", "Windows SDK", "Git"],
-    architectureFlow: [
-      "Windows UI",
-      "Cubit Logic",
-      "Storage Service",
-      "Local Files",
-    ],
+    architectureFlow: ["Windows UI", "MVVM + Cubit", "Storage Service", "Local Files"],
     challenges: [
       {
-        challenge: "Achieving high code quality while handling complex CRUD operations.",
-        solution: "Adhered strictly to MVVM patterns and used Cubit for lightweight, testable state management."
-      }
+        challenge: "Maintaining responsive filtering and analytics over 500+ desktop records.",
+        solution:
+          "Used MVVM + Cubit to isolate state computations and keep desktop table rendering smooth.",
+      },
     ],
   },
   {
-    id: "open-fashion",
-    name: "Open Fashion (E-Store)",
-    category: "Mobile",
+    id: "portfolio-web",
+    name: "Interactive Developer Portfolio",
+    category: "Other",
+    roleBadge: "Next.js 16 & TypeScript",
+    statusBadge: "Live Production",
     heroDescription:
-      "A pixel-perfect recreation of high-fidelity Figma designs into a functional e-commerce app.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0/open_fashion",
-    imageUrl: "/assets/projectImages/OpenFashion.jpg",
-    mockupUrl: "/assets/projectImages/open_fashon_mockup.png",
-    skillsUsed: ["Flutter", "Provider", "Figma", "Animations"],
+      "Bilingual (EN/AR) Next.js 16 portfolio engineered for Freelance & Agency conversion with interactive Clean Architecture & 60 FPS visualizers.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0/portfolio-web",
+    liveUrl: "https://ibrahim-nasser.vercel.app",
+    skillsUsed: ["Next.js 16", "TypeScript", "Tailwind CSS", "Framer Motion", "RTL/LTR"],
     descriptionPoints: [
-      "Developed a pixel-perfect UI from Figma designs, focusing on high-performance reusable custom widgets.",
-      "Managed app state using Provider and implemented smooth animations for a premium user experience.",
+      "Designed and engineered a focused 5-page portfolio tailored for Freelance/Agency clients and Tech Leads.",
+      "Built bilingual EN/AR localization with full RTL layout parity, floating section navigation, and interactive code visualizers.",
+      "Deployed with static generation (SSG) and dynamic route metadata for optimal SEO.",
     ],
     features: [
-      "Pixel-Perfect Figma Replication",
-      "Reusable Custom Widget Library",
-      "Smooth Micro-animations",
-      "Provider State Management",
+      "Focused 5-Page Conversion Architecture",
+      "Full Bilingual EN/AR & RTL Support",
+      "Interactive Clean Architecture & Profiling Tabs",
+      "Static Generation (SSG) & SEO Metadata",
     ],
-    techMobile: ["Flutter", "Dart", "Provider", "Animations API"],
-    techBackend: ["Mock JSON / Local Data"],
-    techTools: ["Figma", "Git", "VS Code"],
-    architectureFlow: [
-      "Flutter UI",
-      "Provider Model",
-      "Local Repository",
-      "Design Specs",
-    ],
+    techMobile: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4"],
+    techBackend: ["Vercel Static Hosting & Redirects"],
+    techTools: ["Framer Motion", "Lucide Icons", "GitHub"],
+    architectureFlow: ["App Router SSG", "Feature Modules", "Locale Context", "Vercel Edge"],
     challenges: [
       {
-        challenge: "Reproducing exact design specs from Figma accurately.",
-        solution: "Used inspector tools and precise custom widget geometry to ensure 1:1 design fidelity."
-      }
+        challenge: "Balancing deep engineering proof with fast client-first navigation.",
+        solution:
+          "Consolidated 8 routes into 5 focused pages and merged Architecture + Profiling into a single tabbed showcase.",
+      },
     ],
   },
 ];
 
 export const skillCategories: SkillCategoryModel[] = [
   {
-    title: "Mobile & Cross-Platform Engineering",
+    title: "Cross-Platform & UI Engineering",
     iconName: "Smartphone",
     skills: [
-      "Flutter",
-      "Dart",
+      "Flutter (Mobile & Desktop POS)",
+      "Dart (Null Safety & Isolates)",
       "BLoC / Cubit",
-      "Provider",
-      "MVVM & MVC",
-      "Clean Architecture",
-      "Responsive UI",
-      "Localization & Internationalization",
-      "State Management",
-      "App Performance Profiling",
+      "Clean Architecture & MVVM",
+      "GetIt DI & Dartz (Either)",
+      "Next.js 16 & TypeScript",
+      "Bilingual RTL / LTR UX",
+      "60 FPS Profiling & DevTools",
     ],
   },
   {
-    title: "Software Architecture & CS Principles",
-    iconName: "ShieldCheck",
+    title: "Data, Offline-First & Real-Time",
+    iconName: "Database",
     skills: [
-      "SOLID Design Principles",
-      "Clean Coding & Refactoring",
-      "Object-Oriented Programming (OOP)",
-      "Data Structures & Algorithms",
-      "Systems Analysis & Design",
-      "UML Modeling",
-      "Software Development Life Cycle (SDLC)",
+      "Drift SQLite + FTS5",
+      "PostgreSQL (Multi-Tenant)",
+      "Supabase",
+      "SignalR Real-Time Sync",
+      "Dio & REST Interceptors",
+      "Microsoft SQL Server",
+      "Hive Local Caching",
     ],
   },
   {
-    title: "Backend Development, APIs & Databases",
+    title: "Backend, AI & Systems",
     iconName: "Server",
     skills: [
-      "ASP.NET Core",
-      "C#",
-      "Entity Framework (EF) Core",
-      "RESTful APIs & Integration",
-      "HTTPS & Authentication",
-      "Firebase",
-      "Microsoft SQL Server",
-      "SQLite",
-      "MongoDB (NoSQL)",
-      "ERD & Database Design",
+      "Python RAG (ChromaDB ONNX)",
+      "BM25 Hybrid Retrieval & SSE",
+      "ASP.NET Core & C#",
+      "NestJS",
+      "4-Tier RBAC & JWT/Refresh",
+      "C++ & Data Structures",
     ],
   },
   {
-    title: "UI/UX & Product Design Systems",
+    title: "Workflow, CI/CD & Quality",
+    iconName: "ShieldCheck",
+    skills: [
+      "Agentic AI-Native Engineering",
+      "Spec-Driven Architecture",
+      "GitHub Actions CI/CD",
+      "Split-ABI & AAB Pipelines",
+      "Unit & Widget Testing",
+      "SOLID & Clean Code",
+    ],
+  },
+  {
+    title: "UI/UX & Product Leadership",
     iconName: "Palette",
     skills: [
-      "Figma",
+      "Figma Design Systems",
+      "Cross-Team Technical Leadership",
+      "API Contract Definition",
       "Wireframing & Prototyping",
-      "User-Centered Design (UCD)",
-      "UX Fundamentals & Usability",
-      "Responsive UI Layouts",
-      "Adobe Illustrator",
-    ],
-  },
-  {
-    title: "Tools, Version Control & Leadership",
-    iconName: "Wrench",
-    skills: [
-      "Git",
-      "GitHub",
-      "GitFlow",
-      "Android Studio",
-      "VS Code",
-      "Postman",
-      "Linux / Terminal",
-      "Technical Team Leadership",
+      "GDG Mobile Track Mentorship",
     ],
   },
 ];
@@ -511,7 +563,8 @@ export const certifications: CertificateModel[] = [
     date: "Jul 2025",
     category: "Mobile",
     imageUrl: "/assets/certificate/Flutter_106.jpg",
-    description: "Developed cross-platform mobile applications using Flutter & Dart in a hybrid environment.",
+    description:
+      "Developed cross-platform mobile applications using Flutter & Dart in a hybrid environment.",
     skillsAcquired: ["Dart", "Flutter", "Problem Solving", "OOP", "Android Studio"],
   },
   {
