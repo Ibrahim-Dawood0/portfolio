@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
@@ -137,21 +137,16 @@ export const HeroSection = () => {
       <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-end">
         {/* Top Header Layer Stack (Eyebrow + H1 at z-10 BEHIND Portrait z-20; Interactive Roles at z-30 ABOVE) */}
         <div className="relative select-none text-center">
-          <motion.div
+          <m.div
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-10 space-y-1 sm:space-y-1.5"
           >
             {/* Micro Architectural Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80"
-            >
+            <div className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80">
               <span className="w-8 h-px bg-gradient-to-r from-transparent to-[#DDA15E]/50" aria-hidden="true" />
               <span>{t("hero.specEyebrow")}</span>
               <span className="w-8 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/50" aria-hidden="true" />
-            </motion.div>
+            </div>
 
             {/* Giant H1 paints immediately at opacity: 1 for optimal LCP */}
             <h1
@@ -160,31 +155,21 @@ export const HeroSection = () => {
               {locale === "ar" ? "إبراهيم داود" : "IBRAHIM DAWOOD"}
             </h1>
 
-            {/* Mobile/Tablet Unified Role Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.06 }}
-              className="relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
-            >
+            {/* Mobile/Tablet Unified Role Subtitle (paints immediately at opacity: 1) */}
+            <p className="relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300">
               <span>{t("hero.roleHeadline")} </span>
               <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
                 {t("hero.roleHeadlineAccent")}
               </span>
-            </motion.p>
-          </motion.div>
+            </p>
+          </m.div>
 
           {/* Desktop Split Role Typography in Independent z-30 Stacking Layer ABOVE Portrait */}
-          <motion.div
+          <m.div
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-30 hidden lg:block mt-1 2xl:mt-1.5 pointer-events-none"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="grid grid-cols-12 items-center"
-            >
+            <div className="grid grid-cols-12 items-center">
               <div className="col-span-5 text-end pe-10 2xl:pe-14 rtl:pe-8 rtl:2xl:pe-12">
                 <span
                   onPointerEnter={handleDesktopPointerEnter("software")}
@@ -212,19 +197,14 @@ export const HeroSection = () => {
                   {t("hero.roleHeadlineAccent")}
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </m.div>
         </div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
         <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-4">
-          {/* Start Column: Availability, Value Pitch, Primary Gold CTA, Borderless Venture Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.14 }}
-            className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start"
-          >
+          {/* Start Column: Availability, Value Pitch, Primary Gold CTA, Borderless Venture Links (Zero opacity:0 LCP delay) */}
+          <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs font-medium backdrop-blur-md">
               <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -275,13 +255,10 @@ export const HeroSection = () => {
                 </React.Fragment>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Center Column (z-20): Commanding Cutout Portrait Overlapping H1 (z-10) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <m.div
             style={{ y: portraitY, scale: portraitScale, opacity: portraitOpacity }}
             className="order-1 md:col-span-12 lg:order-2 lg:col-span-4 lg:-mt-7 xl:-mt-8 2xl:-mt-10 rtl:lg:-mt-5 rtl:xl:-mt-6 rtl:2xl:-mt-8 relative z-20 flex justify-center items-end origin-bottom"
           >
@@ -335,10 +312,10 @@ export const HeroSection = () => {
                   src="/assets/images/me_hero-cutout.png"
                   alt={personalInfo.name}
                   fill
-                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 380px, (max-width: 1536px) 380px, 460px"
+                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 340px, (max-width: 1536px) 350px, 440px"
                   priority
                   fetchPriority="high"
-                  quality={92}
+                  quality={84}
                   className="object-contain object-bottom lg:brightness-[0.78] max-lg:brightness-[0.92] contrast-[1.06] saturate-[0.96]"
                 />
 
@@ -360,8 +337,8 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 380px, 460px"
-                        quality={92}
+                        sizes="(max-width: 1536px) 350px, 440px"
+                        quality={84}
                         className="object-contain object-bottom brightness-[1.18] contrast-[1.05] saturate-[1.06]"
                       />
                     </div>
@@ -381,8 +358,8 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 380px, 460px"
-                        quality={92}
+                        sizes="(max-width: 1536px) 350px, 440px"
+                        quality={84}
                         className="object-contain object-bottom brightness-[1.20] contrast-[1.05] saturate-[1.12]"
                       />
                     </div>
@@ -398,8 +375,8 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 380px, 460px"
-                        quality={92}
+                        sizes="(max-width: 1536px) 350px, 440px"
+                        quality={84}
                         className="object-contain object-bottom brightness-[1.10] contrast-[1.04] saturate-[1.06]"
                       />
                     </div>
@@ -432,15 +409,10 @@ export const HeroSection = () => {
                 />
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* End Column: Architectural ID Seal, Editorial Quote & Crisp 1-Line KPI Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-            className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 xl:pe-8 rtl:xl:pe-0 rtl:xl:ps-8 relative z-30 space-y-4 text-center md:text-end"
-          >
+          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 xl:pe-8 rtl:xl:pe-0 rtl:xl:ps-8 relative z-30 space-y-4 text-center md:text-end">
             {/* Architectural Circular Seal (LTR-Locked SVG textPath) */}
             <div
               dir="ltr"
@@ -509,7 +481,7 @@ export const HeroSection = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

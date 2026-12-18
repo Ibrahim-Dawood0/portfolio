@@ -5,12 +5,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [65, 75, 92],
+    qualities: [65, 75, 84, 92],
     deviceSizes: [360, 640, 750, 828, 1080, 1200],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 360, 384],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 350, 440, 520],
     minimumCacheTTL: 31536000,
   },
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ["lucide-react", "framer-motion", "swiper"],
   },
   async redirects() {

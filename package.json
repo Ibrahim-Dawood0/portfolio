@@ -10,10 +10,10 @@
     "test": "node --test tests/*.test.ts"
   },
   "browserslist": [
-    "chrome >= 100",
-    "firefox >= 100",
-    "safari >= 15.4",
-    "edge >= 100"
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
   ],
   "dependencies": {
     "@types/canvas-confetti": "^1.9.0",

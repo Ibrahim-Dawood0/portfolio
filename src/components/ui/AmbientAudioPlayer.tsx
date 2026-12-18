@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useAudio } from "@/context/AudioContext";
 
 export const AmbientAudioPlayer = () => {
@@ -27,7 +27,7 @@ export const AmbientAudioPlayer = () => {
       {isPlaying && (
         <div className="flex items-end gap-[2px] h-3 px-0.5">
           {[0.5, 1.0, 0.4, 0.8].map((_, i) => (
-            <motion.span
+            <m.span
               key={i}
               animate={{ height: ["30%", "100%", "40%", "80%", "30%"] }}
               transition={{

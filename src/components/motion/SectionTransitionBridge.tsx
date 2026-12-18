@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useScroll, useSpring, useTransform } from "framer-motion";
 
 /**
  * Luxury Editorial architectural horizon divider placed between major sections.
@@ -37,7 +37,7 @@ export const SectionTransitionBridge = () => {
       className="relative w-full h-9 sm:h-10 flex items-center justify-center overflow-hidden pointer-events-none select-none"
     >
       {/* Subtle Petrol-Gold Threshold Atmospheric Wash */}
-      <motion.div
+      <m.div
         style={{ opacity: washOpacity }}
         className="absolute inset-0"
         initial={false}
@@ -49,16 +49,16 @@ export const SectionTransitionBridge = () => {
               "radial-gradient(ellipse 48% 100% at 50% 50%, rgba(221,161,94,0.16) 0%, rgba(42,111,125,0.09) 55%, transparent 82%)",
           }}
         />
-      </motion.div>
+      </m.div>
 
       {/* Center-Out 1px Architectural Horizon Hairline */}
-      <motion.div
+      <m.div
         style={{ scaleX: lineScaleX, opacity: lineOpacity }}
         className="w-full max-w-[92%] h-px bg-gradient-to-r from-transparent via-[#DDA15E]/80 to-transparent"
       />
 
       {/* Precision Geometric Diamond Emblem */}
-      <motion.div
+      <m.div
         style={{
           rotate: diamondRotate,
           scale: diamondScale,
@@ -67,7 +67,7 @@ export const SectionTransitionBridge = () => {
         className="absolute flex items-center justify-center w-3 h-3 border border-[#DDA15E]/85 bg-[#090D10]"
       >
         <span className="w-1 h-1 bg-[#DDA15E]" />
-      </motion.div>
+      </m.div>
     </div>
   );
 };

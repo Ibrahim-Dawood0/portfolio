@@ -33,12 +33,39 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(css, /\[dir="rtl"\]\s+\.font-mono\s*\{\s*font-family:\s*"JetBrains Mono",\s*"Readex Pro",\s*var\(--next-font-mono\)/);
   });
 
-  it("renders Hero H1 immediately for LCP and defers hover cutout overlays", () => {
+  it("renders Hero section and route template immediately without opacity:0 LCP delay and tightens image sizes", () => {
     const hero = readSrc("src/features/home/sections/HeroSection.tsx");
+    const template = readSrc("src/app/template.tsx");
+    const nextConfig = readSrc("next.config.ts");
 
     assert.match(hero, /const \[spotlightMounted, setSpotlightMounted\] = useState\(false\)/);
     assert.match(hero, /\{spotlightMounted && \(/);
-    assert.doesNotMatch(hero, /motion\.h1[\s\S]{0,180}opacity:\s*0/);
+    assert.doesNotMatch(hero, /initial=\{\{\s*opacity:\s*0/);
+    assert.doesNotMatch(template, /initial=\{\{\s*opacity:\s*0\s*\}\}[\s\S]{0,120}\{children\}/);
+    assert.match(hero, /sizes="\(max-width: 640px\) 260px, \(max-width: 1024px\) 340px, \(max-width: 1536px\) 350px, 440px"/);
+    assert.match(hero, /quality=\{84\}/);
+    assert.match(nextConfig, /inlineCss:\s*true/);
+    assert.match(nextConfig, /imageSizes:\s*\[16,\s*32,\s*48,\s*64,\s*96,\s*128,\s*256,\s*350,\s*440,\s*520\]/);
+  });
+
+  it("defers below-the-fold solution mockup DOM via dynamic imports + IntersectionObserver", () => {
+    const stage = readSrc("src/features/home/sections/SolutionStagePreview.tsx");
+
+    assert.match(stage, /ssr:\s*false/);
+    assert.match(stage, /IntersectionObserver/);
+    assert.match(stage, /min-h-\[340px\]/);
+  });
+
+  it("uses LazyMotion + modern browserslist baseline to trim unused and legacy JS", () => {
+    const provider = readSrc("src/components/motion/MotionProvider.tsx");
+    const pkg = readSrc("package.json");
+    const navbar = readSrc("src/components/shared/Navbar.tsx");
+
+    assert.match(provider, /LazyMotion/);
+    assert.match(provider, /import\(["']framer-motion["']\)\.then/);
+    assert.match(pkg, /chrome >= 111/);
+    assert.match(pkg, /safari >= 16\.4/);
+    assert.doesNotMatch(navbar, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
   });
 
   it("ensures all dot carousel controls meet 24x24px minimum tap target sizing", () => {

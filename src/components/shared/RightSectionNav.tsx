@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useTranslation } from "@/context/LanguageContext";
 
 interface SectionConfig {
@@ -131,7 +131,7 @@ export const RightSectionNav = () => {
                 }`}
               />
               {isActive && (
-                <motion.span
+                <m.span
                   layoutId="rightSectionActiveIndicator"
                   transition={{ type: "spring", stiffness: 280, damping: 28 }}
                   className="absolute inset-y-0 right-0 w-7 h-[2px] my-auto rounded-full bg-gradient-to-l from-[#DDA15E] to-[#E9B97E] shadow-[0_0_10px_rgba(221,161,94,0.65)]"

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { m, useInView, useScroll, useTransform } from "framer-motion";
 
 /** Signature Luxury Editorial easing curve: crisp arrival, silky deceleration, zero bounce. */
 export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -27,13 +27,13 @@ export const EditorialHeadingReveal = ({
 
   return (
     <div ref={maskRef} className={`overflow-hidden pb-1 ${className}`}>
-      <motion.div
+      <m.div
         initial={{ y: "65%", opacity: 0 }}
         animate={isInView ? { y: "0%", opacity: 1 } : { y: "65%", opacity: 0 }}
         transition={{ duration: 0.6, delay, ease: LUXURY_EASE }}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 };
@@ -64,13 +64,13 @@ export const SectionDepthReveal = ({
   const opacity = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   return (
-    <motion.div
+    <m.div
       ref={containerRef}
       style={{ scale, y, opacity }}
       className={`origin-top ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -94,14 +94,14 @@ export const EditorialFadeRise = ({
 
   return (
     <div ref={containerRef}>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 16 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
         transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

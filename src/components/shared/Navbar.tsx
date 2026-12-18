@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import {
   Download,
@@ -154,7 +154,7 @@ export const Navbar = () => {
                     }`}
                   >
                     {isActive && (
-                      <motion.div
+                      <m.div
                         layoutId="activeNavPill"
                         className="absolute inset-0 rounded-full bg-[#10171D] border border-[#DDA15E]/35 z-[-1]"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
@@ -210,7 +210,7 @@ export const Navbar = () => {
 
                 <AnimatePresence>
                   {contactPopoverOpen && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -257,7 +257,7 @@ export const Navbar = () => {
                           );
                         })}
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -291,7 +291,7 @@ export const Navbar = () => {
         {/* Mobile Categorized Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -395,7 +395,7 @@ export const Navbar = () => {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </header>
