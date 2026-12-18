@@ -361,4 +361,26 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(tech, /rtl:tracking-normal/);
     assert.match(tech, /rtl:-scale-x-100/);
   });
+
+  it("enforces Phase 4 /about LazyMotion m.*, lg timeline, mobile domain pills, and lightbox scroll safety", () => {
+    const about = readSrc("src/features/about/sections/AboutSection.tsx");
+    const experience = readSrc("src/features/about/sections/ExperienceSection.tsx");
+    const skills = readSrc("src/features/about/sections/SkillsSection.tsx");
+    const certs = readSrc("src/features/recognition/sections/CertificatesSection.tsx");
+
+    for (const src of [about, experience, skills, certs]) {
+      assert.doesNotMatch(src, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    }
+
+    assert.match(experience, /hidden lg:block absolute right-0 top-10/);
+    assert.match(experience, /motion-reduce:animate-none/);
+
+    assert.match(skills, /lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar/);
+    assert.match(skills, /min-h-\[44px\] flex items-center font-mono text-xs font-semibold/);
+
+    assert.match(certs, /document\.body\.style\.overflow = "hidden"/);
+    assert.match(certs, /max-h-\[90dvh\]/);
+    assert.match(certs, /text-base sm:text-xs font-mono text-white/);
+    assert.match(certs, /min-w-\[44px\] min-h-\[44px\]/);
+  });
 });
