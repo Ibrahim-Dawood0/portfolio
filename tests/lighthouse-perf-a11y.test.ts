@@ -81,6 +81,42 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.doesNotMatch(chapter, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
   });
 
+  it("renders /work project cards with hybrid Spotlight + Studio grid, custom stages, and LazyMotion", () => {
+    const workSection = readSrc("src/features/work/sections/ProjectsSection.tsx");
+    const caseCard = readSrc("src/components/shared/EditorialCaseRow.tsx");
+    const visualStage = readSrc("src/components/shared/ProjectVisualStage.tsx");
+
+    assert.match(workSection, /resolvedShowcaseCards/);
+    assert.match(workSection, /lg:grid-cols-12/);
+    assert.match(workSection, /layoutId="workFilterPill"/);
+    assert.doesNotMatch(workSection, /from\s+["']framer-motion["'][\s\S]{0,30}\bmotion\b/);
+    assert.match(caseCard, /ProjectVisualStage/);
+    assert.match(caseCard, /lg:col-span-12/);
+    assert.match(caseCard, /lg:col-span-6/);
+    assert.doesNotMatch(caseCard, /isReversed/);
+    assert.doesNotMatch(caseCard, /from\s+["']framer-motion["'][\s\S]{0,30}\bmotion\b/);
+    assert.match(visualStage, /project\.id === "mot7km"/);
+    assert.match(visualStage, /project\.id === "studysync"/);
+    assert.match(visualStage, /project\.id === "client-portfolio-admin"/);
+  });
+
+  it("structures /project/[id] as Story-First Stepper followed by Technical Deep-Dive with LazyMotion", () => {
+    const client = readSrc("src/features/project-detail/components/ProjectDetailClient.tsx");
+    const story = readSrc("src/features/project-detail/components/CaseStoryStepper.tsx");
+    const tech = readSrc("src/features/project-detail/components/CaseTechnicalDeepDive.tsx");
+    const rightNav = readSrc("src/components/shared/RightSectionNav.tsx");
+
+    assert.match(client, /CaseHeroShowcase/);
+    assert.match(client, /CaseStoryStepper/);
+    assert.match(client, /CaseTechnicalDeepDive/);
+    assert.ok(client.indexOf("CaseStoryStepper") < client.indexOf("CaseTechnicalDeepDive"));
+    assert.match(story, /caseStoryRail/);
+    assert.doesNotMatch(story, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
+    assert.match(tech, /caseTechTabPill/);
+    assert.doesNotMatch(tech, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
+    assert.match(rightNav, /pathname\.startsWith\("\/project\/"\)/);
+  });
+
   it("uses LazyMotion + modern browserslist baseline to trim unused and legacy JS", () => {
     const provider = readSrc("src/components/motion/MotionProvider.tsx");
     const pkg = readSrc("package.json");

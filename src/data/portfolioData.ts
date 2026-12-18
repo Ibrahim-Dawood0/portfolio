@@ -5,17 +5,24 @@ export interface ChallengeSolution {
 
 export type PlatformDiscipline = "mobile" | "desktop" | "web";
 
+export type ProjectLayoutWeight = "spotlight" | "card";
+
 export interface ProjectModel {
   id: string;
   name: string;
   nameAr?: string;
   category: "Mobile" | "Desktop" | "Other";
   platforms?: PlatformDiscipline[];
+  layoutWeight?: ProjectLayoutWeight;
   timeline?: string;
   timelineAr?: string;
   isFeatured?: boolean;
   roleBadge?: string;
+  roleBadgeAr?: string;
   statusBadge?: string;
+  statusBadgeAr?: string;
+  highlights?: string[];
+  highlightsAr?: string[];
   heroDescription: string;
   heroDescriptionAr?: string;
   githubUrl: string;
@@ -82,7 +89,7 @@ export const personalInfo = {
   summaryHeadline:
     "Flutter & Cross-Platform Software Engineer · Offline-First Mobile, Desktop & AI Systems",
   summaryDetails:
-    "Computer Science @ Suez Canal University (2027). Co-Founder & Technical Lead at Mot7km, Team Lead at StudySync, and Author of Noorak (نُورَك) — shipping resilient, offline-first Mobile, Desktop & AI-powered products through Agentic AI-Native, Spec-Driven Engineering with Clean Architecture (BLoC/Cubit, get_it, dartz), Drift/SQLite, Python RAG, ASP.NET Core, NestJS, and automated CI/CD.",
+    "Computer Science @ Suez Canal University (2027). Co-Founder & Technical Lead at Mot7km and Creator of Noorak (نُورَك) — shipping resilient, offline-first Mobile, Desktop & AI-powered products through Spec-Driven Engineering with Clean Architecture (BLoC/Cubit, get_it, dartz), Drift/SQLite + FTS5, Win32/Direct2D, Kotlin/Swift native engines, ASP.NET Core, NestJS, and Next.js 16.",
 };
 
 export type EndorsementKind = "project-review" | "linkedin";
@@ -204,41 +211,22 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    title: "Team Lead & Sole Owner (Mobile App & AI System)",
-    titleAr: "قائد الفريق والمسؤول الوحيد (تطبيق الموبايل ونظام AI)",
-    company: "StudySync · Suez Canal University",
-    companyAr: "StudySync · جامعة قناة السويس",
-    date: "2025 – Present",
-    dateAr: "2025 – حتى الآن",
-    startDate: "2025-10-01",
-    descriptionPoints: [
-      "Leading engineering alignment across Web, Landing Portal, and Backend teams while enforcing clean API contracts and unified release standards.",
-      "Sole owner of the offline-first Flutter multi-role app (Student, Instructor, Admin) built with BLoC/Cubit, GetIt, Either<Failure, T>, QR attendance, and an on-device academic bylaw & clash engine.",
-      "Sole owner of the bilingual Python RAG system (ChromaDB ONNX + BM25) with page citations, SSE streaming, auto-generated quizzes, and a 3-branch GitHub Actions CI/CD pipeline.",
-    ],
-    descriptionPointsAr: [
-      "قيادة التكامل الهندسي بين فرق الويب وبوابة الهبوط والباك إند مع توحيد عقود الـ API ومعايير الإطلاق.",
-      "بناء وتطوير تطبيق Flutter كامل متعدد الأدوار (طالب، دكتور، إدارة) بدون إنترنت بـ BLoC/Cubit و GetIt و QR للحضور ومحرك محلي للوائح وتعارضات الجداول.",
-      "بناء نظام Python RAG ثنائي اللغة (ChromaDB ONNX + BM25) مع توثيق الصفحات وبث SSE وتوليد الاختبارات، وخط نشر CI/CD من 3 فروع عبر GitHub Actions.",
-    ],
-  },
-  {
-    title: "Creator & Maintainer",
+    title: "Creator & Principal Maintainer",
     titleAr: "المؤسس والمطور الرئيسي",
-    company: "Noorak (نُورَك) · Open Source",
-    companyAr: "Noorak (نُورَك) · مشروع مفتوح المصدر",
-    date: "2025 – Present",
-    dateAr: "2025 – حتى الآن",
-    startDate: "2025-09-01",
+    company: "Noorak (نُورَك) · Open Source Ecosystem",
+    companyAr: "Noorak (نُورَك) · منظومة وقف خيري مفتوحة المصدر",
+    date: "Nov 2026 – Present",
+    dateAr: "نوفمبر 2026 – حتى الآن",
+    startDate: "2026-11-01",
     descriptionPoints: [
-      "Built an ad-free, zero-tracker Islamic worship sanctuary combining native OS lockscreen Adhan reliability (adhan2, AlarmManager.setAlarmClock) and an offline Qibla compass.",
-      "Engineered a complete offline worship suite with a 114-Surah Uthmani Mushaf, sequential DailyWirdCubit, synchronized Azkar, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
-      "Paired with a Next.js 16 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
+      "Architected an offline-first Islamic worship sanctuary across Android (Kotlin + adhan2), iOS (Swift + BGAppRefreshTask), and Windows Desktop (v0.1.0-beta.1) using the Celestial Sanctuary (3 Devices × 5 Tiers) adaptive system and 16 Clean Architecture feature modules.",
+      "Engineered the Windows Win32/Direct2D interactive Dynamic Island (`Noorak Sanctuary Deck v3`) with 3 focus-free modes, embedded `Amiri` typography, zero-idle-overhead native C++ timers (`WTSRegisterSessionNotification` sleep freeze), `SanctuaryTopNavBar v2`, and `Hero Cockpit` (`5:7`).",
+      "Built dual Drift SQLite databases indexing 16,674 Hadiths via FTS5, a 114-Surah Uthmani Mushaf, autonomous native lockscreen Adhan & Post-Prayer Check-In notifications (`159` unit/widget tests across `41` suites), plus an official Next.js 16.4 + Supabase portal with CPU ABI APK / Windows Beta routing (`24` localization tests).",
     ],
     descriptionPointsAr: [
-      "تطوير تطبيق إسلامي مفتوح المصدر خالٍ من الإعلانات والتتبع يجمع بين موثوقية الأذان على شاشة القفل (AlarmManager) وبوصلة قبلة تعمل بدون إنترنت.",
-      "هندسة بيئة عبادة متكاملة تضم مصحفاً عثمانياً من 114 سورة، والورد اليومي، والأذكار، وفهرسة 16,674 حديثاً محلياً عبر SQLite Drift + FTS5.",
-      "ربط التطبيق ببوابة ويب Next.js 16 + Supabase تدعم توجيه ملفات APK حسب معمارية المعالج والتحقق بـ SHA-256 وملف llms.txt.",
+      "تصميم وبناء منظومة عبادة تعمل بدون إنترنت عبر Android (Kotlin + adhan2) و iOS (Swift + BGAppRefreshTask) و Windows Desktop (`v0.1.0-beta.1`) بلغة Celestial Sanctuary (`3 أجهزة × 5 مستويات`) عبر 16 وحدة معمارية معزولة.",
+      "هندسة الجزيرة التفاعلية على Windows بتقنية Win32/Direct2D (`Noorak Sanctuary Deck v3`) بثلاث وضعيات غير خاطفة للتركيز، وخط Amiri، ومؤقتات C++ بدون استنزاف موارد، مع شريط `SanctuaryTopNavBar v2` وتخطيط `Hero Cockpit`.",
+      "بناء قاعدتي بيانات Drift SQLite (فهرسة 16,674 حديثاً عبر FTS5 + مصحف من 114 سورة) ومحرك أذان ومتابعة صلاة أصلي مغطى بـ 159 اختباراً (41 حزمة)، مع بوابة Next.js 16.4 + Supabase على `noorak.vercel.app` تدعم توجيه إصدارات Android و Windows Beta (24 اختبار تعريب).",
     ],
   },
   {
@@ -303,59 +291,88 @@ export const projects: ProjectModel[] = [
     nameAr: "نُورَك (Noorak) — تطبيق وبوابة عبادة بدون إنترنت",
     category: "Mobile",
     platforms: ["mobile", "desktop", "web"],
-    timeline: "Sep 2025 – Present",
-    timelineAr: "سبتمبر 2025 – حتى الآن",
+    layoutWeight: "spotlight",
+    timeline: "Nov 2026 – Present",
+    timelineAr: "نوفمبر 2026 – حتى الآن",
     isFeatured: true,
-    roleBadge: "Creator & Maintainer",
-    statusBadge: "Open Source · 0 Trackers",
+    roleBadge: "Creator & Principal Maintainer",
+    roleBadgeAr: "المؤسس والمطور الرئيسي",
+    statusBadge: "Waqf Open Source · Android + iOS + Windows Beta",
+    statusBadgeAr: "وقف خيري · Android + iOS + Windows Beta",
+    highlights: [
+      "16,674 Offline Hadiths via Drift FTS5 (<50ms)",
+      "Win32 / Direct2D Sanctuary Deck v3 Desktop Island",
+      "159 Flutter Tests + Next.js 16.4 Release Portal",
+    ],
+    highlightsAr: [
+      "فهرسة 16,674 حديثاً بدون نت عبر Drift FTS5",
+      "جزيرة Windows التفاعلية Win32/Direct2D (Sanctuary Deck v3)",
+      "159 اختباراً للتطبيق + بوابة Next.js 16.4 و Supabase",
+    ],
     heroDescription:
-      "Open-source, ad-free Islamic companion pairing offline Flutter + Drift FTS5 architecture with a Next.js 16 & Supabase release portal.",
+      "Offline-first Islamic companion across Android (v1.1.0), iOS & Windows Desktop (v0.1.0-beta.1 · Sanctuary Deck v3) paired with a Next.js 16.4 & Supabase release portal.",
     heroDescriptionAr:
-      "رفيق إسلامي مفتوح المصدر بدون إعلانات يجمع تطبيق Flutter وبحث 16,674 حديثاً بـ Drift FTS5 مع بوابة Next.js 16 وقاعدة Supabase.",
+      "رفيق عبادة شامل بلا إعلانات أو تتبع عبر Android و iOS و Windows Desktop (مع الجزيرة التفاعلية Direct2D)، وفهرسة 16,674 حديثاً عبر Drift FTS5 وبوابة Next.js 16.4 و Supabase.",
     githubUrl: "https://github.com/Ibrahim-Nasser0/islamic_app",
     liveUrl: "https://noorak.vercel.app/",
     imageUrl: "/assets/projectImages/noorak-web.jpg",
     mockupUrl: "/assets/projectImages/noorak-web.jpg",
     skillsUsed: [
-      "Flutter",
-      "Supabase",
-      "Next.js 16",
+      "Flutter (Android · iOS · Win)",
+      "Win32 & Direct2D Island",
       "Drift SQLite + FTS5",
-      "Clean Architecture",
+      "Kotlin & Swift Native",
+      "Next.js 16.4 & Supabase",
     ],
     descriptionPoints: [
-      "Built an open-source, 100% free, zero-tracker Islamic companion featuring a 14-day rolling astronomical Adhan engine (adhan2, AlarmManager.setAlarmClock, isolated MediaPlayback foreground service).",
-      "Engineered a complete offline worship suite: 114-Surah Uthmani Mushaf in Amiri calligraphy, sequential DailyWirdCubit, synchronized Azkar, offline Qibla compass, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
-      "Paired with a bilingual Next.js 16 + Tailwind v4 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
+      "Engineered 16 isolated Clean Architecture + MVVM (BLoC/Cubit) features across Android, iOS, and Windows Desktop (`v0.1.0-beta.1`) using the Celestial Sanctuary adaptive matrix (`3 Devices × 5 Tiers`, Zero-`isDark`), backed by 159 unit & widget tests across 41 suites.",
+      "Built native Win32/Direct2D Dynamic Island (`Noorak Sanctuary Deck v3`) with `UpdateLayeredWindow`, 3 non-focus-stealing modes, global hotkeys (`Ctrl+Alt+N` / `Ctrl+Alt+S`), `Hero Cockpit (5:7)`, `HeroDayArc`, and zero-overhead `1Hz` native timers.",
+      "Implemented autonomous native offline Adhan & Post-Prayer Check-In engines (`Kotlin` + `adhan2:0.0.7` 14-day schedule & `03:15 AM` auto-replenish + `SanctuaryLockActivity`; `Swift` 64-notification rolling scheduler & `BGAppRefreshTask`) alongside dual Drift SQLite databases (`AppDatabase` + `16,674` Hadith FTS5 catalog).",
+      "Paired with the official bilingual (`AR`/`EN`) Next.js 16.4.6 + React 19 + Supabase portal (`noorak.vercel.app`) offering Auto-OS release routing (`/api/download` for Android ABI APKs & Windows Beta + `SHA-256`), `llms.txt` GEO discovery, maintainer `/admin` dashboard, and 24 localization/ASO tests.",
     ],
     features: [
-      "Native Lockscreen Adhan Engine (AlarmManager + Foreground Service)",
-      "16,674 Hadiths Indexed Offline via Drift SQLite + FTS5",
-      "114-Surah Uthmani Mushaf & Sequential DailyWirdCubit",
-      "Next.js 16 + Supabase Portal with CPU ABI APK Routing",
-      "SHA-256 Release Verification & SEO/GEO (llms.txt)",
+      "Windows Win32/Direct2D Dynamic Island (`Sanctuary Deck v3`) & `Hero Cockpit`",
+      "Autonomous Kotlin (`adhan2`) & Swift Offline Adhan + Post-Prayer Check-In",
+      "Dual Drift SQLite DBs: 16,674 FTS5 Hadiths, 114-Surah Mushaf & Azkar",
+      "Celestial Sanctuary Responsive Matrix (`Mobile · Tablet · Desktop × sm..xxl`)",
+      "Next.js 16.4 + Supabase Portal: ABI/Windows Router, `llms.txt` & `/admin` CMS",
     ],
-    techMobile: ["Flutter (Android & iOS)", "Clean Architecture", "Drift SQLite + FTS5", "adhan2"],
-    techBackend: ["Next.js 16", "Tailwind v4", "Supabase", "Open Islamic APIs"],
-    techTools: ["AlarmManager", "GitHub Releases", "SHA-256 Checksums"],
-    architectureFlow: [
-      "Flutter UI & DailyWirdCubit",
+    techMobile: [
+      "Flutter 3.x (Dart 3.14+)",
+      "Clean Arch + BLoC / Cubit",
+      "Kotlin (adhan2) · Swift",
+      "Win32 / Direct2D / C++",
+    ],
+    techBackend: [
       "Drift SQLite + FTS5",
-      "Native Alarm Foreground Service",
-      "Next.js 16 & Supabase Portal",
+      "Next.js 16.4 + React 19",
+      "Supabase (Postgres + Auth)",
+      "Tailwind CSS v4",
+    ],
+    techTools: [
+      "159 Tests (41 Suites)",
+      "24 Web ASO / i18n Tests",
+      "AlarmManager · BGAppRefresh",
+      "SHA-256 · llms.txt",
+    ],
+    architectureFlow: [
+      "16 Clean Arch Cubit Features (Mobile · Tablet · Desktop)",
+      "Dual Drift SQLite + 16,674 Hadith FTS5 Index",
+      "Native Engines (Kotlin adhan2 · Swift · Win32/Direct2D Island)",
+      "Next.js 16.4 + Supabase Portal & Auto-OS Release Router",
     ],
     challenges: [
       {
         challenge:
-          "Ensuring Adhan alarms fire reliably across strict Android OEM battery optimizations without trackers or background bloat.",
+          "Keeping native Adhan alerts and check-ins 100% reliable across strict Android OEM battery savers, iOS notification caps, and Windows sleep states without background trackers.",
         solution:
-          "Implemented a 14-day rolling astronomical schedule via adhan2, AlarmManager.setAlarmClock, and an isolated MediaPlayback foreground service.",
+          "Built autonomous native engines per OS: Kotlin 14-day rolling cache (`adhan2` + `03:15 AM` replenish + `SanctuaryLockActivity`), Swift 64-slot scheduler (`BGAppRefreshTask` + `ZadNotificationUI`), and a Win32 C++ `1Hz` timer frozen automatically on sleep (`WTSRegisterSessionNotification`).",
       },
       {
         challenge:
-          "Instant offline full-text search across 16,674 Hadiths in Arabic and English.",
+          "Building an always-available Windows Desktop reading & countdown HUD (`Sanctuary Deck v3`) that never steals keyboard focus or drains CPU.",
         solution:
-          "Indexed the entire Hadith corpus locally inside SQLite using Drift with FTS5 virtual tables for sub-50ms offline search.",
+          "Crafted a layered Direct2D/DirectWrite window (`WS_EX_LAYERED | WS_EX_NOACTIVATE`) with cached bitmap brushes, pixel-exact DIB rendering, and zero periodic Flutter MethodChannel polling.",
       },
     ],
   },
@@ -365,11 +382,24 @@ export const projects: ProjectModel[] = [
     nameAr: "StudySync — منظومة جامعية ومساعد ذكاء اصطناعي RAG",
     category: "Mobile",
     platforms: ["mobile", "web"],
+    layoutWeight: "card",
     timeline: "Oct 2025 – Present",
     timelineAr: "أكتوبر 2025 – حتى الآن",
     isFeatured: true,
-    roleBadge: "Team Lead · Mobile & AI Owner",
+    roleBadge: "Graduation Lead · Mobile & AI",
+    roleBadgeAr: "قائد مشروع التخرج · موبايل و AI",
     statusBadge: "Suez Canal University",
+    statusBadgeAr: "مشروع التخرج · جامعة قناة السويس",
+    highlights: [
+      "Offline-First Multi-Role Flutter App & Bylaw Engine",
+      "Hybrid Python RAG (ChromaDB ONNX + BM25) w/ Page Citations",
+      "3-Branch GitHub Actions Split-ABI CI/CD Pipeline",
+    ],
+    highlightsAr: [
+      "تطبيق Flutter متعدد الأدوار بدون نت ومحرك تعارض جداول",
+      "مساعد Python RAG ثنائي اللغة يوثق الإجابات برقم الصفحة",
+      "خط إطلاق تلقائي GitHub Actions من 3 فروع",
+    ],
     heroDescription:
       "Complete university ecosystem for Suez Canal University spanning Web, Backend, a bilingual Python RAG AI tutor, and an offline-first multi-role Flutter app.",
     heroDescriptionAr:
@@ -425,11 +455,24 @@ export const projects: ProjectModel[] = [
     nameAr: "متحكم (Mot7km) — منصة SaaS متعددة الفروع للمطاعم",
     category: "Desktop",
     platforms: ["mobile", "desktop", "web"],
+    layoutWeight: "spotlight",
     timeline: "May 2026 – Present",
     timelineAr: "مايو 2026 – حتى الآن",
     isFeatured: true,
     roleBadge: "Co-Founder & Technical Lead",
-    statusBadge: "Proprietary (Active)",
+    roleBadgeAr: "شريك مؤسس وقائد تقني",
+    statusBadge: "Multi-Branch Commercial SaaS",
+    statusBadgeAr: "منصة تجارية متعددة الفروع",
+    highlights: [
+      "Offline-Resilient Flutter Desktop POS & Staff Apps",
+      "Live Kitchen & Floor Sync (~25ms via SignalR)",
+      "Strict Branch Tenant Isolation & 4-Tier RBAC",
+    ],
+    highlightsAr: [
+      "كاشير سطح مكتب Flutter POS لا يتوقف عند سقوط النت",
+      "مزامنة فورية للمطبخ والصالة والفروع خلال ~25ms",
+      "عزل تام لبيانات الفروع وصلاحيات من 4 مستويات RBAC",
+    ],
     heroDescription:
       "End-to-end restaurant and café ecosystem uniting an owner web dashboard, customer QR menus, offline-resilient Flutter Desktop POS, and live SignalR floor operations.",
     heroDescriptionAr:
@@ -485,11 +528,24 @@ export const projects: ProjectModel[] = [
     nameAr: "موقع بورتفوليو شخصي + لوحة تحكم Supabase",
     category: "Other",
     platforms: ["web"],
+    layoutWeight: "card",
     timeline: "Mar 2026 – Apr 2026",
     timelineAr: "مارس 2026 – أبريل 2026",
     isFeatured: true,
     roleBadge: "Full-Stack Web & CMS",
+    roleBadgeAr: "تطوير ويب ولوحة إدارة",
     statusBadge: "Client Production",
+    statusBadgeAr: "منتج فعلي لعميل",
+    highlights: [
+      "Protected Admin CMS Powered by Supabase Auth & RLS",
+      "Instant Project, Bio & Media Publishing via Storage",
+      "Sub-Second Public Portfolio with On-Demand Revalidation",
+    ],
+    highlightsAr: [
+      "لوحة تحكم محمية عبر Supabase Auth وسياسات RLS",
+      "تعديل المشاريع والصور والنبذة لحظياً بدون مبرمج",
+      "واجهة عرض فائقة السرعة مع تحديث فوري للصفحات",
+    ],
     heroDescription:
       "Bespoke personal portfolio paired with a role-protected Admin Panel powered by Supabase Auth, PostgreSQL RLS, and real-time content publishing.",
     heroDescriptionAr:
@@ -537,11 +593,22 @@ export const projects: ProjectModel[] = [
     nameAr: "منظومة إدارة التبرعات (موبايل وسطح مكتب وAPI)",
     category: "Desktop",
     platforms: ["mobile", "desktop"],
+    layoutWeight: "card",
     timeline: "Feb 2025 – May 2025",
     timelineAr: "فبراير 2025 – مايو 2025",
     isFeatured: false,
     roleBadge: "Mobile, Desktop & C# API",
+    roleBadgeAr: "موبايل وديسكتوب و C# API",
     statusBadge: "Cross-Platform Ecosystem",
+    statusBadgeAr: "منظومة متعددة المنصات",
+    highlights: [
+      "Android Field App + Windows Desktop Admin Suite",
+      "Clean Architecture + Centralized C# ASP.NET API",
+    ],
+    highlightsAr: [
+      "تطبيق ميداني لـ Android ولوحة إدارة Windows Desktop",
+      "ربط مركزي مع خادم ASP.NET Core بالمعمارية النظيفة",
+    ],
     heroDescription:
       "Cross-platform donation ecosystem spanning an Android app, Windows Desktop dashboard, and C# ASP.NET Core backend with Clean Architecture and donor impact scoring.",
     heroDescriptionAr:
@@ -583,10 +650,21 @@ export const projects: ProjectModel[] = [
     nameAr: "نظام معلومات الطلاب (Windows Desktop)",
     category: "Desktop",
     platforms: ["desktop"],
+    layoutWeight: "card",
     timeline: "Nov 2024 – Jan 2025",
     timelineAr: "نوفمبر 2024 – يناير 2025",
     roleBadge: "Windows Desktop (MVVM + Cubit)",
+    roleBadgeAr: "تطبيق سطح مكتب Windows",
     statusBadge: "Open Source",
+    statusBadgeAr: "مفتوح المصدر",
+    highlights: [
+      "500+ Student Records Managed Locally w/ Instant Filter",
+      "Real-Time Analytics & Structured CSV/PDF Export",
+    ],
+    highlightsAr: [
+      "إدارة أكثر من 500 سجل طلابي ببحث وفلترة فورية",
+      "إحصائيات لحظية وتصدير تقارير CSV و PDF",
+    ],
     heroDescription:
       "Windows desktop dashboard managing 500+ student records with real-time analytics, full CRUD workflows, and structured data export.",
     heroDescriptionAr:
@@ -622,16 +700,27 @@ export const projects: ProjectModel[] = [
     nameAr: "البورتفوليو التفاعلي ثنائي اللغة (Next.js 16)",
     category: "Other",
     platforms: ["web"],
+    layoutWeight: "card",
     timeline: "Jan 2026 – Present",
     timelineAr: "يناير 2026 – حتى الآن",
     roleBadge: "Next.js 16 & TypeScript",
+    roleBadgeAr: "Next.js 16 و TypeScript",
     statusBadge: "Live Production",
+    statusBadgeAr: "منشور على الإنترنت",
+    highlights: [
+      "Bilingual AR/EN Editorial System (100 A11y · 100 SEO)",
+      "Adaptive SM→2K Matrix + Dynamic OG & LazyMotion",
+    ],
+    highlightsAr: [
+      "نظام تحريري ثنائي اللغة (100 SEO و 100 Accessibility)",
+      "تجاوب كامل من الموبايل حتى 2K وأداء محسّن",
+    ],
     heroDescription:
       "Bilingual (EN/AR) Next.js 16 portfolio engineered for Freelance & Agency conversion with interactive Clean Architecture & 60 FPS visualizers.",
     heroDescriptionAr:
       "بورتفوليو ثنائي اللغة مبني بـ Next.js 16 مع تصميم تحريري متجاوب من الموبايل حتى 2K وحركات تنقل 60 FPS وتهيئة كاملة لمحركات البحث.",
     githubUrl: "https://github.com/Ibrahim-Nasser0/portfolio-web",
-    liveUrl: "https://ibrahim-nasser.vercel.app",
+    liveUrl: "https://ibrahimdawood.vercel.app",
     skillsUsed: ["Next.js 16", "TypeScript", "Tailwind CSS", "Framer Motion", "RTL/LTR"],
     descriptionPoints: [
       "Designed and engineered a focused 5-page portfolio tailored for Freelance/Agency clients and Tech Leads.",

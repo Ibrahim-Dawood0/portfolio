@@ -1,7 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { ARTICLE_TRACKS, articles } from "../src/data/insightsData.ts";
-import { projects } from "../src/data/portfolioData.ts";
+import { experiences, projects } from "../src/data/portfolioData.ts";
+import { getProjectCaseStudy } from "../src/data/projectCaseStudies.ts";
 import { en } from "../src/i18n/locales/en.ts";
 import { ar } from "../src/i18n/locales/ar.ts";
 
@@ -50,7 +51,42 @@ describe("Content & Bilingual Locale Integrity", () => {
     for (const proj of featured) {
       assert.ok(proj.nameAr && proj.nameAr.length > 0);
       assert.ok(proj.heroDescriptionAr && proj.heroDescriptionAr.length > 0);
+      assert.ok(proj.highlights && proj.highlights.length >= 2);
+      assert.ok(proj.highlightsAr && proj.highlightsAr.length >= 2);
+      assert.ok(proj.layoutWeight === "spotlight" || proj.layoutWeight === "card");
       assert.ok(proj.skillsUsed.length >= 3);
+    }
+  });
+
+  it("keeps StudySync in graduation projects only and dates Noorak from Nov 2026 across About & Work", () => {
+    const hasStudySyncExp = experiences.some((e) =>
+      `${e.company} ${e.title}`.toLowerCase().includes("studysync")
+    );
+    const hasStudySyncProj = projects.some((p) => p.id === "studysync");
+    const noorakExp = experiences.find((e) => e.company.includes("Noorak"));
+    const noorakProj = projects.find((p) => p.id === "noorak");
+
+    assert.equal(hasStudySyncExp, false);
+    assert.equal(hasStudySyncProj, true);
+    assert.ok(noorakExp);
+    assert.equal(noorakExp.startDate, "2026-11-01");
+    assert.match(noorakExp.date, /Nov 2026/);
+    assert.ok(noorakProj);
+    assert.match(noorakProj.timeline ?? "", /Nov 2026/);
+  });
+
+  it("provides full bilingual story steps and technical deep-dive data for Noorak case study", () => {
+    const noorakCase = getProjectCaseStudy("noorak");
+    assert.ok(noorakCase);
+    assert.equal(noorakCase.storyChapters.length, 4);
+    assert.equal(noorakCase.nativeEngines.length, 3);
+    assert.equal(noorakCase.webEndpoints.length, 4);
+    assert.equal(noorakCase.adrChallenges.length, 3);
+
+    for (const ch of noorakCase.storyChapters) {
+      assert.ok(ch.titleAr.trim().length > 0);
+      assert.ok(ch.summaryAr.trim().length > 0);
+      assert.ok(ch.points.length >= 3);
     }
   });
 });

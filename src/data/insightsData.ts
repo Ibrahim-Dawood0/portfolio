@@ -155,30 +155,30 @@ BlocBuilder<CartBloc, CartState>(
   // 02 · Built Projects
   {
     id: "noorak-offline-adhan-fts5",
-    title: "Inside Noorak: 16,674 Offline Hadiths in Drift FTS5 & Lockscreen Adhan",
-    titleAr: "من كواليس نُورَك: فهرسة 16,674 حديث بدون نت ومحرك الأذان الأصلي",
+    title: "Inside Noorak: 16,674 Offline Hadiths, Native Adhan & Win32 Direct2D Island",
+    titleAr: "من كواليس نُورَك: فهرسة 16,674 حديثاً ومحرك الأذان والجزيرة التفاعلية Direct2D",
     slug: "noorak-offline-adhan-fts5",
     category: "Built Projects",
-    date: "Feb 2026",
-    dateAr: "فبراير 2026",
+    date: "Nov 2026",
+    dateAr: "نوفمبر 2026",
     readTime: "7 min read",
     readTimeAr: "7 دقائق للقراءة",
     excerpt:
-      "How Noorak achieves sub-50ms offline Arabic/English Hadith search and reliable Adhan scheduling without trackers or cloud dependency.",
+      "How Noorak combines Drift FTS5 offline search, autonomous Kotlin/Swift Adhan engines, and a Win32/Direct2D Windows Desktop Island across 159 automated tests.",
     excerptAr:
-      "كيف حقق تطبيق نُورَك بحثاً فورياً في أكثر من 16 ألف حديث بدون إنترنت وجدولة أذان موثوقة على شاشة القفل.",
-    tags: ["Noorak", "Drift FTS5", "SQLite", "Android Alarm"],
+      "كيف يجمع نُورَك بين بحث FTS5 لـ 16,674 حديثاً، محرك الأذان الأصلي على Android/iOS، والجزيرة التفاعلية Direct2D على Windows مع بوابة Next.js 16.4.",
+    tags: ["Noorak", "Drift FTS5", "Win32 / Direct2D", "Kotlin & Swift"],
     codeSnippet: `-- Drift SQLite FTS5 Virtual Index Query (<50ms)
 SELECT rowid, arabic_text, book_name
 FROM hadiths_fts
 WHERE hadiths_fts MATCH ?
 ORDER BY rank LIMIT 30;`,
-    content: `Building Noorak meant guaranteeing two non-negotiable user promises: zero trackers and instant offline reliability across Android, Desktop, and the Next.js release portal.
+    content: `Building Noorak meant guaranteeing two non-negotiable promises: zero trackers and autonomous offline reliability across Android, iOS, Windows Desktop (v0.1.0-beta.1), and the Next.js 16.4 + Supabase portal.
 
 ### Architectural Decisions Behind Noorak
-1. **FTS5 Full-Text Indexing**: Tokenizing 16,674 narrations inside SQLite FTS5 delivered sub-50ms Arabic search without external APIs.
-2. **14-Day Rolling Adhan Engine**: Combining astronomical calculations (adhan2) with AlarmManager.setAlarmClock ensures notifications fire reliably under OEM battery savers.
-3. **Next.js 16 + Supabase Release Portal**: Matches visitor CPU ABI automatically with SHA-256 verification.
+1. **FTS5 Full-Text Indexing**: Indexing 16,674 narrations inside SQLite FTS5 delivered sub-50ms offline Arabic & English search.
+2. **Autonomous Native Engines**: Android (Kotlin adhan2 14-day schedule + 03:15 AM replenish + SanctuaryLockActivity) and iOS (Swift 64-notification rolling scheduler + BGAppRefreshTask) paired with Post-Prayer Check-Ins.
+3. **Win32/Direct2D Sanctuary Deck v3 & Web Portal**: Focus-free DirectWrite desktop island with 0% idle polling alongside noorak.vercel.app (Auto-OS ABI/Windows router, SHA-256, llms.txt, and 159 Flutter tests + 24 web i18n tests).
 
 \`\`\`sql
 -- Drift SQLite FTS5 Virtual Index Query (<50ms)
@@ -187,12 +187,12 @@ FROM hadiths_fts
 WHERE hadiths_fts MATCH ?
 ORDER BY rank LIMIT 30;
 \`\`\``,
-    contentAr: `بناء نُورَك قام على وعدين أساسيين: صفر تتبع، واعتمادية كاملة بدون إنترنت عبر الموبايل وسطح المكتب وبوابة Next.js.
+    contentAr: `بناء منظومة نُورَك قام على مبدأين أساسيين: صفر إعلانات أو تتبع، واعتمادية كاملة بدون إنترنت عبر Android و iOS و Windows Desktop (v0.1.0-beta.1) وبوابة Next.js 16.4 + Supabase.
 
 ### أهم القرارات الهندسية في نُورَك
-1. **فهرسة FTS5 النصية**: فهرسة 16,674 حديثاً داخل SQLite وفّرت بحثاً عربياً وإنجليزياً في أقل من 50ms بدون سيرفر.
-2. **محرك الأذان الاستباقي**: جدولة فلكية لـ 14 يوماً عبر adhan2 وAlarmManager.setAlarmClock لتخطي قيود توفير البطارية.
-3. **بوابة Next.js 16 وSupabase**: اختيار حزمة الـ APK المناسبة للمعالج تلقائياً مع توثيق SHA-256.
+1. **فهرسة FTS5 النصية**: فهرسة 16,674 حديثاً داخل SQLite وفّرت بحثاً عربياً وإنجليزياً في أقل من 50ms محلياً.
+2. **محرك الأذان ومتابعة الصلاة الأصلي**: جدولة فلكية ذاتية التجدد في Android (Kotlin + adhan2) و iOS (Swift + BGAppRefreshTask) مع شاشة قفل أصلية وإشعار متابعة ما بعد الأذان.
+3. **الجزيرة التفاعلية Direct2D وبوابة الويب**: نافذة Win32 شفافة بلا استهلاك للموارد بجانب بوابة noorak.vercel.app (توجيه تلقائي لملفات Android و Windows Beta وتوثيق SHA-256 و llms.txt مع 159 اختباراً للتطبيق و 24 اختباراً للبوابة).
 
 \`\`\`sql
 -- Drift SQLite FTS5 Virtual Index Query (<50ms)

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Search,
   X,
@@ -83,19 +83,49 @@ export const ProjectsSection = () => {
   const isDefaultUnfiltered =
     selectedPlatform === "All" && searchQuery.trim() === "";
 
-  const flagshipProjects = isDefaultUnfiltered
-    ? filteredProjects.filter((p) => p.isFeatured)
-    : filteredProjects;
+  const flagshipProjects = useMemo(() => {
+    const base = isDefaultUnfiltered
+      ? filteredProjects.filter((p) => p.isFeatured)
+      : filteredProjects;
+
+    // Group Spotlight ecosystems first (`12 cols`), followed by paired Studio cards (`6 cols`)
+    return [...base].sort((a, b) => {
+      const aWeight = a.layoutWeight === "spotlight" ? 0 : 1;
+      const bWeight = b.layoutWeight === "spotlight" ? 0 : 1;
+      return aWeight - bWeight;
+    });
+  }, [filteredProjects, isDefaultUnfiltered]);
+
   const archiveProjects = isDefaultUnfiltered
     ? filteredProjects.filter((p) => !p.isFeatured)
     : [];
+
+  // Prevent trailing solo 6-col card from leaving an awkward empty half-row on desktop
+  const resolvedShowcaseCards = useMemo(() => {
+    const cardIndices: number[] = [];
+    const items = flagshipProjects.map((project, idx) => {
+      const weight: "spotlight" | "card" =
+        project.layoutWeight === "spotlight" ? "spotlight" : "card";
+      if (weight === "card") cardIndices.push(idx);
+      return { project, weight };
+    });
+
+    if (cardIndices.length % 2 === 1) {
+      const lastCardIdx = cardIndices[cardIndices.length - 1];
+      if (lastCardIdx !== undefined) {
+        items[lastCardIdx] = { ...items[lastCardIdx], weight: "spotlight" };
+      }
+    }
+
+    return items;
+  }, [flagshipProjects]);
 
   const renderLedgerRow = (project: ProjectModel, displayNum: string, delayIdx: number) => {
     const title = isAr && project.nameAr ? project.nameAr : project.name;
     const timeline = isAr && project.timelineAr ? project.timelineAr : project.timeline;
 
     return (
-      <motion.div
+      <m.div
         key={project.id}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -175,7 +205,7 @@ export const ProjectsSection = () => {
             <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
           </Link>
         </div>
-      </motion.div>
+      </m.div>
     );
   };
 
@@ -251,12 +281,19 @@ export const ProjectsSection = () => {
                   key={cat.key}
                   type="button"
                   onClick={() => setSelectedPlatform(cat.key)}
-                  className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all duration-300 cursor-pointer border ${
+                  className={`relative inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors duration-300 cursor-pointer border z-10 ${
                     isActive
-                      ? "bg-[#10171D] border-[#DDA15E]/65 text-[#DDA15E]"
+                      ? "border-[#DDA15E]/65 text-[#DDA15E]"
                       : "bg-transparent border-white/10 text-gray-300 hover:bg-[#10171D]/70 hover:border-white/25 hover:text-white"
                   }`}
                 >
+                  {isActive && (
+                    <m.span
+                      layoutId="workFilterPill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#10171D] -z-10"
+                    />
+                  )}
                   <span>{cat.label}</span>
                   <span dir="ltr" className="opacity-70 text-[10px]">
                     ({count})
@@ -343,20 +380,23 @@ export const ProjectsSection = () => {
         </div>
       )}
 
-      {/* Dual-Tier Editorial View */}
+      {/* Hybrid Depth-Driven Architectural Showcase (Spotlight 12-col + Studio 6-col Pairs) */}
       {viewMode === "editorial" && filteredProjects.length > 0 && (
-        <div>
-          {flagshipProjects.map((project, idx) => (
-            <EditorialCaseRow
-              key={project.id}
-              project={project}
-              index={idx}
-              onQuickView={setActiveProject}
-            />
-          ))}
+        <div className="pt-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {resolvedShowcaseCards.map(({ project, weight }, idx) => (
+              <EditorialCaseRow
+                key={project.id}
+                project={project}
+                index={idx}
+                variant={weight}
+                onQuickView={setActiveProject}
+              />
+            ))}
+          </div>
 
           {archiveProjects.length > 0 && (
-            <div className="pt-10 mt-4 border-t border-white/10 space-y-4">
+            <div className="pt-10 border-t border-white/10 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-mono text-xs uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E] font-semibold">
                   {t("projects.archiveHeading")}

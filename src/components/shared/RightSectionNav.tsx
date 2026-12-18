@@ -50,6 +50,14 @@ export const RightSectionNav = () => {
         { id: "contact-form", label: t("rightNav.inquiry") },
         { id: "faq", label: t("rightNav.faq") },
       ];
+    } else if (pathname.startsWith("/project/")) {
+      return [
+        { id: "case-hero", label: t("rightNav.overview") },
+        { id: "case-story", label: t("rightNav.story") },
+        { id: "case-engineering", label: t("rightNav.engineering") },
+        { id: "case-challenges", label: t("rightNav.decisions") },
+        { id: "contact", label: t("rightNav.contact") },
+      ];
     }
     return [
       { id: "hero", label: t("rightNav.intro") },
