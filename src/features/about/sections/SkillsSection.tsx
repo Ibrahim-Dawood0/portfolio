@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { skillCategories } from "@/data/portfolioData";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 import {
@@ -98,7 +98,7 @@ export const SkillsSection = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
           <div className="space-y-3.5 max-w-3xl">
             <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
               <span>{t("skills.eyebrow")}</span>
             </div>
 
@@ -118,7 +118,7 @@ export const SkillsSection = () => {
 
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors shrink-0 self-start lg:self-auto"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors shrink-0 self-start lg:self-auto"
           >
             <span>{t("skills.exploreAppliedWork")}</span>
             <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -126,12 +126,43 @@ export const SkillsSection = () => {
         </div>
 
         {/* 12-Col Asymmetric Domain Selector Rail + Focused Specification Console */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Start Rail (5 cols): Frameless Hairline Selector List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Mobile & Tablet Horizontal Domain Pills (immediate above-the-fold feedback!) */}
           <div
             role="tablist"
             aria-label={t("skills.selectDomainHint")}
-            className="lg:col-span-5 divide-y divide-white/[0.08] border-y border-white/[0.08]"
+            className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          >
+            {skillCategories.map((cat, idx) => {
+              const title = isAr && cat.titleAr ? cat.titleAr : cat.title;
+              const isSelected = activeDomainIdx === idx;
+              return (
+                <button
+                  key={`mob-${cat.title}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveDomainIdx(idx)}
+                  className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#10171D] border-[#DDA15E]/60 text-[#E9B97E]"
+                      : "bg-[#0C1319]/70 border-white/10 text-gray-300 hover:border-white/25"
+                  }`}
+                >
+                  <span dir="ltr" className={isSelected ? "text-[#DDA15E]" : "text-gray-500"}>
+                    0{idx + 1}
+                  </span>
+                  <span className="whitespace-nowrap">{title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop Start Rail (5 cols): Frameless Hairline Selector List */}
+          <div
+            role="tablist"
+            aria-label={t("skills.selectDomainHint")}
+            className="hidden lg:block lg:col-span-5 divide-y divide-white/[0.08] border-y border-white/[0.08]"
           >
             {skillCategories.map((cat, idx) => {
               const Icon = DOMAIN_ICONS[cat.iconName] ?? Smartphone;
@@ -154,7 +185,7 @@ export const SkillsSection = () => {
                 >
                   {/* Animated Active Edge Indicator */}
                   {isSelected && (
-                    <motion.span
+                    <m.span
                       layoutId="activeSkillRail"
                       transition={{ stiffness: 280, damping: 28, type: "spring" }}
                       className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-[#DDA15E]"
@@ -184,7 +215,7 @@ export const SkillsSection = () => {
                       >
                         {title}
                       </h3>
-                      <p dir="ltr" className="font-mono text-[11px] text-gray-500">
+                      <p dir="ltr" className="font-mono text-[11px] text-gray-500 rtl:text-end truncate">
                         {cat.skills.slice(0, 3).join(" · ")}
                       </p>
                     </div>
@@ -208,29 +239,30 @@ export const SkillsSection = () => {
           <div className="lg:col-span-7">
             <div className="rounded-2xl sm:rounded-3xl bg-[#0C1319]/90 border border-white/10 overflow-hidden shadow-2xl">
               {/* Studio Chrome Header */}
-              <div
-                dir="ltr"
-                className="flex items-center justify-between px-5 py-3.5 bg-[#10171D] border-b border-white/[0.08] font-mono text-[11px]"
-              >
+              <div className="flex items-center justify-between gap-2 px-5 py-3.5 bg-[#10171D] border-b border-white/[0.08] font-mono text-[11px]">
                 <div className="flex items-center gap-2 text-gray-400">
-                  <span className="w-2 h-2 rounded-full bg-[#DDA15E]" />
+                  <span className="w-2 h-2 rounded-full bg-[#DDA15E] shrink-0" />
                   <span className="text-gray-200 font-semibold">
-                    DOMAIN 0{activeDomainIdx + 1} / 0{skillCategories.length}
+                    {isAr
+                      ? `المجال 0${activeDomainIdx + 1} / 0${skillCategories.length}`
+                      : `DOMAIN 0${activeDomainIdx + 1} / 0${skillCategories.length}`}
                   </span>
                 </div>
-                <span className="text-[#98C1C9] font-medium">
-                  {activeCategory.skills.length} CORE MODULES
+                <span className="text-[#98C1C9] font-medium shrink-0">
+                  {isAr
+                    ? `${activeCategory.skills.length} وحدات أساسية`
+                    : `${activeCategory.skills.length} CORE MODULES`}
                 </span>
               </div>
 
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={activeCategory.title}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-6 sm:p-8 space-y-6"
+                  className="p-5 sm:p-8 space-y-6"
                 >
                   <div className="flex items-start gap-4">
                     <div className="p-3 rounded-2xl bg-[#10171D] border border-[#2A6F7D]/45 text-[#DDA15E] shrink-0">
@@ -252,8 +284,8 @@ export const SkillsSection = () => {
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between font-mono text-[11px] uppercase rtl:normal-case tracking-widest rtl:tracking-normal text-[#DDA15E]/90">
                       <span>{t("skills.domainSpecsLabel")}</span>
-                      <span dir="ltr" className="text-gray-500">
-                        PROD · VERIFIED
+                      <span className="text-gray-500">
+                        {isAr ? "إنتاجي · موثّق" : "PROD · VERIFIED"}
                       </span>
                     </div>
 
@@ -282,7 +314,7 @@ export const SkillsSection = () => {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>
@@ -316,7 +348,7 @@ export const SkillsSection = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(cat.id)}
-                  className={`relative pb-3 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative py-2.5 min-h-[44px] flex items-center font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? "text-[#DDA15E]"
                       : "text-gray-400 hover:text-gray-200"
@@ -324,7 +356,7 @@ export const SkillsSection = () => {
                 >
                   <span>{cat.label}</span>
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="activeToolUnderline"
                       transition={{ stiffness: 300, damping: 30, type: "spring" }}
                       className="absolute bottom-0 inset-x-0 h-[2px] bg-[#DDA15E]"
@@ -338,7 +370,7 @@ export const SkillsSection = () => {
         </div>
 
         {/* Clean 1px Architectural Hairline Grid */}
-        <motion.div
+        <m.div
           layout
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-s border-white/[0.08] rounded-2xl overflow-hidden bg-[#090D10]/55"
         >
@@ -346,7 +378,7 @@ export const SkillsSection = () => {
             {filteredTools.map((tItem, tIdx) => {
               const Icon = tItem.icon;
               return (
-                <motion.div
+                <m.div
                   key={tItem.key}
                   layout
                   initial={{ opacity: 0 }}
@@ -374,11 +406,11 @@ export const SkillsSection = () => {
                   >
                     {tIdx + 1 < 10 ? `0${tIdx + 1}` : tIdx + 1}
                   </span>
-                </motion.div>
+                </m.div>
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

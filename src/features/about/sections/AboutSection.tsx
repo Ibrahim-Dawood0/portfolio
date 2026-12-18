@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 import {
@@ -58,7 +58,7 @@ export const AboutSection = () => {
       {/* Editorial Section Header */}
       <div className="space-y-4 mb-10 sm:mb-14 pb-8 border-b border-white/[0.08]">
         <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-          <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+          <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
           <span>{t("about.eyebrow")}</span>
         </div>
 
@@ -79,7 +79,7 @@ export const AboutSection = () => {
       {/* Main 12-Col Editorial Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Start Column (5 cols): Studio Arch Portrait (me1.jpeg) + Action Dock */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
@@ -114,7 +114,7 @@ export const AboutSection = () => {
             <div className="absolute bottom-5 inset-x-5 sm:bottom-6 sm:inset-x-6 space-y-2 z-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#090D10]/85 border border-white/15 backdrop-blur-md text-[11px] font-mono text-[#E9B97E] font-medium">
                 <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
                 <span>{t("about.portraitPill")}</span>
@@ -130,31 +130,33 @@ export const AboutSection = () => {
           </div>
 
           {/* Direct Action & Social Dock (Single Solid Champagne Gold Primary CTA) */}
-          <div className="p-3 rounded-2xl bg-[#10171D]/90 border border-white/10 flex flex-wrap items-center justify-between gap-2.5 font-mono text-xs">
-            <Link
-              href="/contact"
-              className="flex-1 min-w-[140px] min-h-[42px] py-2.5 px-4 rounded-xl bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-lg shadow-[#DDA15E]/20"
-            >
-              <span>{t("about.bookCall")}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
-            </Link>
+          <div className="p-3 rounded-2xl bg-[#10171D]/90 border border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 font-mono text-xs">
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <Link
+                href="/contact"
+                className="flex-1 min-w-[130px] min-h-[44px] py-2.5 px-4 rounded-xl bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-bold transition-colors inline-flex items-center justify-center gap-1.5 shadow-lg shadow-[#DDA15E]/20"
+              >
+                <span>{t("about.bookCall")}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 shrink-0" />
+              </Link>
 
-            <a
-              href={personalInfo.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[42px] py-2.5 px-3.5 rounded-xl bg-[#090D10]/80 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/40 text-gray-200 hover:text-white font-semibold transition-colors inline-flex items-center justify-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5 text-[#DDA15E]" />
-              <span>{t("about.resumeCta")}</span>
-            </a>
+              <a
+                href={personalInfo.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#090D10]/80 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/40 text-gray-200 hover:text-white font-semibold transition-colors inline-flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <Download className="w-3.5 h-3.5 text-[#DDA15E] shrink-0" />
+                <span>{t("about.resumeCta")}</span>
+              </a>
+            </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-center sm:justify-end gap-1.5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
                 aria-label="WhatsApp"
               >
                 <Whatsapp className="w-4 h-4 text-[#DDA15E]" />
@@ -163,7 +165,7 @@ export const AboutSection = () => {
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
@@ -172,17 +174,17 @@ export const AboutSection = () => {
                 href={personalInfo.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#090D10]/80 border border-white/10 text-gray-300 hover:text-[#DDA15E] hover:border-[#DDA15E]/40 transition-colors"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* End Column (7 cols): Frameless Editorial Spine (Bio Facts, Academic Proof & Engineering Pillars) */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
@@ -253,7 +255,7 @@ export const AboutSection = () => {
 
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors shrink-0 self-start sm:self-center"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors shrink-0 self-start sm:self-center"
             >
               <span>{t("about.viewWork")}</span>
               <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -295,7 +297,7 @@ export const AboutSection = () => {
               })}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

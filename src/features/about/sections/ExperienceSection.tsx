@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { experiences, ExperienceItem } from "@/data/portfolioData";
 import { calculateRoleDuration, calculateTotalExperienceYears } from "@/utils/dateUtils";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
@@ -35,8 +35,8 @@ function ExperienceCard({
 
   const connectorClasses =
     connectorSide === "start-col"
-      ? "hidden md:block absolute right-0 top-10 translate-x-full rtl:right-auto rtl:left-0 rtl:-translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors"
-      : "hidden md:block absolute left-0 top-10 -translate-x-full rtl:left-auto rtl:right-0 rtl:translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors";
+      ? "hidden lg:block absolute right-0 top-10 translate-x-full rtl:right-auto rtl:left-0 rtl:-translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors"
+      : "hidden lg:block absolute left-0 top-10 -translate-x-full rtl:left-auto rtl:right-0 rtl:translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors";
 
   return (
     <div className="group relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#10171D]/90 border border-white/10 hover:border-[#DDA15E]/45 transition-colors duration-300 shadow-2xl space-y-5">
@@ -62,7 +62,7 @@ function ExperienceCard({
           {isCurrent && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[10px] font-bold uppercase rtl:normal-case tracking-wider rtl:tracking-normal">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
               </span>
               <span>{presentLabel}</span>
@@ -144,43 +144,43 @@ export const ExperienceSection = () => {
           {/* Desktop Spine Track + Active Beam */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-white/10 overflow-hidden"
+            className="hidden lg:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-white/10 overflow-hidden"
           >
-            <motion.div
+            <m.div
               style={{ height: beamHeight }}
               className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
             />
           </div>
 
-          {/* Mobile Spine Track (Logical start-4 works in both LTR & RTL) + Active Beam */}
+          {/* Mobile & Tablet Spine Track (Logical start-4 works in both LTR & RTL) + Active Beam */}
           <div
             aria-hidden="true"
-            className="md:hidden absolute start-4 top-4 bottom-4 w-0.5 bg-white/10 overflow-hidden"
+            className="lg:hidden absolute start-4 top-4 bottom-4 w-0.5 bg-white/10 overflow-hidden"
           >
-            <motion.div
+            <m.div
               style={{ height: beamHeight }}
               className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
             />
           </div>
 
-          <div className="space-y-10 md:space-y-14">
+          <div className="space-y-10 lg:space-y-14">
             {experiences.map((exp, idx) => {
               const isCurrent = exp.date.toLowerCase().includes("present");
               const isStartCol = idx % 2 === 0;
 
               return (
-                <motion.div
+                <m.div
                   key={exp.title + idx}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex flex-col md:flex-row items-stretch"
+                  className="relative flex flex-col lg:flex-row items-stretch"
                 >
                   {/* Desktop Center Diamond/Circle Node */}
                   <div
                     aria-hidden="true"
-                    className={`hidden md:flex absolute left-1/2 -translate-x-1/2 top-8 w-7 h-7 rounded-full border items-center justify-center z-20 ${
+                    className={`hidden lg:flex absolute left-1/2 -translate-x-1/2 top-8 w-7 h-7 rounded-full border items-center justify-center z-20 ${
                       isCurrent
                         ? "bg-[#10171D] border-[#DDA15E] shadow-[0_0_20px_rgba(221,161,94,0.4)]"
                         : "bg-[#10171D] border-white/25"
@@ -188,7 +188,7 @@ export const ExperienceSection = () => {
                   >
                     {isCurrent ? (
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
                       </span>
                     ) : (
@@ -196,10 +196,10 @@ export const ExperienceSection = () => {
                     )}
                   </div>
 
-                  {/* Mobile Node (Logical start-[5px]) */}
+                  {/* Mobile & Tablet Node (Logical start-[5px]) */}
                   <div
                     aria-hidden="true"
-                    className={`md:hidden absolute start-[5px] top-6 w-6 h-6 rounded-full border flex items-center justify-center z-20 ${
+                    className={`lg:hidden absolute start-[5px] top-6 w-6 h-6 rounded-full border flex items-center justify-center z-20 ${
                       isCurrent
                         ? "bg-[#10171D] border-[#DDA15E] shadow-[0_0_16px_rgba(221,161,94,0.35)]"
                         : "bg-[#10171D] border-white/25"
@@ -207,7 +207,7 @@ export const ExperienceSection = () => {
                   >
                     {isCurrent ? (
                       <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                       </span>
                     ) : (
@@ -216,7 +216,7 @@ export const ExperienceSection = () => {
                   </div>
 
                   {/* Start Column */}
-                  <div className="w-full md:w-1/2 ps-12 md:ps-0 md:pe-12">
+                  <div className="w-full lg:w-1/2 ps-12 lg:ps-0 lg:pe-12">
                     {isStartCol ? (
                       <ExperienceCard
                         exp={exp}
@@ -226,12 +226,12 @@ export const ExperienceSection = () => {
                         connectorSide="start-col"
                       />
                     ) : (
-                      <div className="hidden md:block h-full" />
+                      <div className="hidden lg:block h-full" />
                     )}
                   </div>
 
                   {/* End Column */}
-                  <div className="w-full md:w-1/2 ps-12 md:ps-12 md:pe-0 mt-0">
+                  <div className="w-full lg:w-1/2 ps-12 lg:ps-12 lg:pe-0 mt-0">
                     {!isStartCol ? (
                       <ExperienceCard
                         exp={exp}
@@ -241,10 +241,10 @@ export const ExperienceSection = () => {
                         connectorSide="end-col"
                       />
                     ) : (
-                      <div className="hidden md:block h-full" />
+                      <div className="hidden lg:block h-full" />
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

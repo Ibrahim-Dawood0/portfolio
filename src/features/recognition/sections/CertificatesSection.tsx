@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { certifications, CertificateModel } from "@/data/portfolioData";
 import {
   Award,
@@ -27,11 +27,16 @@ export const CertificatesSection = () => {
 
   useEffect(() => {
     if (!activeCert) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveCert(null);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [activeCert]);
 
   const categories = [
@@ -95,7 +100,7 @@ export const CertificatesSection = () => {
       {/* Editorial Header + Controls */}
       <div className="space-y-4">
         <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-          <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+          <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
           <span>
             {t("certificates.eyebrow")} · {certifications.length}
           </span>
@@ -131,7 +136,7 @@ export const CertificatesSection = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer border ${
+                  className={`min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer border ${
                     isActive
                       ? "bg-[#152129] border-[#DDA15E]/65 text-[#DDA15E]"
                       : "bg-[#090D10]/70 border-white/10 text-gray-300 hover:border-white/25 hover:text-white"
@@ -154,14 +159,14 @@ export const CertificatesSection = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("certificates.searchPlaceholder")}
               aria-label={t("certificates.searchPlaceholder")}
-              className="w-full min-h-[38px] ps-10 pe-9 py-2 rounded-full bg-[#090D10]/90 border border-white/10 focus:border-[#DDA15E]/65 text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
+              className="w-full min-h-[44px] sm:min-h-[38px] ps-10 pe-11 py-2 rounded-full bg-[#090D10]/90 border border-white/10 focus:border-[#DDA15E]/65 text-base sm:text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label={t("certificates.resetFilters")}
                 onClick={() => setSearchQuery("")}
-                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-white cursor-pointer"
+                className="absolute end-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full text-gray-400 hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -218,10 +223,10 @@ export const CertificatesSection = () => {
                       </span>
                     </div>
 
-                    {/* Hover Lens */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#090D10]/90 border border-[#DDA15E]/60 text-[#E9B97E] font-mono text-xs font-bold shadow-2xl backdrop-blur-md">
-                        <Eye className="w-4 h-4 text-[#DDA15E]" />
+                    {/* Hover Lens (Subtle persistent pill on touch devices) */}
+                    <div className="absolute inset-x-3 bottom-3 lg:inset-0 flex items-end justify-end lg:items-center lg:justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                      <span className="inline-flex items-center gap-1.5 lg:gap-2 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full bg-[#090D10]/90 border border-[#DDA15E]/60 text-[#E9B97E] font-mono text-[10.5px] lg:text-xs font-bold shadow-2xl backdrop-blur-md">
+                        <Eye className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#DDA15E]" />
                         <span>{t("certificates.inspectCredential")}</span>
                       </span>
                     </div>
@@ -308,67 +313,72 @@ export const CertificatesSection = () => {
             aria-modal="true"
             aria-label={activeCert.title}
             onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/90 backdrop-blur-md"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[90vh] bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl overflow-y-auto space-y-6"
+              className="relative w-full max-w-4xl max-h-[90dvh] bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl text-white shadow-2xl overflow-y-auto"
             >
-              <button
-                type="button"
-                aria-label={t("certificates.closeModal")}
-                onClick={() => setActiveCert(null)}
-                className="absolute top-4 end-4 p-2.5 rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-black text-gray-300 transition-colors z-10 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="relative w-full h-[55vh] min-h-[300px] rounded-2xl overflow-hidden bg-black border border-white/10">
-                <Image
-                  src={activeCert.imageUrl}
-                  alt={activeCert.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 800px"
-                  className="object-contain"
-                />
+              {/* Sticky Lightbox Header Bar */}
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-5 sm:px-8 pt-4 pb-3 bg-[#10171D]/95 backdrop-blur-md border-b border-white/[0.06]">
+                <span className="px-3 py-1 rounded-full bg-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-bold truncate">
+                  {getCategoryDisplayLabel(activeCert.category)}
+                </span>
+                <button
+                  type="button"
+                  aria-label={t("certificates.closeModal")}
+                  onClick={() => setActiveCert(null)}
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-black text-gray-300 transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                  <span className="px-3 py-1 rounded-full bg-[#DDA15E]/20 text-[#DDA15E] font-bold">
-                    {getCategoryDisplayLabel(activeCert.category)}
-                  </span>
-                  <span className="text-gray-300 font-bold">
-                    {activeCert.issuer} · {activeCert.date}
-                  </span>
+              <div className="p-5 sm:p-8 pt-5 space-y-6">
+                <div className="relative w-full h-[38dvh] sm:h-[48dvh] min-h-[200px] sm:min-h-[260px] rounded-2xl overflow-hidden bg-black border border-white/10">
+                  <Image
+                    src={activeCert.imageUrl}
+                    alt={activeCert.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 800px"
+                    className="object-contain"
+                  />
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                  {activeCert.title}
-                </h3>
-
-                {activeCert.credentialId && (
-                  <p className="text-xs text-gray-400 font-mono">
-                    {t("certificates.credentialId")}{" "}
-                    <span dir="ltr" className="text-[#DDA15E] font-bold">{activeCert.credentialId}</span>
-                  </p>
-                )}
-
-                <div dir="ltr" className="pt-2 flex flex-wrap gap-2">
-                  {activeCert.skillsAcquired.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-white/10 px-3.5 py-1 font-mono text-xs text-gray-300 bg-[#090D10]/85"
-                    >
-                      {skill}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <span className="text-gray-300 font-bold">
+                      {activeCert.issuer} · {activeCert.date}
                     </span>
-                  ))}
+                  </div>
+
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                    {activeCert.title}
+                  </h3>
+
+                  {activeCert.credentialId && (
+                    <p className="text-xs text-gray-400 font-mono">
+                      {t("certificates.credentialId")}{" "}
+                      <span dir="ltr" className="text-[#DDA15E] font-bold">{activeCert.credentialId}</span>
+                    </p>
+                  )}
+
+                  <div dir="ltr" className="pt-2 flex flex-wrap gap-2">
+                    {activeCert.skillsAcquired.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-white/10 px-3.5 py-1 font-mono text-xs text-gray-300 bg-[#090D10]/85"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
