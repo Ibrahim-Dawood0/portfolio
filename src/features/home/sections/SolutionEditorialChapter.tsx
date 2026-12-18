@@ -151,7 +151,7 @@ export const SolutionEditorialChapter = ({
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href={`/project/${proof.projectId}`}
-                    className="inline-flex items-center gap-0.5 font-mono text-[10.5px] font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors"
+                    className="inline-flex items-center gap-0.5 py-1.5 sm:py-0.5 font-mono text-[10.5px] font-semibold text-[#DDA15E] hover:text-[#E9B97E] transition-colors"
                   >
                     <span>{labels.viewCaseLink}</span>
                     <ArrowUpRight className="w-3 h-3 rtl:-scale-x-100" />
@@ -162,10 +162,10 @@ export const SolutionEditorialChapter = ({
                       href={proof.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-mono text-[10.5px] text-gray-300 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-0.5 py-1.5 sm:py-0.5 font-mono text-[10.5px] text-gray-300 hover:text-white transition-colors"
                     >
                       <span>{labels.openLiveLink}</span>
-                      <ExternalLink className="w-2.5 h-2.5 text-[#2A6F7D]" />
+                      <ExternalLink className="w-2.5 h-2.5 text-[#2A6F7D] rtl:-scale-x-100" />
                     </a>
                   )}
                 </div>
@@ -176,7 +176,7 @@ export const SolutionEditorialChapter = ({
           <div className="pt-1">
             <Link
               href={`/contact?scope=${chapter.contactScope}`}
-              className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] hover:bg-[#DDA15E] border border-[#DDA15E]/45 hover:border-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-[11px] font-bold transition-colors group"
+              className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] hover:bg-[#DDA15E] border border-[#DDA15E]/45 hover:border-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-[11px] font-bold transition-colors group"
             >
               <span>{labels.discussSolution}</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />

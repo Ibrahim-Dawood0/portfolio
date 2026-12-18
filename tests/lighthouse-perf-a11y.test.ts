@@ -42,7 +42,7 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(hero, /\{spotlightMounted && \(/);
     assert.doesNotMatch(hero, /initial=\{\{\s*opacity:\s*0/);
     assert.doesNotMatch(template, /initial=\{\{\s*opacity:\s*0\s*\}\}[\s\S]{0,120}\{children\}/);
-    assert.match(hero, /sizes="\(max-width: 640px\) 260px, \(max-width: 1024px\) 340px, \(max-width: 1536px\) 350px, 440px"/);
+    assert.match(hero, /sizes="\(max-width: 640px\) 320px, \(max-width: 1024px\) 405px, \(max-width: 1536px\) 520px, 640px"/);
     assert.match(hero, /quality=\{84\}/);
     assert.match(nextConfig, /inlineCss:\s*true/);
     assert.match(nextConfig, /imageSizes:\s*\[16,\s*32,\s*48,\s*64,\s*96,\s*128,\s*256,\s*350,\s*440,\s*520\]/);
@@ -214,11 +214,11 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
     const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
 
-    assert.match(services, /min-w-\[34px\]\s+min-h-\[34px\]/);
+    assert.match(services, /min-w-\[38px\]\s+min-h-\[38px\]/);
     assert.match(services, /min-h-\[54px\]/);
-    assert.match(featured, /min-w-\[24px\]\s+min-h-\[24px\]/);
-    assert.match(featured, /pt-12 sm:pt-14/);
-    assert.match(featured, /top-6 left-1\/2/);
+    assert.match(featured, /min-w-\[32px\]\s+min-h-\[32px\]/);
+    assert.match(featured, /pt-14 sm:pt-16/);
+    assert.match(featured, /top-7 sm:top-8 left-1\/2/);
   });
 
   it("avoids non-composited color/border animations in cursor and workflow nodes", () => {
@@ -272,5 +272,45 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
 
     assert.match(aurora, /min\(72vh,90vw\)/);
     assert.match(aurora, /shouldReseed/);
+  });
+
+  it("enforces Phase 1 Home Page adaptive runways, mobile previews, modal a11y, and LazyMotion", () => {
+    const hero = readSrc("src/features/home/sections/HeroSection.tsx");
+    const marquee = readSrc("src/features/home/sections/ImpactMetricsSection.tsx");
+    const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
+    const desktopPrev = readSrc("src/features/home/sections/solution-previews/DesktopSystemsPreview.tsx");
+    const webPrev = readSrc("src/features/home/sections/solution-previews/WebPortalsPreview.tsx");
+    const backendPrev = readSrc("src/features/home/sections/solution-previews/BackendSyncPreview.tsx");
+    const noorakPhone = readSrc("src/features/home/sections/noorak-mockups/NoorakPhoneMockup.tsx");
+    const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
+    const folder = readSrc("src/features/home/sections/FolderProjectCard.tsx");
+    const modal = readSrc("src/components/shared/ProjectQuickModal.tsx");
+    const process = readSrc("src/features/home/sections/ProcessWorkflowSection.tsx");
+    const testimonials = readSrc("src/features/recognition/sections/TestimonialsSection.tsx");
+
+    assert.match(hero, /useReducedMotion/);
+    assert.match(hero, /sm:whitespace-nowrap/);
+    assert.match(hero, /max-height:759px/);
+    assert.match(marquee, /dir=\{locale === "ar" \? "rtl" : "ltr"\}/);
+
+    assert.match(services, /useStickyRunwayEnabled/);
+    assert.match(featured, /useStickyRunwayEnabled/);
+    assert.match(process, /useStickyRunwayEnabled/);
+    assert.match(process, /hasHorizontalOverflow/);
+    assert.match(process, /handleSwipeScroll/);
+
+    assert.match(desktopPrev, /min-h-\[230px\]/);
+    assert.doesNotMatch(webPrev, /hidden sm:inline-flex items-center gap-1 p-0\.5 rounded-full/);
+    assert.match(backendPrev, /grid-cols-1 sm:grid-cols-3/);
+    assert.match(noorakPhone, /divide-x rtl:divide-x-reverse/);
+
+    assert.match(modal, /role="dialog"/);
+    assert.match(modal, /aria-modal="true"/);
+    assert.match(modal, /Escape/);
+    assert.match(testimonials, /prefersReducedMotion/);
+
+    for (const src of [featured, folder, modal, process, testimonials]) {
+      assert.doesNotMatch(src, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    }
   });
 });

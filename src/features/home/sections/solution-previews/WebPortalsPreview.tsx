@@ -50,12 +50,12 @@ export const WebPortalsPreview = () => {
               </a>
             </div>
 
-            {/* Segmented Mode Pill — Interactive Across Desktop & Laptop */}
-            <div className="hidden sm:inline-flex items-center gap-1 p-0.5 rounded-full bg-[#070B0E] border border-white/10">
+            {/* Segmented Mode Pill — Interactive Across Mobile, Tablet & Desktop */}
+            <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-[#070B0E] border border-white/10">
               <button
                 type="button"
                 onClick={() => setViewMode("portal")}
-                className={`px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-all cursor-pointer ${
+                className={`min-h-[36px] sm:min-h-[30px] px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-all cursor-pointer ${
                   viewMode === "portal"
                     ? "bg-[#10171D] text-white font-bold border border-[#DDA15E]/45"
                     : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -66,7 +66,7 @@ export const WebPortalsPreview = () => {
               <button
                 type="button"
                 onClick={() => setViewMode("dashboard")}
-                className={`px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-all cursor-pointer ${
+                className={`min-h-[36px] sm:min-h-[30px] px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-all cursor-pointer ${
                   viewMode === "dashboard"
                     ? "bg-[#10171D] text-white font-bold border border-[#DDA15E]/45"
                     : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -108,7 +108,7 @@ export const WebPortalsPreview = () => {
             </div>
           ) : (
             <div className="p-4 sm:p-5 space-y-4 bg-[#070B0E]">
-              <div className="grid grid-cols-3 gap-2.5 font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono">
                 <div className="p-3 rounded-xl bg-[#10171D] border border-white/[0.08] space-y-1">
                   <span className="text-[10px] text-gray-400 block">
                     {isAr ? "الفروع النشطة" : "Active Branches"}

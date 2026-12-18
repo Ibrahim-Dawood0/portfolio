@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowUpRight,
   Calendar,
@@ -83,7 +83,7 @@ function FolderVisualFrame({
       : "NEXT.JS 16 · TYPESCRIPT · RTL / LTR";
 
   return (
-    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#0F1820] via-[#090E13] to-[#06090C] p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
+    <div className="relative min-h-[235px] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#0F1820] via-[#090E13] to-[#06090C] p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
       {/* Subtle Petrol-Gold Backlight */}
       <div
         aria-hidden="true"
@@ -169,7 +169,7 @@ export const FolderProjectCard = ({
   const platforms = project.platforms ?? ["mobile"];
 
   return (
-    <motion.div
+    <m.div
       key={project.id}
       initial={{ opacity: 0, y: 12, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -202,9 +202,9 @@ export const FolderProjectCard = ({
       </div>
 
       {/* Main Folder Sheet */}
-      <article className="relative rounded-2xl rounded-ss-none bg-[#10171D]/95 border border-white/10 p-5 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <article className="relative rounded-2xl rounded-ss-none bg-[#10171D]/95 border border-white/10 p-5 sm:p-6 lg:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Start Column (6 Cols): Crisp Metadata, Title, 2-Line Summary, Tech & Gold CTA */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="md:col-span-6 space-y-4">
           {/* Index Chip + Role + Brand Geometric Mark */}
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2.5 font-mono text-xs text-[#98A8B3]">
@@ -251,10 +251,10 @@ export const FolderProjectCard = ({
           </div>
 
           {/* Primary Gold Capsule CTA + Subtle Secondary Actions */}
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href={`/project/${project.id}`}
-              className="inline-flex items-center gap-2.5 ps-4 pe-1.5 py-1.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-all shadow-lg shadow-[#DDA15E]/15 group"
+              className="inline-flex items-center gap-2.5 min-h-[44px] ps-4 pe-1.5 py-1.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-all shadow-lg shadow-[#DDA15E]/15 group"
             >
               <span>{labels.viewCaseStudy}</span>
               <span className="w-7 h-7 rounded-full bg-[#090D10] text-[#DDA15E] flex items-center justify-center transition-transform group-hover:scale-105">
@@ -265,7 +265,7 @@ export const FolderProjectCard = ({
             <button
               type="button"
               onClick={() => onQuickView(project)}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-gray-400 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 font-mono text-[11px] text-gray-400 hover:text-white transition-colors cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 text-[#2A6F7D]" />
               <span>{labels.quickPreview}</span>
@@ -276,20 +276,20 @@ export const FolderProjectCard = ({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-gray-300 hover:text-[#E9B97E] transition-colors"
+                className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 py-2 sm:py-1 font-mono text-[11px] text-gray-300 hover:text-[#E9B97E] transition-colors"
               >
                 <span>{labels.liveSite}</span>
-                <ExternalLink className="w-3 h-3 text-[#DDA15E]" />
+                <ExternalLink className="w-3 h-3 text-[#DDA15E] rtl:-scale-x-100" />
               </a>
             )}
           </div>
         </div>
 
         {/* End Column (6 Cols): Clean Visual Presentation */}
-        <div className="lg:col-span-6">
+        <div className="md:col-span-6">
           <FolderVisualFrame project={project} isAr={isAr} />
         </div>
       </article>
-    </motion.div>
+    </m.div>
   );
 };

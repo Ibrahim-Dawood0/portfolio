@@ -102,7 +102,7 @@ export const SolutionStagePreview = ({ id }: SolutionStagePreviewProps) => {
   return (
     <div
       ref={containerRef}
-      className="relative max-w-[740px] min-h-[295px] xl:min-h-[320px] min-[2000px]:min-h-[395px] flex flex-col justify-center"
+      className="relative max-w-[740px] 2xl:max-w-[920px] min-h-[295px] xl:min-h-[320px] min-[2000px]:min-h-[395px] flex flex-col justify-center"
     >
       <div
         aria-hidden="true"

@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
@@ -22,18 +22,19 @@ export const HeroSection = () => {
   const [spotlightMounted, setSpotlightMounted] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const isRtl = locale === "ar";
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
 
-  // Luxury Editorial Depth Recede (GPU transform + opacity only)
-  const headerY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const headerOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 22]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
-  const portraitOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.35]);
+  // Luxury Editorial Depth Recede (GPU transform + opacity only, disabled on reduced motion)
+  const headerY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, -28]);
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.8], prefersReducedMotion ? [1, 1] : [1, 0.25]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 22]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [1, 1] : [1, 0.975]);
+  const portraitOpacity = useTransform(scrollYProgress, [0, 0.92], prefersReducedMotion ? [1, 1] : [1, 0.35]);
 
   const softwareLightOn = lightTarget === "both" || lightTarget === "software";
   const engineerLightOn = lightTarget === "both" || lightTarget === "engineer";
@@ -202,12 +203,12 @@ export const HeroSection = () => {
         </div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
-        <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-4">
+        <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-4 sm:gap-6 lg:gap-4">
           {/* Start Column: Availability, Value Pitch, Primary Gold CTA, Borderless Venture Links (Zero opacity:0 LCP delay) */}
           <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs font-medium backdrop-blur-md">
               <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
               </span>
               <span>{t("hero.statusBadge")}</span>
@@ -243,7 +244,7 @@ export const HeroSection = () => {
                 <React.Fragment key={venture.href}>
                   <Link
                     href={venture.href}
-                    className="text-gray-200 hover:text-[#DDA15E] font-medium underline-offset-4 hover:underline transition-colors"
+                    className="inline-flex items-center min-h-[44px] lg:min-h-0 px-1.5 lg:px-0 py-1.5 lg:py-0 text-gray-200 hover:text-[#DDA15E] font-medium underline-offset-4 hover:underline transition-colors"
                   >
                     {venture.name}
                   </Link>
@@ -284,13 +285,13 @@ export const HeroSection = () => {
               />
             </div>
 
-            <div className="relative pointer-events-none w-[290px] sm:w-[355px] md:w-[405px] lg:w-[min(500px,42vw)] 2xl:w-[min(640px,39vw)] h-[355px] sm:h-[430px] md:h-[505px] lg:h-[min(610px,64svh)] xl:h-[min(655px,66svh)] 2xl:h-[min(860px,68svh)] flex items-end justify-center">
-              {/* Tight Silhouette Hover Zone (Prevents Stealing Hover from SOFTWARE / ENGINEER Triggers) */}
+            <div className="relative pointer-events-none w-[290px] sm:w-[340px] md:w-[360px] lg:w-[min(420px,34vw)] xl:w-[min(500px,35vw)] 2xl:w-[min(620px,36vw)] h-[340px] sm:h-[400px] md:h-[400px] lg:h-[min(580px,62svh)] xl:h-[min(640px,65svh)] 2xl:h-[min(840px,68svh)] [@media(max-height:759px)]:lg:h-[54svh] flex items-end justify-center">
+              {/* Tight Silhouette Hover Zone (Desktop fine pointer only; prevents stealing touch taps) */}
               <div
                 aria-hidden="true"
                 onPointerEnter={handleDesktopPointerEnter("both")}
                 onPointerLeave={handleDesktopPointerLeave}
-                className="pointer-events-auto cursor-pointer absolute bottom-0 left-1/2 -translate-x-1/2 w-[62%] h-[80%] z-30"
+                className="hidden lg:block pointer-events-auto cursor-pointer absolute bottom-0 left-1/2 -translate-x-1/2 w-[62%] h-[80%] z-30"
               />
 
               {/* Subtle Crown Rim Separation Halo Behind Hair Curls */}
@@ -312,7 +313,7 @@ export const HeroSection = () => {
                   src="/assets/images/me_hero-cutout.png"
                   alt={personalInfo.name}
                   fill
-                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 340px, (max-width: 1536px) 350px, 440px"
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 405px, (max-width: 1536px) 520px, 640px"
                   priority
                   fetchPriority="high"
                   quality={84}
@@ -337,7 +338,7 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 350px, 440px"
+                        sizes="(max-width: 1536px) 520px, 640px"
                         quality={84}
                         className="object-contain object-bottom brightness-[1.18] contrast-[1.05] saturate-[1.06]"
                       />
@@ -358,7 +359,7 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 350px, 440px"
+                        sizes="(max-width: 1536px) 520px, 640px"
                         quality={84}
                         className="object-contain object-bottom brightness-[1.20] contrast-[1.05] saturate-[1.12]"
                       />
@@ -375,7 +376,7 @@ export const HeroSection = () => {
                         src="/assets/images/me_hero-cutout.png"
                         alt=""
                         fill
-                        sizes="(max-width: 1536px) 350px, 440px"
+                        sizes="(max-width: 1536px) 520px, 640px"
                         quality={84}
                         className="object-contain object-bottom brightness-[1.10] contrast-[1.04] saturate-[1.06]"
                       />
@@ -412,13 +413,13 @@ export const HeroSection = () => {
           </m.div>
 
           {/* End Column: Architectural ID Seal, Editorial Quote & Crisp 1-Line KPI Strip */}
-          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 xl:pe-8 rtl:xl:pe-0 rtl:xl:ps-8 relative z-30 space-y-4 text-center md:text-end">
+          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-end">
             {/* Architectural Circular Seal (LTR-Locked SVG textPath) */}
             <div
               dir="ltr"
               className="hidden lg:inline-flex items-center justify-center relative w-[86px] h-[86px] 2xl:w-[96px] 2xl:h-[96px] ms-auto"
             >
-              <div className="w-full h-full animate-[spin_28s_linear_infinite]">
+              <div className="w-full h-full animate-[spin_28s_linear_infinite] motion-reduce:animate-none">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 100 100"
@@ -465,17 +466,17 @@ export const HeroSection = () => {
               </p>
             </div>
 
-            {/* Clean Single-Line Engineering Proof Metrics (Zero Wrapping / Zero Stack Duplication) */}
-            <div className="grid grid-cols-3 gap-3 pt-3.5 border-t border-white/[0.08] max-w-[350px] 2xl:max-w-[400px] mx-auto md:mx-0 md:ms-auto text-center md:text-end">
+            {/* Clean Single-Line Engineering Proof Metrics (Zero Mobile Collision) */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3.5 border-t border-white/[0.08] max-w-[350px] 2xl:max-w-[400px] mx-auto md:mx-0 md:ms-auto text-center md:text-end">
               {heroKpis.map((kpi) => (
-                <div key={kpi.label} className="space-y-0.5">
+                <div key={kpi.label} className="space-y-0.5 min-w-0">
                   <div
                     dir="ltr"
                     className="font-mono text-sm sm:text-base 2xl:text-lg font-bold text-[#DDA15E] tabular-nums"
                   >
                     {kpi.value}
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-gray-400 font-light whitespace-nowrap">
+                  <div className="text-[10px] sm:text-[11px] text-gray-400 font-light sm:whitespace-nowrap text-balance leading-tight">
                     {kpi.label}
                   </div>
                 </div>

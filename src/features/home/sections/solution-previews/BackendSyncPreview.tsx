@@ -98,7 +98,7 @@ export const BackendSyncPreview = () => {
                       key={rKey}
                       type="button"
                       onClick={() => setRole(rKey)}
-                      className={`px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[10.5px] transition-colors cursor-pointer ${
+                      className={`min-h-[38px] sm:min-h-[32px] px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[10.5px] transition-colors cursor-pointer ${
                         active
                           ? "bg-[#152129] text-white font-bold border border-[#DDA15E]/50"
                           : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -121,7 +121,7 @@ export const BackendSyncPreview = () => {
             </div>
 
             {/* 3-Node Connected Loop: Mobile App -> Desktop POS -> Web Cloud */}
-            <div className="grid grid-cols-3 gap-2 font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
               <div
                 className={`p-3 rounded-xl bg-[#0D1419] border transition-colors space-y-1 ${
                   role === "customer" || isSyncing

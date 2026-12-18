@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { m, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -14,7 +14,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
-import { useViewport } from "@/core/responsive/useViewport";
+import { useStickyRunwayEnabled, useViewport } from "@/core/responsive/useViewport";
 import {
   EditorialHeadingReveal,
   LUXURY_EASE,
@@ -58,7 +58,7 @@ function HorizontalSlabCard({
     : "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)";
 
   return (
-    <motion.div
+    <m.div
       initial={false}
       animate={
         isRevealed
@@ -118,13 +118,9 @@ function HorizontalSlabCard({
           {/* Top Accent Spec Rule */}
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute top-0 start-0 h-[2px] w-2/5 transition-opacity duration-300 ${
+            className={`pointer-events-none absolute top-0 start-0 h-[2px] w-2/5 bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E] via-[#2A6F7D] to-transparent transition-opacity duration-300 ${
               isCurrent ? "opacity-100" : "opacity-45"
             }`}
-            style={{
-              background:
-                "linear-gradient(90deg, #DDA15E 0%, #2A6F7D 75%, transparent 100%)",
-            }}
           />
 
           {/* Ghosted Oversized Step Numeral */}
@@ -191,23 +187,25 @@ function HorizontalSlabCard({
           </div>
         </article>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
 /**
  * Scroll-Locked Horizontal "How I Work" Pipeline (`#process`):
- * - Pins the viewport (`lg:h-[260vh] -> lg:sticky lg:top-16`) until all 4 connected phases
- *   have progressively animated into view (`01` -> `02` -> `03` -> `04`) along a continuous
- *   horizontal connecting beam.
- * - Mobile/Tablet (`< lg`) switches smoothly to an un-trapped swipe strip with sequential view.
+ * - Pins the viewport ONLY when `useStickyRunwayEnabled()` is true AND cards overflow horizontally.
+ * - On 2K Ultra-Wide where all 4 cards fit, displays them naturally without a dead vertical runway.
+ * - Mobile/Tablet/Short Laptops keep an un-trapped horizontal swipe strip synced to `activeStep`.
  */
 export const ProcessWorkflowSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
-  const { width, isHydrated } = useViewport();
-  const isDesktop = isHydrated && width >= 1024;
+  const { isDesktop } = useViewport();
+  const useRunway = useStickyRunwayEnabled();
+  const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+
+  const runwayActive = useRunway && hasHorizontalOverflow;
 
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -264,7 +262,7 @@ export const ProcessWorkflowSection = () => {
     const syncTrackOffset = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        if (!isDesktop || !viewportRef.current || !trackRef.current) {
+        if (!viewportRef.current || !trackRef.current) {
           rawTrackX.set(0);
           return;
         }
@@ -272,6 +270,13 @@ export const ProcessWorkflowSection = () => {
           0,
           trackRef.current.scrollWidth - viewportRef.current.clientWidth
         );
+        const overflows = overflow > 120;
+        setHasHorizontalOverflow((prev) => (prev === overflows ? prev : overflows));
+
+        if (!useRunway || !overflows) {
+          rawTrackX.set(0);
+          return;
+        }
         const shiftRatios = [0, 0.26, 0.64, 1];
         const shiftAmount = shiftRatios[activeStep] * overflow;
         rawTrackX.set(isAr ? shiftAmount : -shiftAmount);
@@ -284,7 +289,24 @@ export const ProcessWorkflowSection = () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", syncTrackOffset);
     };
-  }, [activeStep, isAr, isDesktop, rawTrackX]);
+  }, [activeStep, isAr, useRunway, rawTrackX]);
+
+  // Keep mobile/tablet swipe counter synced with horizontal scroll position
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || runwayActive) return;
+
+    const handleSwipeScroll = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 0) return;
+      const ratio = Math.min(1, Math.max(0, Math.abs(el.scrollLeft) / maxScroll));
+      const nextStep = Math.round(ratio * (steps.length - 1));
+      setActiveStep((prev) => (prev === nextStep ? prev : nextStep));
+    };
+
+    el.addEventListener("scroll", handleSwipeScroll, { passive: true });
+    return () => el.removeEventListener("scroll", handleSwipeScroll);
+  }, [runwayActive, steps.length]);
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -293,7 +315,7 @@ export const ProcessWorkflowSection = () => {
 
   // Unlock phases sequentially across [0 -> 0.80], holding [0.80 -> 1.00] before releasing downward
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
+    if (!runwayActive) return;
     const step =
       latest >= 0.62 ? 3 : latest >= 0.4 ? 2 : latest >= 0.18 ? 1 : 0;
     if (step !== activeStep) {
@@ -303,7 +325,7 @@ export const ProcessWorkflowSection = () => {
 
   const handleJumpToStep = (idx: number) => {
     setActiveStep(idx);
-    if (isDesktop && runwayRef.current) {
+    if (runwayActive && runwayRef.current) {
       const rect = runwayRef.current.getBoundingClientRect();
       const top = rect.top + window.scrollY;
       const scrollable = runwayRef.current.offsetHeight - window.innerHeight;
@@ -341,12 +363,20 @@ export const ProcessWorkflowSection = () => {
       id="process"
       className="relative bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      {/* Desktop Sticky Pinned Runway holding viewport until 01 -> 04 complete */}
+      {/* Desktop Sticky Pinned Runway holding viewport only when overflow exists */}
       <div
         ref={runwayRef}
-        className="relative py-12 sm:py-16 lg:py-0 lg:h-[260vh]"
+        className={`relative py-12 sm:py-16 ${
+          runwayActive ? "lg:py-0 lg:h-[260vh]" : "lg:py-16"
+        }`}
       >
-        <div className="lg:sticky lg:top-16 lg:min-h-[calc(100svh-4rem)] flex flex-col justify-center">
+        <div
+          className={
+            runwayActive
+              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] flex flex-col justify-center"
+              : "flex flex-col justify-center"
+          }
+        >
           <div className="shell-container">
             {/* Editorial Section Header + Disclaimer + Phase Jumpers & Skip Button */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
@@ -378,14 +408,14 @@ export const ProcessWorkflowSection = () => {
                   className="inline-flex items-center gap-1 p-1 rounded-full bg-[#090D10] border border-white/10"
                 >
                   {steps.map((s, idx) => {
-                    const isUnlocked = !isDesktop || idx <= activeStep;
+                    const isUnlocked = !runwayActive || idx <= activeStep;
                     const isCurrent = idx === activeStep;
                     return (
                       <button
                         key={s.step}
                         type="button"
                         onClick={() => handleJumpToStep(idx)}
-                        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-bold cursor-pointer ${
+                        className={`min-h-[44px] lg:min-h-[34px] px-3 py-1.5 rounded-full font-mono text-[11px] font-bold cursor-pointer ${
                           isCurrent
                             ? "bg-[#152129] text-[#E9B97E] border border-[#DDA15E]/50"
                             : isUnlocked
@@ -412,9 +442,11 @@ export const ProcessWorkflowSection = () => {
             {/* HORIZONTAL CONNECTED TRACK */}
             <div
               ref={viewportRef}
-              className="relative overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none no-scrollbar pb-2"
+              className={`relative overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 ${
+                runwayActive ? "lg:overflow-hidden lg:snap-none" : ""
+              }`}
             >
-              <motion.div
+              <m.div
                 ref={trackRef}
                 style={{ x: smoothTrackX }}
                 className="relative flex items-stretch gap-5 sm:gap-6 w-max pe-4"
@@ -426,9 +458,9 @@ export const ProcessWorkflowSection = () => {
                 />
 
                 {/* Active Lit Champagne Gold -> Petrol Teal Connecting Beam */}
-                <motion.span
+                <m.span
                   aria-hidden="true"
-                  animate={{ scaleX: isDesktop ? beamProgress : 1 }}
+                  animate={{ scaleX: runwayActive ? beamProgress : 1 }}
                   transition={{ duration: 0.45, ease: LUXURY_EASE }}
                   className="pointer-events-none absolute top-[7px] inset-x-0 h-[2px] origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] via-[#DDA15E] to-[#E9B97E] shadow-[0_0_12px_rgba(221,161,94,0.45)]"
                 />
@@ -438,14 +470,14 @@ export const ProcessWorkflowSection = () => {
                     key={item.step}
                     item={item}
                     index={idx}
-                    isRevealed={!isDesktop || idx <= activeStep}
+                    isRevealed={!runwayActive || idx <= activeStep}
                     isCurrent={idx === activeStep}
                     isAr={isAr}
                     outputPrefix={t("workflow.outputPrefix")}
                     onSelect={() => handleJumpToStep(idx)}
                   />
                 ))}
-              </motion.div>
+              </m.div>
             </div>
 
             {/* Bottom Progress Status & Skip-to-Reviews Control */}
@@ -465,7 +497,7 @@ export const ProcessWorkflowSection = () => {
                 <button
                   type="button"
                   onClick={handleSkipToReviews}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10] hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/45 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[34px] px-3.5 py-1.5 rounded-full bg-[#090D10] hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/45 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                 >
                   <span>{t("workflow.skipToReviews")}</span>
                   <ArrowDown className="w-3 h-3 text-[#DDA15E]" />

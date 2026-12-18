@@ -82,7 +82,7 @@ export const MobileAppsPreview = () => {
                     key={id}
                     type="button"
                     onClick={() => setSelected(id)}
-                    className={`px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-colors cursor-pointer ${
+                    className={`min-h-[38px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[10.5px] transition-colors cursor-pointer ${
                       active
                         ? "bg-[#152129] text-white font-bold border border-[#DDA15E]/50"
                         : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -139,7 +139,7 @@ export const MobileAppsPreview = () => {
           </div>
 
           {/* Crisp Framed Phone Viewport */}
-          <div className="sm:col-span-5 order-1 sm:order-2 h-[245px] sm:h-[265px] xl:h-[280px] flex justify-center overflow-hidden">
+          <div className="sm:col-span-5 order-1 sm:order-2 h-[290px] sm:h-[305px] xl:h-[325px] flex justify-center overflow-hidden">
             <div className="w-[264px] shrink-0 origin-top scale-[0.58] sm:scale-[0.61] xl:scale-[0.65]">
               <NoorakPhoneMockup />
             </div>

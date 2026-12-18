@@ -80,7 +80,7 @@ export const DesktopSystemsPreview = () => {
 
         {/* Bounded Desktop Stage */}
         {mode === "pos" ? (
-          <div className="p-3.5 sm:p-4 h-[230px] sm:h-[250px] xl:h-[268px] flex flex-col justify-between bg-[#070B0E]">
+          <div className="p-3.5 sm:p-4 min-h-[230px] sm:h-[250px] xl:h-[268px] flex flex-col justify-between bg-[#070B0E]">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 h-full">
               {/* Fast Cashier Item Lookup & Table Grid */}
               <div className="sm:col-span-7 flex flex-col justify-between space-y-2.5 rounded-xl bg-[#0D1419] border border-white/[0.08] p-3">
@@ -166,8 +166,8 @@ export const DesktopSystemsPreview = () => {
             </div>
           </div>
         ) : (
-          <div className="h-[230px] sm:h-[250px] xl:h-[268px] overflow-hidden flex justify-center items-start bg-[#060A0D] p-2">
-            <div className="w-[106%] origin-top scale-[0.76] sm:scale-[0.82] xl:scale-[0.84]">
+          <div className="min-h-[230px] sm:h-[250px] xl:h-[268px] overflow-x-auto overflow-y-hidden no-scrollbar sm:overflow-hidden flex justify-start sm:justify-center items-start bg-[#060A0D] p-2">
+            <div className="min-w-[600px] sm:min-w-0 sm:w-[106%] sm:origin-top sm:scale-[0.82] xl:scale-[0.84]">
               <NoorakDesktopMockup />
             </div>
           </div>

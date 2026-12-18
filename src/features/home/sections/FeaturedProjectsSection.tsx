@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
   useTransform,
@@ -18,6 +18,7 @@ import {
 import { ProjectModel, projects } from "@/data/portfolioData";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import { useTranslation } from "@/context/LanguageContext";
+import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 import { FolderProjectCard } from "./FolderProjectCard";
 
@@ -32,6 +33,7 @@ import { FolderProjectCard } from "./FolderProjectCard";
 export const FeaturedProjectsSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
+  const useRunway = useStickyRunwayEnabled();
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectModel | null>(null);
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
@@ -53,7 +55,7 @@ export const FeaturedProjectsSection = () => {
   const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    if (!useRunway) return;
     const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
     if (nextIdx !== activeIndex) {
       setActiveIndex(nextIdx);
@@ -63,7 +65,7 @@ export const FeaturedProjectsSection = () => {
   const selectProjectAt = (idx: number) => {
     setActiveIndex(idx);
     const track = scrollTrackRef.current;
-    if (track && window.innerWidth >= 1024) {
+    if (useRunway && track) {
       const rect = track.getBoundingClientRect();
       const trackTop = rect.top + window.scrollY;
       const scrollable = track.offsetHeight - window.innerHeight;
@@ -106,12 +108,20 @@ export const FeaturedProjectsSection = () => {
 
   return (
     <section id="projects" className="relative">
-      {/* Compact Desktop Scroll Runway (160vh -> brisk 4-folder switch without drag) */}
+      {/* Smooth Desktop Scroll Runway (240vh -> calm 4-folder switch gated by height/pointer/motion) */}
       <div
         ref={scrollTrackRef}
-        className="relative py-12 sm:py-14 lg:py-0 lg:h-[160vh]"
+        className={`relative py-12 sm:py-14 ${
+          useRunway ? "lg:py-0 lg:h-[240vh]" : "lg:py-16"
+        }`}
       >
-        <div className="lg:sticky lg:top-16 xl:top-18 lg:min-h-[calc(100svh-4.25rem)] flex flex-col justify-center">
+        <div
+          className={
+            useRunway
+              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] flex flex-col justify-center"
+              : "flex flex-col justify-center"
+          }
+        >
           <div className="shell-container">
             {/* Airy Header Row + Direct Next-Section Skip Button */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
@@ -165,14 +175,14 @@ export const FeaturedProjectsSection = () => {
             </div>
 
             {/* ARCHITECTURAL FOLDER-TAB DECK */}
-            <div className="relative pt-12 sm:pt-14">
-              {/* Backmost Ghost Folder Layer (Peek #2 — 24px+ unoccluded touch strip) */}
+            <div className="relative pt-14 sm:pt-16">
+              {/* Backmost Ghost Folder Layer (Peek #2 — 32px unoccluded touch strip) */}
               {total > 2 && (
                 <button
                   type="button"
                   onClick={() => selectProjectAt((activeIndex + 2) % total)}
                   aria-label={`Open ${getShortTitle(nextTwo)}`}
-                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-14 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.08] hover:border-[#DDA15E]/40 px-5 pt-1.5 flex items-start justify-start cursor-pointer z-0"
+                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-16 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.08] hover:border-[#DDA15E]/40 px-5 pt-2 flex items-start justify-start cursor-pointer z-0"
                 >
                   <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white truncate">
                     <span dir="ltr" className="text-[#DDA15E] font-bold">
@@ -184,13 +194,13 @@ export const FeaturedProjectsSection = () => {
                 </button>
               )}
 
-              {/* Middle Ghost Folder Layer (Peek #1 — 24px+ unoccluded touch strip) */}
+              {/* Middle Ghost Folder Layer (Peek #1 — 32px unoccluded touch strip) */}
               {total > 1 && (
                 <button
                   type="button"
                   onClick={handleNext}
                   aria-label={`Open ${getShortTitle(nextOne)}`}
-                  className="group absolute top-6 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/25 hover:border-[#DDA15E]/55 px-5 pt-1.5 flex items-start justify-start cursor-pointer z-[5]"
+                  className="group absolute top-7 sm:top-8 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/25 hover:border-[#DDA15E]/55 px-5 pt-2 flex items-start justify-start cursor-pointer z-[5]"
                 >
                   <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-200 group-hover:text-white truncate">
                     <span dir="ltr" className="text-[#DDA15E] font-bold">
@@ -217,22 +227,26 @@ export const FeaturedProjectsSection = () => {
 
             {/* Bottom Stepper, Scroll Progress Cue & Skip Action */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
-                <div className="w-16 h-[2px] rounded-full bg-white/10 overflow-hidden">
-                  <motion.div
-                    style={{ scaleX: progressScale }}
-                    className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
-                  />
+              {useRunway ? (
+                <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
+                  <div className="w-16 h-[2px] rounded-full bg-white/10 overflow-hidden">
+                    <m.div
+                      style={{ scaleX: progressScale }}
+                      className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+                    />
+                  </div>
+                  <span>{t("featuredProjects.scrollHint")}</span>
                 </div>
-                <span>{t("featuredProjects.scrollHint")}</span>
-              </div>
+              ) : (
+                <div className="hidden lg:block" aria-hidden="true" />
+              )}
 
-              <div className="flex items-center gap-3 mx-auto lg:mx-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 mx-auto lg:mx-0">
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous project"
-                  className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] lg:min-w-[38px] lg:min-h-[38px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                 </button>
@@ -252,7 +266,7 @@ export const FeaturedProjectsSection = () => {
                         aria-selected={isSelected}
                         aria-label={getShortTitle(proj)}
                         onClick={() => selectProjectAt(idx)}
-                        className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center p-1 cursor-pointer group"
+                        className="min-w-[32px] min-h-[32px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center p-1 cursor-pointer group"
                       >
                         <span
                           className={`block h-1.5 rounded-full transition-transform duration-300 ${
@@ -270,7 +284,7 @@ export const FeaturedProjectsSection = () => {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next project"
-                  className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] lg:min-w-[38px] lg:min-h-[38px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                 </button>
@@ -279,7 +293,7 @@ export const FeaturedProjectsSection = () => {
               <button
                 type="button"
                 onClick={handleSkipToNextSection}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10171D]/90 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/50 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer mx-auto sm:mx-0"
+                className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#10171D]/90 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/50 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer mx-auto sm:mx-0"
               >
                 <span>{t("featuredProjects.skipSection")}</span>
                 <ArrowDown className="w-3 h-3 text-[#DDA15E]" />

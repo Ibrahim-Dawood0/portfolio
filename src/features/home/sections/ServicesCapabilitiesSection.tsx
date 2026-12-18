@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowDown, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
-import { useViewport } from "@/core/responsive/useViewport";
+import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import { SolutionChapterData } from "@/features/home/sections/SolutionStagePreview";
 import { SolutionEditorialChapter } from "@/features/home/sections/SolutionEditorialChapter";
 import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
@@ -25,8 +25,7 @@ import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/Section
 export const ServicesCapabilitiesSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
-  const { width, isHydrated } = useViewport();
-  const isDesktop = isHydrated && width >= 1024;
+  const useRunway = useStickyRunwayEnabled();
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [mobileOpenIndex, setMobileOpenIndex] = useState<number>(0);
@@ -184,7 +183,7 @@ export const ServicesCapabilitiesSection = () => {
   const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
+    if (!useRunway) return;
     const nextIdx =
       latest < 0.25 ? 0 : latest < 0.52 ? 1 : latest < 0.78 ? 2 : 3;
     if (nextIdx !== activeIndex) {
@@ -199,7 +198,7 @@ export const ServicesCapabilitiesSection = () => {
       setActiveIndex(idx);
     }
     const track = scrollTrackRef.current;
-    if (isDesktop && track) {
+    if (useRunway && track) {
       const rect = track.getBoundingClientRect();
       const trackTop = rect.top + window.scrollY;
       const scrollable = track.offsetHeight - window.innerHeight;
@@ -247,12 +246,20 @@ export const ServicesCapabilitiesSection = () => {
       id="capabilities"
       className="relative bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      {/* Desktop Sticky 4/8 Runway flipping 01 -> 04 cleanly */}
+      {/* Desktop Sticky 4/8 Runway gated by height, pointer, and reduced-motion */}
       <div
         ref={scrollTrackRef}
-        className="relative py-10 sm:py-12 lg:py-0 lg:h-[225vh]"
+        className={`relative py-10 sm:py-12 ${
+          useRunway ? "lg:py-0 lg:h-[225vh]" : "lg:py-16"
+        }`}
       >
-        <div className="lg:sticky lg:top-14 lg:h-[calc(100svh-3.5rem)] lg:py-4 flex flex-col justify-center">
+        <div
+          className={
+            useRunway
+              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-4 flex flex-col justify-center"
+              : "flex flex-col justify-center"
+          }
+        >
           <div className="shell-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 xl:gap-10 items-start lg:items-center">
               {/* START COLUMN (4 cols): Fixed Section Header, 4-Step Index & Stepper */}
@@ -349,7 +356,7 @@ export const ServicesCapabilitiesSection = () => {
                       type="button"
                       onClick={handlePrev}
                       aria-label={prevLabel}
-                      className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center p-1.5 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                      className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center p-1.5 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                     </button>
@@ -363,7 +370,7 @@ export const ServicesCapabilitiesSection = () => {
                       type="button"
                       onClick={handleNext}
                       aria-label={nextLabel}
-                      className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center p-1.5 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                      className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center p-1.5 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                     </button>
@@ -372,25 +379,27 @@ export const ServicesCapabilitiesSection = () => {
                   <button
                     type="button"
                     onClick={handleSkipToProjects}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[34px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-gray-300 hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-gray-300 hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     <span>{t("services.exploreCaseStudies")}</span>
                     <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
                   </button>
                 </div>
 
-                {/* Desktop Thin Scroll Reading Progress */}
-                <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
-                  <div className="w-20 h-[2px] rounded-full bg-white/10 overflow-hidden">
-                    <m.div
-                      style={{ scaleX: progressScale }}
-                      className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
-                    />
+                {/* Desktop Thin Scroll Reading Progress (shown only while scroll runway is active) */}
+                {useRunway && (
+                  <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
+                    <div className="w-20 h-[2px] rounded-full bg-white/10 overflow-hidden">
+                      <m.div
+                        style={{ scaleX: progressScale }}
+                        className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+                      />
+                    </div>
+                    <span>
+                      {isAr ? "مرّر للتبديل بين الحلول" : "Scroll to step through solutions"}
+                    </span>
                   </div>
-                  <span>
-                    {isAr ? "مرّر للتبديل بين الحلول" : "Scroll to step through solutions"}
-                  </span>
-                </div>
+                )}
               </div>
 
               {/* END COLUMN (8 cols): Consistent Non-Alternating Active Stage (Desktop lg+) */}

@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -172,6 +172,8 @@ export const TestimonialsSection = () => {
   const [filter, setFilter] = useState<ReviewFilter>("all");
   const [activeId, setActiveId] = useState<string>(recommendations[0].id);
   const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const autoPaused = isPaused || Boolean(prefersReducedMotion);
 
   const filteredItems = useMemo(() => {
     if (filter === "all") return recommendations;
@@ -188,9 +190,9 @@ export const TestimonialsSection = () => {
   const itemCopy =
     dict.testimonials.items[current.id as keyof typeof dict.testimonials.items];
 
-  // Gentle auto-advance every 9s, immediately paused while reading/hovering
+  // Gentle auto-advance every 9s, paused on hover, focus, touch, or reduced-motion
   useEffect(() => {
-    if (isPaused || filteredItems.length <= 1) return;
+    if (autoPaused || filteredItems.length <= 1) return;
     const timer = setInterval(() => {
       setActiveId((prevId) => {
         const idx = filteredItems.findIndex((it) => it.id === prevId);
@@ -199,7 +201,7 @@ export const TestimonialsSection = () => {
       });
     }, 9000);
     return () => clearInterval(timer);
-  }, [isPaused, filteredItems]);
+  }, [autoPaused, filteredItems]);
 
   const handleFilterChange = (nextFilter: ReviewFilter) => {
     setFilter(nextFilter);
@@ -248,6 +250,9 @@ export const TestimonialsSection = () => {
       className="section-spacing shell-container"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
     >
       <SectionDepthReveal>
         {/* Top Editorial Header + Dual-Lens Filter & Stepper */}
@@ -277,7 +282,7 @@ export const TestimonialsSection = () => {
             <div
               role="tablist"
               aria-label="Filter reviews and endorsements"
-              className="inline-flex items-center gap-1 p-1 rounded-full bg-[#10171D]/85 border border-white/10"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-[#10171D]/85 border border-white/10"
             >
               {filterTabs.map((tab) => {
                 const isSelected = filter === tab.id;
@@ -288,7 +293,7 @@ export const TestimonialsSection = () => {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleFilterChange(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full font-mono text-[11px] transition-all cursor-pointer ${
                       isSelected
                         ? "bg-[#090D10] text-white font-bold border border-[#DDA15E]/50 shadow-sm"
                         : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -313,7 +318,7 @@ export const TestimonialsSection = () => {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous review"
-                className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
               </button>
@@ -327,7 +332,7 @@ export const TestimonialsSection = () => {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next review"
-                className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </button>
@@ -338,8 +343,8 @@ export const TestimonialsSection = () => {
         {/* MAIN 12-COL ARCHITECTURAL PROOF STAGE */}
         <div className="relative border-y border-white/10 py-10 sm:py-14 xl:py-16 overflow-hidden">
           {/* Subtle Auto-Advance Hairline Along Top Edge */}
-          {!isPaused && filteredItems.length > 1 && (
-            <motion.div
+          {!autoPaused && filteredItems.length > 1 && (
+            <m.div
               key={`${current.id}-${filter}`}
               aria-hidden="true"
               initial={{ scaleX: 0 }}
@@ -360,7 +365,7 @@ export const TestimonialsSection = () => {
           />
 
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={current.id}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -417,7 +422,7 @@ export const TestimonialsSection = () => {
 
                 {/* Hero Pull-Quote Framed by Champagne Gold Architectural Rule */}
                 <blockquote className="border-s-2 border-s-[#DDA15E] ps-5 sm:ps-7 font-display text-2xl sm:text-3xl xl:text-[2.1rem] 2xl:text-[2.35rem] font-semibold text-white leading-[1.28] rtl:leading-[1.45] tracking-tight text-balance">
-                  “{itemCopy.pullQuote}”
+                  {isAr ? `«${itemCopy.pullQuote}»` : `“${itemCopy.pullQuote}”`}
                 </blockquote>
 
                 {/* Full Un-Truncated Testimony */}
@@ -450,7 +455,7 @@ export const TestimonialsSection = () => {
               </div>
 
               {/* END COLUMN (5 Cols): Bespoke Architectural Verification Dossier */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 w-full md:max-w-xl md:mx-auto lg:max-w-none">
                 <div className="rounded-2xl p-[1px] bg-gradient-to-b from-[#DDA15E]/30 via-white/10 to-[#2A6F7D]/35 shadow-xl shadow-black/45">
                   <div className="rounded-[15px] bg-[#0B1116]/95 overflow-hidden">
                     {/* Top Dossier Seal Strip */}
@@ -543,7 +548,7 @@ export const TestimonialsSection = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
 
@@ -603,7 +608,7 @@ export const TestimonialsSection = () => {
                 </div>
 
                 {isSelected && (
-                  <motion.span
+                  <m.span
                     layoutId="activeReviewerDockBeam"
                     transition={{ type: "spring", stiffness: 280, damping: 28 }}
                     className="absolute bottom-0 inset-x-4 h-[2px] rounded-full bg-gradient-to-r from-[#2A6F7D] via-[#DDA15E] to-[#E9B97E]"

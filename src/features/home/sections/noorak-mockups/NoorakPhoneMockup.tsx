@@ -231,7 +231,7 @@ export const NoorakPhoneMockup = () => {
                 </div>
 
                 {/* 3-Column Dock */}
-                <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#D8B467]/20 rounded-lg border border-[#D8B467]/25 bg-[#091A16]/80 py-1.5 text-center">
+                <div className="grid grid-cols-3 divide-x rtl:divide-x-reverse divide-[#D8B467]/20 rounded-lg border border-[#D8B467]/25 bg-[#091A16]/80 py-1.5 text-center">
                   <div>
                     <span className="block text-[6.5px] text-[#A8BCB3]">{copy.dockPrayers}</span>
                     <span className="block text-[9.5px] font-extrabold text-[#FBF7EE] tabular-nums">
