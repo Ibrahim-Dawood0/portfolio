@@ -383,4 +383,25 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(certs, /text-base sm:text-xs font-mono text-white/);
     assert.match(certs, /min-w-\[44px\] min-h-\[44px\]/);
   });
+
+  it("enforces Phase 5 /blog LazyMotion, compact mobile jump bar, race-safe jump, reader modal lock, and CodeBlock tap targets", () => {
+    const blog = readSrc("src/app/blog/BlogClient.tsx");
+    const detail = readSrc("src/features/insight-detail/components/InsightDetailClient.tsx");
+    const codeBlock = readSrc("src/components/ui/CodeBlock.tsx");
+
+    assert.doesNotMatch(blog, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    assert.match(blog, /pendingJumpRef/);
+    assert.match(blog, /document\.body\.style\.overflow = "hidden"/);
+    assert.match(blog, /max-h-\[90dvh\]/);
+    assert.match(blog, /text-base sm:text-xs font-mono text-white/);
+    assert.match(blog, /insights\.publicationSingular/);
+    assert.doesNotMatch(blog, /"PUBLICATION"/);
+    assert.match(blog, /rtl:bg-gradient-to-l/);
+
+    assert.match(detail, /max-w-4xl mx-auto/);
+    assert.match(detail, /p-4 sm:p-8 md:p-12/);
+    assert.match(detail, /min-h-\[44px\] sm:min-h-\[40px\]/);
+
+    assert.match(codeBlock, /min-h-\[40px\] sm:min-h-\[32px\]/);
+  });
 });

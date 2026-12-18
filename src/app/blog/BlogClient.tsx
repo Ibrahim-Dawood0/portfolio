@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Clock,
   ArrowUpRight,
@@ -56,15 +56,21 @@ export function BlogClient() {
   const [activeTrack, setActiveTrack] = useState<ArticleCategory>(ARTICLE_TRACKS[0]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeArticle, setActiveArticle] = useState<ArticleModel | null>(null);
+  const pendingJumpRef = useRef<ArticleCategory | null>(null);
 
-  // Escape key dismissal for reader modal
+  // Escape key dismissal & body scroll lock for reader modal
   useEffect(() => {
     if (!activeArticle) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveArticle(null);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [activeArticle]);
 
   // Async IntersectionObserver tracking active category track while scrolling
@@ -126,15 +132,28 @@ export function BlogClient() {
   }, [filteredArticles]);
 
   const handleJumpToTrack = (cat: ArticleCategory) => {
-    if (searchQuery.trim()) {
-      setSearchQuery("");
-    }
     setActiveTrack(cat);
+    if (searchQuery.trim()) {
+      pendingJumpRef.current = cat;
+      setSearchQuery("");
+      return;
+    }
     const el = document.getElementById(trackSlugId(cat));
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  // Flush queued track jump after clearing search restores all track sections
+  useEffect(() => {
+    const targetCat = pendingJumpRef.current;
+    if (!targetCat || searchQuery.trim()) return;
+    const el = document.getElementById(trackSlugId(targetCat));
+    if (el) {
+      pendingJumpRef.current = null;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [trackGroups, searchQuery]);
 
   const featuredArticle = articles.find((a) => a.id === "noorak-offline-adhan-fts5") ?? articles[0];
 
@@ -149,7 +168,7 @@ export function BlogClient() {
         <section id="featured" className="relative section-spacing shell-container space-y-12">
           <div className="space-y-4 pb-8 border-b border-white/[0.08]">
             <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
               <span>{t("insights.eyebrow")}</span>
             </div>
 
@@ -196,10 +215,11 @@ export function BlogClient() {
                   {isAr ? featuredArticle.excerptAr : featuredArticle.excerpt}
                 </p>
 
-                <div dir="ltr" className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2">
                   {featuredArticle.tags.map((tag) => (
                     <span
                       key={tag}
+                      dir="ltr"
                       className="rounded-lg border border-white/[0.08] px-3 py-1 font-mono text-[11px] text-gray-300 bg-[#10171D]"
                     >
                       #{tag}
@@ -233,16 +253,16 @@ export function BlogClient() {
                   dir="ltr"
                   className="rounded-2xl overflow-hidden bg-[#0C1319] border border-white/10 shadow-2xl"
                 >
-                  <div className="flex items-center justify-between px-4 py-3 bg-[#10171D] border-b border-white/[0.08] font-mono text-[11px]">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-white/20" />
-                      <span className="w-2 h-2 rounded-full bg-white/15" />
-                      <span className="w-2 h-2 rounded-full bg-[#DDA15E]/70" />
+                  <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#10171D] border-b border-white/[0.08] font-mono text-[11px]">
+                    <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                      <span className="w-2 h-2 rounded-full bg-white/20 shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-white/15 shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-[#DDA15E]/70 shrink-0" />
                       <span className="ms-2 text-gray-300 font-semibold truncate">
                         {featuredArticle.slug}
                       </span>
                     </div>
-                    <span className="text-[#98C1C9] text-[10px] uppercase">
+                    <span className="text-[#98C1C9] text-[10px] uppercase shrink-0">
                       {featuredArticle.category}
                     </span>
                   </div>
@@ -262,66 +282,72 @@ export function BlogClient() {
           id="articles"
           className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
         >
-          {/* Sticky Scroll-Synced Track Jump Bar */}
-          <div className="sticky top-[4.25rem] z-30 bg-[#0C1319]/92 backdrop-blur-md border-b border-white/[0.08]">
-            <div className="shell-container py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar">
-                {ARTICLE_TRACKS.map((cat, idx) => {
-                  const isActive = activeTrack === cat;
-                  const count = articles.filter((a) => a.category === cat).length;
+          {/* Archive Toolbar (Non-Sticky Search Keeps Mobile Sticky Bar Compact) */}
+          <div className="shell-container pt-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06]">
+            <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
+              <span className="w-6 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+              <span>{t("insights.articlesEyebrow")}</span>
+            </div>
 
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => handleJumpToTrack(cat)}
-                      className={`relative pb-1.5 pt-1 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                        isActive
-                          ? "text-[#DDA15E]"
-                          : "text-gray-400 hover:text-gray-200"
-                      }`}
-                    >
-                      <span dir="ltr" className="text-[10px] opacity-75 tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <span>{getTrackLabel(cat)}</span>
-                      <span dir="ltr" className="text-[10px] opacity-60">
-                        ({count})
-                      </span>
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeJournalTrackPill"
-                          transition={{ stiffness: 300, damping: 30, type: "spring" }}
-                          className="absolute bottom-0 inset-x-0 h-[2px] bg-[#DDA15E]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="relative w-full sm:w-72 shrink-0">
+              <Search className="w-3.5 h-3.5 text-gray-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t("insights.searchPlaceholder")}
+                aria-label={t("insights.searchPlaceholder")}
+                className="w-full min-h-[44px] sm:min-h-[38px] ps-9 pe-11 py-1.5 rounded-full bg-[#090D10]/90 border border-white/10 focus:border-[#DDA15E]/65 text-base sm:text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={t("insights.clearSearch")}
+                  className="absolute end-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full text-gray-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
 
-              <div className="relative lg:w-64 shrink-0">
-                <Search className="w-3.5 h-3.5 text-gray-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t("insights.searchPlaceholder")}
-                  aria-label={t("insights.searchPlaceholder")}
-                  className="w-full min-h-[36px] ps-9 pe-8 py-1.5 rounded-full bg-[#090D10]/90 border border-white/10 focus:border-[#DDA15E]/65 text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
-                />
-                {searchQuery && (
+          {/* Sticky Scroll-Synced Single-Row Track Jump Bar */}
+          <div className="sticky top-16 lg:top-[4.25rem] z-30 bg-[#0C1319]/92 backdrop-blur-md border-b border-white/[0.08]">
+            <div className="shell-container py-1.5 lg:py-2 flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar">
+              {ARTICLE_TRACKS.map((cat, idx) => {
+                const isActive = activeTrack === cat;
+                const count = articles.filter((a) => a.category === cat).length;
+
+                return (
                   <button
+                    key={cat}
                     type="button"
-                    onClick={() => setSearchQuery("")}
-                    aria-label={t("insights.clearSearch")}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer"
+                    onClick={() => handleJumpToTrack(cat)}
+                    className={`relative min-h-[44px] lg:min-h-[38px] inline-flex items-center gap-1.5 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isActive
+                        ? "text-[#DDA15E]"
+                        : "text-gray-400 hover:text-gray-200"
+                    }`}
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <span dir="ltr" className="text-[10px] opacity-75 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <span>{getTrackLabel(cat)}</span>
+                    <span dir="ltr" className="text-[10px] opacity-60">
+                      ({count})
+                    </span>
+                    {isActive && (
+                      <m.span
+                        layoutId="activeJournalTrackPill"
+                        transition={{ stiffness: 300, damping: 30, type: "spring" }}
+                        className="absolute bottom-0 inset-x-0 h-[2px] bg-[#DDA15E]"
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
-                )}
-              </div>
+                );
+              })}
             </div>
           </div>
 
@@ -355,7 +381,7 @@ export function BlogClient() {
                       key={group.category}
                       id={trackSlugId(group.category)}
                       data-track={group.category}
-                      className={`scroll-mt-36 py-12 sm:py-16 first:pt-4 last:pb-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start transition-opacity duration-500 ${
+                      className={`scroll-mt-32 lg:scroll-mt-36 py-12 sm:py-16 first:pt-4 last:pb-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start transition-opacity duration-500 ${
                         isFocusedTrack || searchQuery.trim()
                           ? "opacity-100"
                           : "lg:opacity-65 hover:opacity-100"
@@ -407,8 +433,11 @@ export function BlogClient() {
                           </p>
                         </div>
 
-                        <div dir="ltr" className="font-mono text-[11px] text-gray-500 pt-1">
-                          0{group.posts.length} {group.posts.length === 1 ? "PUBLICATION" : "PUBLICATIONS"}
+                        <div className="font-mono text-[11px] text-gray-500 pt-1">
+                          <span dir="ltr" className="tabular-nums">0{group.posts.length}</span>{" "}
+                          {group.posts.length === 1
+                            ? t("insights.publicationSingular")
+                            : t("insights.publicationPlural")}
                         </div>
                       </div>
 
@@ -421,7 +450,7 @@ export function BlogClient() {
                           const date = isAr ? art.dateAr : art.date;
 
                           return (
-                            <motion.article
+                            <m.article
                               key={art.id}
                               initial={{ opacity: 0, y: 18 }}
                               whileInView={{ opacity: 1, y: 0 }}
@@ -431,17 +460,17 @@ export function BlogClient() {
                                 delay: pIdx * 0.06,
                                 ease: [0.22, 1, 0.36, 1],
                               }}
-                              className={`group p-6 sm:p-7 rounded-2xl border transition-all duration-300 space-y-4 ${
+                              className={`group p-5 sm:p-7 rounded-2xl border transition-all duration-300 space-y-4 ${
                                 isFocusedTrack
                                   ? "bg-[#090D10]/85 border-white/12 hover:border-[#DDA15E]/50 shadow-xl"
                                   : "bg-[#090D10]/65 border-white/[0.07] hover:border-white/20"
                               }`}
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-gray-400">
-                                <span dir="ltr" className="text-[#98C1C9] font-semibold">
+                                <span dir="ltr" className="text-[#98C1C9] font-semibold truncate max-w-full">
                                   {art.slug}
                                 </span>
-                                <span className="inline-flex items-center gap-1.5">
+                                <span className="inline-flex items-center gap-1.5 shrink-0">
                                   <Clock className="w-3.5 h-3.5 text-[#DDA15E]" />
                                   <span>
                                     {readTime} · {date}
@@ -464,10 +493,11 @@ export function BlogClient() {
                               </p>
 
                               <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
-                                <div dir="ltr" className="flex flex-wrap gap-1.5">
+                                <div className="flex flex-wrap gap-1.5">
                                   {art.tags.map((tag) => (
                                     <span
                                       key={tag}
+                                      dir="ltr"
                                       className="rounded-md border border-white/[0.08] px-2.5 py-0.5 font-mono text-[10px] text-gray-400 bg-[#10171D]"
                                     >
                                       #{tag}
@@ -479,7 +509,7 @@ export function BlogClient() {
                                   <button
                                     type="button"
                                     onClick={() => setActiveArticle(art)}
-                                    className="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-full bg-[#10171D] border border-[#DDA15E]/50 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-[#DDA15E]/50 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors cursor-pointer"
                                   >
                                     <BookOpen className="w-3.5 h-3.5" />
                                     <span>{t("common.readMore")}</span>
@@ -488,13 +518,13 @@ export function BlogClient() {
                                   <Link
                                     href={`/blog/${art.slug}`}
                                     aria-label={t("insights.openPage")}
-                                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] transition-colors"
+                                    className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] transition-colors"
                                   >
                                     <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
                                   </Link>
                                 </div>
                               </div>
-                            </motion.article>
+                            </m.article>
                           );
                         })}
                       </div>
@@ -517,67 +547,77 @@ export function BlogClient() {
             aria-modal="true"
             aria-label={isAr ? activeArticle.titleAr : activeArticle.title}
             onClick={() => setActiveArticle(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/90 backdrop-blur-md"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl p-6 sm:p-10 text-white shadow-2xl space-y-6"
+              className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl text-white shadow-2xl"
             >
-              <button
-                type="button"
-                onClick={() => setActiveArticle(null)}
-                aria-label={t("insights.closeReader")}
-                className="absolute top-4 end-4 p-2.5 rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-[#090D10] text-gray-300 transition-colors z-10 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="space-y-3 border-b border-white/10 pb-6 pe-10">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                  <span className="px-3 py-1 rounded-full bg-[#DDA15E]/15 text-[#DDA15E] font-bold">
+              {/* Sticky Reader Header Bar */}
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-5 sm:px-10 pt-4 pb-3 bg-[#10171D]/95 backdrop-blur-md border-b border-white/[0.08]">
+                <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs min-w-0">
+                  <span className="px-3 py-1 rounded-full bg-[#DDA15E]/15 text-[#DDA15E] font-bold truncate">
                     {getTrackLabel(activeArticle.category)}
                   </span>
-                  <span className="text-gray-400">
+                  <span className="text-gray-400 hidden sm:inline">
                     {isAr ? activeArticle.readTimeAr : activeArticle.readTime} ·{" "}
                     {isAr ? activeArticle.dateAr : activeArticle.date}
                   </span>
                 </div>
 
-                <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
-                  {isAr ? activeArticle.titleAr : activeArticle.title}
-                </h2>
-
-                <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
-                  {isAr ? activeArticle.excerptAr : activeArticle.excerpt}
-                </p>
-              </div>
-
-              <ArticleBodyRenderer
-                content={isAr ? activeArticle.contentAr : activeArticle.content}
-              />
-
-              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  href={`/blog/${activeArticle.slug}`}
-                  className="font-mono text-xs font-bold text-[#DDA15E] hover:text-[#E9B97E] inline-flex items-center gap-1.5"
-                >
-                  <span>{t("insights.openPage")}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
-                </Link>
-
                 <button
                   type="button"
                   onClick={() => setActiveArticle(null)}
-                  className="min-h-[40px] px-6 py-2 rounded-full bg-[#152129] border border-white/15 hover:border-[#DDA15E]/60 hover:text-[#DDA15E] font-mono text-xs font-bold transition-colors cursor-pointer"
+                  aria-label={t("insights.closeReader")}
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-[#090D10] text-gray-300 transition-colors cursor-pointer shrink-0"
                 >
-                  {t("insights.closeReader")}
+                  <X className="w-5 h-5" />
                 </button>
               </div>
-            </motion.div>
+
+              <div className="p-5 sm:p-10 pt-6 space-y-6">
+                <div className="space-y-3 border-b border-white/10 pb-6">
+                  <div className="sm:hidden font-mono text-xs text-gray-400">
+                    {isAr ? activeArticle.readTimeAr : activeArticle.readTime} ·{" "}
+                    {isAr ? activeArticle.dateAr : activeArticle.date}
+                  </div>
+
+                  <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight rtl:leading-[1.22]">
+                    {isAr ? activeArticle.titleAr : activeArticle.title}
+                  </h2>
+
+                  <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
+                    {isAr ? activeArticle.excerptAr : activeArticle.excerpt}
+                  </p>
+                </div>
+
+                <ArticleBodyRenderer
+                  content={isAr ? activeArticle.contentAr : activeArticle.content}
+                />
+
+                <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`/blog/${activeArticle.slug}`}
+                    className="font-mono text-xs font-bold text-[#DDA15E] hover:text-[#E9B97E] inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0"
+                  >
+                    <span>{t("insights.openPage")}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(null)}
+                    className="min-h-[44px] sm:min-h-[40px] px-6 py-2 rounded-full bg-[#152129] border border-white/15 hover:border-[#DDA15E]/60 hover:text-[#DDA15E] font-mono text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    {t("insights.closeReader")}
+                  </button>
+                </div>
+              </div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

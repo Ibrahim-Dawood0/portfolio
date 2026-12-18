@@ -17,9 +17,13 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(code.trim());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    try {
+      void navigator.clipboard?.writeText(code.trim());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   };
 
   return (
@@ -39,7 +43,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-[#090D10] text-gray-300 transition-colors text-[11px] font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[32px] px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-[#090D10] text-gray-300 transition-colors text-[11px] font-semibold cursor-pointer"
         >
           {copied ? (
             <>
@@ -56,7 +60,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
       </div>
 
       {/* Code Body */}
-      <pre className="p-4 sm:p-5 overflow-x-auto text-amber-100/90 font-mono text-xs leading-relaxed">
+      <pre className="p-3.5 sm:p-5 overflow-x-auto text-amber-100/90 font-mono text-[11px] sm:text-xs leading-relaxed">
         <code>{code.trim()}</code>
       </pre>
     </div>

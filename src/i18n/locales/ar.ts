@@ -643,6 +643,8 @@ export const ar = {
     resetFilters: "إعادة ضبط البحث",
     activeTrackPrefix: "المسار النشط",
     jumpToTrack: "انتقل للمسار",
+    publicationSingular: "مقالة",
+    publicationPlural: "مقالات",
     trackDescriptions: {
       "Software Engineering": "قواعد المعمارية النظيفة، تطبيق SOLID بواقعية، والحفاظ على سلاسة 60 FPS في الإنتاج.",
       "Built Projects": "كواليس وتحديات حقيقية من منتجات أطلقتها مثل نُورَك (Noorak) وكاشير متحكم (Mot7km).",

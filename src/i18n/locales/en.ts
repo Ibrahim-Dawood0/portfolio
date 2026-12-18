@@ -643,6 +643,8 @@ export const en = {
     resetFilters: "Reset Filters",
     activeTrackPrefix: "ACTIVE TRACK",
     jumpToTrack: "Jump to track",
+    publicationSingular: "PUBLICATION",
+    publicationPlural: "PUBLICATIONS",
     trackDescriptions: {
       "Software Engineering": "Core architecture rules, SOLID boundaries, and keeping mobile UI locked at 60 FPS.",
       "Built Projects": "Deep-dive engineering decisions from production systems like Noorak and Mot7km POS.",
