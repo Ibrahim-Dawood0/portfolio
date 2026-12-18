@@ -68,6 +68,22 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.doesNotMatch(navbar, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
   });
 
+  it("uses architectural ID brand favicon and Hero-style OpenGraph & Twitter image routes", () => {
+    const layout = readSrc("src/app/layout.tsx");
+    const iconSvg = readSrc("src/app/icon.svg");
+    const ogRoute = readSrc("src/app/opengraph-image.tsx");
+    const twitterRoute = readSrc("src/app/twitter-image.tsx");
+
+    assert.equal(fs.existsSync(path.join(ROOT, "src/app/icon.png")), false);
+    assert.match(iconSvg, /#0B1116/);
+    assert.match(iconSvg, /#DDA15E/);
+    assert.match(ogRoute, /createHeroSocialImage/);
+    assert.match(twitterRoute, /createHeroSocialImage/);
+    assert.match(layout, /https:\/\/ibrahimdawood\.vercel\.app/);
+    assert.doesNotMatch(layout, /avatar-favicon\.png/);
+    assert.doesNotMatch(layout, /me1\.jpeg/);
+  });
+
   it("ensures all dot carousel controls meet 24x24px minimum tap target sizing", () => {
     const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
     const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");

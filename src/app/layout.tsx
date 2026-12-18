@@ -54,7 +54,7 @@ const readexPro = Readex_Pro({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ibrahim-nasser.vercel.app"),
+  metadataBase: new URL("https://ibrahimdawood.vercel.app"),
   title: {
     default: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
     template: "%s | Ibrahim Dawood",
@@ -77,31 +77,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ibrahim-nasser.vercel.app",
+    url: "https://ibrahimdawood.vercel.app",
     title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
     description:
       "Enterprise mobile, web, and desktop applications built with Flutter, Clean Architecture, and SOLID principles.",
     siteName: "Ibrahim Dawood Portfolio",
-    images: [
-      {
-        url: "/assets/images/me1.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
     description:
       "Enterprise mobile, web, and desktop applications built with Flutter, Clean Architecture, and SOLID principles.",
-    images: ["/assets/images/me1.jpeg"],
-  },
-  icons: {
-    icon: [{ url: "/assets/images/avatar-favicon.png", type: "image/png" }],
-    shortcut: "/assets/images/avatar-favicon.png",
-    apple: "/assets/images/avatar-favicon.png",
   },
   robots: {
     index: true,
@@ -135,7 +121,7 @@ export default function RootLayout({
       "@type": "EducationalOrganization",
       name: "Suez Canal University",
     },
-    url: "https://ibrahim-nasser.vercel.app",
+    url: "https://ibrahimdawood.vercel.app",
     sameAs: [
       "https://github.com/Ibrahim-Nasser0",
       "https://www.linkedin.com/in/ibrahim-nasser-mobile/",
