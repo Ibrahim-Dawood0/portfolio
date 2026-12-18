@@ -5,10 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   m,
-  useMotionValue,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
@@ -31,22 +29,6 @@ export const HeroSection = () => {
   const heroRef = useRef<HTMLElement | null>(null);
   const isRtl = locale === "ar";
   const prefersReducedMotion = useReducedMotion();
-
-  // Normalized pointer coordinates (-1..1) driving 60fps zero-rerender 3D studio parallax
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothPointerX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.4 });
-  const smoothPointerY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.4 });
-
-  // Multi-plane pointer depth transforms (opposite directions create true 3D magazine separation)
-  const ringParallaxX = useTransform(smoothPointerX, [-1, 1], prefersReducedMotion ? [0, 0] : [-18, 18]);
-  const ringParallaxY = useTransform(smoothPointerY, [-1, 1], prefersReducedMotion ? [0, 0] : [-12, 12]);
-  const h1ParallaxX = useTransform(smoothPointerX, [-1, 1], prefersReducedMotion ? [0, 0] : [-10, 10]);
-  const h1ParallaxY = useTransform(smoothPointerY, [-1, 1], prefersReducedMotion ? [0, 0] : [-6, 6]);
-  const portraitParallaxX = useTransform(smoothPointerX, [-1, 1], prefersReducedMotion ? [0, 0] : [12, -12]);
-  const portraitParallaxY = useTransform(smoothPointerY, [-1, 1], prefersReducedMotion ? [0, 0] : [7, -7]);
-  const rolesParallaxX = useTransform(smoothPointerX, [-1, 1], prefersReducedMotion ? [0, 0] : [-14, 14]);
-  const rolesParallaxY = useTransform(smoothPointerY, [-1, 1], prefersReducedMotion ? [0, 0] : [-4, 4]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -80,22 +62,6 @@ export const HeroSection = () => {
   const softwareMaskAngle = isRtl ? "246deg" : "114deg";
   const engineerMaskAngle = isRtl ? "114deg" : "246deg";
 
-  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion || e.pointerType === "touch") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    pointerX.set(Math.max(-1, Math.min(1, normX)));
-    pointerY.set(Math.max(-1, Math.min(1, normY)));
-  };
-
-  const handleHeroPointerLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-    setLightTarget("none");
-  };
-
   const handleDesktopPointerEnter =
     (target: "both" | "software" | "engineer") =>
     (e: React.PointerEvent<HTMLElement>) => {
@@ -125,8 +91,6 @@ export const HeroSection = () => {
     <section
       ref={heroRef}
       id="hero"
-      onPointerMove={handleHeroPointerMove}
-      onPointerLeave={handleHeroPointerLeave}
       className="relative w-full overflow-x-clip pt-[4.25rem] sm:pt-[4.5rem] lg:pt-[4.5rem] xl:pt-[4.75rem] 2xl:pt-20 pb-0 lg:min-h-[calc(100svh-3.75rem)] lg:flex lg:flex-col lg:justify-end"
     >
       {/* Full-Bleed Desktop Background Stage (Unclipped by shell-container max-width) */}
@@ -134,19 +98,14 @@ export const HeroSection = () => {
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute inset-0 overflow-hidden z-0"
       >
-        {/* Multi-Plane Architectural Orbital Ring + Subtle Counter-Rotating Inner Dial */}
+        {/* Architectural Orbital Ring + Subtle Counter-Rotating Inner Dial */}
         <m.div
-          style={{ x: ringParallaxX, y: ringParallaxY }}
-          className="absolute inset-0"
+          style={{ rotate: ringScrollRotate, scale: ringScrollScale }}
+          className="absolute left-1/2 -translate-x-1/2 bottom-10 w-[560px] xl:w-[660px] 2xl:w-[860px] h-[560px] xl:h-[660px] 2xl:h-[860px]"
         >
-          <m.div
-            style={{ rotate: ringScrollRotate, scale: ringScrollScale }}
-            className="absolute left-1/2 -translate-x-1/2 bottom-10 w-[560px] xl:w-[660px] 2xl:w-[860px] h-[560px] xl:h-[660px] 2xl:h-[860px]"
-          >
-            <div className="hero-ring-expand w-full h-full rounded-full border border-white/[0.045] flex items-center justify-center">
-              <div className="w-[82%] h-[82%] rounded-full border border-dashed border-[#DDA15E]/[0.07] animate-[spin_56s_linear_infinite_reverse] motion-reduce:animate-none" />
-            </div>
-          </m.div>
+          <div className="hero-ring-expand w-full h-full rounded-full border border-white/[0.045] flex items-center justify-center">
+            <div className="w-[82%] h-[82%] rounded-full border border-dashed border-[#DDA15E]/[0.07] animate-[spin_56s_linear_infinite_reverse] motion-reduce:animate-none" />
+          </div>
         </m.div>
 
         {/* Split Ambient Core Halos Behind Torso (Follows Hovered Side Independently) */}
@@ -250,50 +209,48 @@ export const HeroSection = () => {
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-10 space-y-1 sm:space-y-1.5"
           >
-            <m.div style={{ x: h1ParallaxX, y: h1ParallaxY }} className="space-y-1 sm:space-y-1.5">
-              {/* Micro Architectural Eyebrow with Drawing Gold Hairlines */}
-              <div className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80">
-                <span
-                  className="hero-eyebrow-rule w-8 h-px origin-right bg-gradient-to-r from-transparent to-[#DDA15E]/55"
-                  aria-hidden="true"
-                />
-                <span
-                  className="hero-rise-stagger"
-                  style={{ "--hero-delay": "0.04s" } as React.CSSProperties}
-                >
-                  {t("hero.specEyebrow")}
-                </span>
-                <span
-                  className="hero-eyebrow-rule w-8 h-px origin-left bg-gradient-to-l from-transparent to-[#DDA15E]/55"
-                  aria-hidden="true"
-                />
-              </div>
-
-              {/* Giant H1: Split-Word Convergence From Frame 0 at opacity: 1 (Zero LCP Penalty) */}
-              <h1
-                key={`hero-h1-${locale}`}
-                className="relative font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.06] text-[clamp(2.25rem,5.8vw,6.4rem)] rtl:text-[clamp(2.55rem,6.3vw,6.8rem)]"
+            {/* Micro Architectural Eyebrow with Drawing Gold Hairlines */}
+            <div className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80">
+              <span
+                className="hero-eyebrow-rule w-8 h-px origin-right bg-gradient-to-r from-transparent to-[#DDA15E]/55"
+                aria-hidden="true"
+              />
+              <span
+                className="hero-rise-stagger"
+                style={{ "--hero-delay": "0.04s" } as React.CSSProperties}
               >
-                <span className="hero-name-first">
-                  {locale === "ar" ? "إبراهيم" : "IBRAHIM"}
-                </span>{" "}
-                <span className="hero-name-second">
-                  {locale === "ar" ? "داود" : "DAWOOD"}
-                </span>
-              </h1>
+                {t("hero.specEyebrow")}
+              </span>
+              <span
+                className="hero-eyebrow-rule w-8 h-px origin-left bg-gradient-to-l from-transparent to-[#DDA15E]/55"
+                aria-hidden="true"
+              />
+            </div>
 
-              {/* Mobile/Tablet Unified Role Subtitle (Frame-0 rise, opacity: 1) */}
-              <p
-                key={`hero-role-mob-${locale}`}
-                className="hero-rise-stagger relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
-                style={{ "--hero-delay": "0.12s" } as React.CSSProperties}
-              >
-                <span>{t("hero.roleHeadline")} </span>
-                <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
-                  {t("hero.roleHeadlineAccent")}
-                </span>
-              </p>
-            </m.div>
+            {/* Giant H1: Split-Word Convergence From Frame 0 at opacity: 1 (Zero LCP Penalty) */}
+            <h1
+              key={`hero-h1-${locale}`}
+              className="relative font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.06] text-[clamp(2.25rem,5.8vw,6.4rem)] rtl:text-[clamp(2.55rem,6.3vw,6.8rem)]"
+            >
+              <span className="hero-name-first">
+                {locale === "ar" ? "إبراهيم" : "IBRAHIM"}
+              </span>{" "}
+              <span className="hero-name-second">
+                {locale === "ar" ? "داود" : "DAWOOD"}
+              </span>
+            </h1>
+
+            {/* Mobile/Tablet Unified Role Subtitle (Frame-0 rise, opacity: 1) */}
+            <p
+              key={`hero-role-mob-${locale}`}
+              className="hero-rise-stagger relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
+              style={{ "--hero-delay": "0.12s" } as React.CSSProperties}
+            >
+              <span>{t("hero.roleHeadline")} </span>
+              <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
+                {t("hero.roleHeadlineAccent")}
+              </span>
+            </p>
           </m.div>
 
           {/* Desktop Split Role Typography — Portrait-Parting Entrance + Split-Curtain Scroll + Hover Beams */}
@@ -301,9 +258,8 @@ export const HeroSection = () => {
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-30 hidden lg:block mt-1 2xl:mt-1.5 pointer-events-none"
           >
-            <m.div
+            <div
               key={`hero-roles-desk-${locale}`}
-              style={{ x: rolesParallaxX, y: rolesParallaxY }}
               className="grid grid-cols-12 items-center"
             >
               <m.div
@@ -351,7 +307,7 @@ export const HeroSection = () => {
                   />
                 </span>
               </m.div>
-            </m.div>
+            </div>
           </m.div>
         </div>
 
@@ -467,8 +423,7 @@ export const HeroSection = () => {
               />
             </div>
 
-            <m.div
-              style={{ x: portraitParallaxX, y: portraitParallaxY }}
+            <div
               className="relative pointer-events-none origin-bottom w-[290px] sm:w-[340px] md:w-[360px] lg:w-[min(420px,34vw)] xl:w-[min(500px,35vw)] 2xl:w-[min(620px,36vw)] h-[340px] sm:h-[400px] md:h-[400px] lg:h-[min(580px,62svh)] xl:h-[min(640px,65svh)] 2xl:h-[min(840px,68svh)] [@media(max-height:759px)]:lg:h-[54svh]"
             >
               <div className="hero-portrait-rise relative w-full h-full origin-bottom flex items-end justify-center">
@@ -596,7 +551,7 @@ export const HeroSection = () => {
                 />
               </div>
               </div>
-            </m.div>
+            </div>
           </m.div>
 
           {/* End Column: Frame-0 Staggered ID Seal, Quote & KPI Metric Wave */}

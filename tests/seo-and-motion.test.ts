@@ -169,18 +169,17 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(experience, /useReducedMotion/);
   });
 
-  it("equips HeroSection with frame-0 per-element choreography, zero-rerender 3D parallax, split-curtain scroll, and LCP-safe arrival", () => {
+  it("equips HeroSection with frame-0 per-element choreography, split-curtain scroll (without mouse parallax), and studio reticle cursor", () => {
     const hero = readSrc("src/features/home/sections/HeroSection.tsx");
     const css = readSrc("src/app/globals.css");
+    const cursor = readSrc("src/components/ui/CustomCursor.tsx");
 
     assert.doesNotMatch(hero, /initial=\{\{\s*opacity:\s*0/);
-    assert.match(hero, /useMotionValue/);
-    assert.match(hero, /useSpring/);
+    assert.doesNotMatch(hero, /portraitParallaxX/);
+    assert.doesNotMatch(hero, /handleHeroPointerMove/);
     assert.match(hero, /startRoleScrollX/);
     assert.match(hero, /endRoleScrollX/);
     assert.match(hero, /ringScrollRotate/);
-    assert.match(hero, /portraitParallaxX/);
-    assert.match(hero, /e\.pointerType === "touch"/);
     assert.match(hero, /useReducedMotion/);
     assert.match(hero, /LUXURY_EASE/);
 
@@ -201,5 +200,10 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
       assert.match(css, new RegExp(`\\.${cls}`));
     }
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*hero-portrait-rise/);
+
+    assert.match(cursor, /useReducedMotion/);
+    assert.match(cursor, /pointerdown/);
+    assert.match(cursor, /TEXT_INPUT_SELECTOR/);
+    assert.match(cursor, /data-cursor-label/);
   });
 });
