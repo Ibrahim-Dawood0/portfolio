@@ -7,7 +7,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
-import { useViewport } from "@/core/responsive/useViewport";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 
 /**
@@ -19,9 +18,9 @@ import { BrandLogo } from "@/components/icons/BrandLogo";
  */
 export const HeroSection = () => {
   const { t, locale } = useTranslation();
-  const { isDesktop, pointer, isHydrated } = useViewport();
   const [lightTarget, setLightTarget] = useState<"none" | "both" | "software" | "engineer">("none");
   const heroRef = useRef<HTMLElement | null>(null);
+  const isRtl = locale === "ar";
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -35,10 +34,23 @@ export const HeroSection = () => {
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
   const portraitOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.35]);
 
-  const isHoverStage = isHydrated && isDesktop && pointer === "fine";
-  const softwareLightOn = isHoverStage && (lightTarget === "both" || lightTarget === "software");
-  const engineerLightOn = isHoverStage && (lightTarget === "both" || lightTarget === "engineer");
+  const softwareLightOn = lightTarget === "both" || lightTarget === "software";
+  const engineerLightOn = lightTarget === "both" || lightTarget === "engineer";
   const anyLightOn = softwareLightOn || engineerLightOn;
+  const softwareMaskAngle = isRtl ? "246deg" : "114deg";
+  const engineerMaskAngle = isRtl ? "114deg" : "246deg";
+
+  const handleDesktopPointerEnter =
+    (target: "both" | "software" | "engineer") =>
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== "touch") {
+        setLightTarget(target);
+      }
+    };
+
+  const handleDesktopPointerLeave = () => {
+    setLightTarget("none");
+  };
 
   const flagshipVentures = [
     { href: "/project/mot7km", name: "Mot7km" },
@@ -56,7 +68,7 @@ export const HeroSection = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full overflow-x-clip pt-[4.5rem] sm:pt-20 lg:pt-22 2xl:pt-26 pb-0 lg:min-h-[calc(100svh-4.25rem)] lg:flex lg:flex-col lg:justify-between"
+      className="relative w-full overflow-x-clip pt-[4.25rem] sm:pt-[4.5rem] lg:pt-[4.5rem] xl:pt-[4.75rem] 2xl:pt-20 pb-0 lg:min-h-[calc(100svh-3.75rem)] lg:flex lg:flex-col lg:justify-end"
     >
       {/* Full-Bleed Desktop Background Stage (Unclipped by shell-container max-width) */}
       <div
@@ -64,38 +76,47 @@ export const HeroSection = () => {
         className="pointer-events-none hidden lg:block absolute inset-0 overflow-hidden z-0"
       >
         {/* Single Centered Architectural Orbital Ring */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-10 w-[580px] xl:w-[680px] 2xl:w-[860px] h-[580px] xl:h-[680px] 2xl:h-[860px] rounded-full border border-white/[0.035]" />
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-10 w-[560px] xl:w-[660px] 2xl:w-[860px] h-[560px] xl:h-[660px] 2xl:h-[860px] rounded-full border border-white/[0.035]" />
 
-        {/* Ambient Core Halo Behind Torso */}
-        <div
-          className={`absolute left-1/2 -translate-x-1/2 bottom-10 w-[520px] 2xl:w-[680px] h-[520px] 2xl:h-[680px] rounded-full transition-opacity duration-700 ease-out ${
-            anyLightOn ? "opacity-85" : "opacity-45"
-          }`}
-          style={{
-            background:
-              "radial-gradient(circle closest-side at 50% 50%, rgba(42,111,125,0.24) 0%, rgba(221,161,94,0.10) 54%, transparent 100%)",
-          }}
-        />
-
-        {/* Dual Angled Studio Light Beams Cast from SOFTWARE & ENGINEER (Closest-Side Zero-Clip Cones) */}
+        {/* Split Ambient Core Halos Behind Torso (Follows Hovered Side Independently) */}
         <div className="absolute inset-0 rtl:-scale-x-100">
           <div
-            className={`absolute left-1/2 -translate-x-[76%] top-28 w-[380px] 2xl:w-[500px] h-[500px] 2xl:h-[640px] rotate-[26deg] transition-opacity duration-700 ease-out ${
+            className={`absolute left-1/2 -translate-x-[68%] bottom-12 w-[420px] 2xl:w-[560px] h-[440px] 2xl:h-[580px] rounded-full transition-opacity duration-500 ease-out ${
+              softwareLightOn ? "opacity-95" : "opacity-20"
+            }`}
+            style={{
+              background:
+                "radial-gradient(circle closest-side at 50% 50%, rgba(42,111,125,0.34) 0%, rgba(186,216,226,0.12) 48%, transparent 100%)",
+            }}
+          />
+          <div
+            className={`absolute left-1/2 -translate-x-[32%] bottom-12 w-[420px] 2xl:w-[560px] h-[440px] 2xl:h-[580px] rounded-full transition-opacity duration-500 ease-out ${
+              engineerLightOn ? "opacity-95" : "opacity-20"
+            }`}
+            style={{
+              background:
+                "radial-gradient(circle closest-side at 50% 50%, rgba(221,161,94,0.30) 0%, rgba(233,185,126,0.10) 48%, transparent 100%)",
+            }}
+          />
+
+          {/* Dual Angled Studio Light Beams Cast from SOFTWARE & ENGINEER */}
+          <div
+            className={`absolute left-1/2 -translate-x-[82%] top-20 w-[400px] 2xl:w-[520px] h-[500px] 2xl:h-[640px] rotate-[28deg] transition-opacity duration-500 ease-out ${
               softwareLightOn ? "opacity-100" : "opacity-0"
             }`}
             style={{
               background:
-                "radial-gradient(ellipse closest-side at 50% 50%, rgba(226,232,240,0.22) 0%, rgba(42,111,125,0.26) 46%, transparent 100%)",
+                "radial-gradient(ellipse closest-side at 50% 45%, rgba(226,232,240,0.30) 0%, rgba(42,111,125,0.32) 46%, transparent 100%)",
             }}
           />
 
           <div
-            className={`absolute left-1/2 -translate-x-[24%] top-28 w-[380px] 2xl:w-[500px] h-[500px] 2xl:h-[640px] -rotate-[26deg] transition-opacity duration-700 ease-out ${
+            className={`absolute left-1/2 -translate-x-[18%] top-20 w-[400px] 2xl:w-[520px] h-[500px] 2xl:h-[640px] -rotate-[28deg] transition-opacity duration-500 ease-out ${
               engineerLightOn ? "opacity-100" : "opacity-0"
             }`}
             style={{
               background:
-                "radial-gradient(ellipse closest-side at 50% 50%, rgba(233,185,126,0.28) 0%, rgba(221,161,94,0.22) 46%, transparent 100%)",
+                "radial-gradient(ellipse closest-side at 50% 45%, rgba(233,185,126,0.36) 0%, rgba(221,161,94,0.28) 46%, transparent 100%)",
             }}
           />
         </div>
@@ -111,86 +132,93 @@ export const HeroSection = () => {
       </div>
 
       {/* Constrained Editorial Shell Container */}
-      <div className="shell-container relative flex-1 flex flex-col justify-between">
-        {/* Monumental Display Header Band (Gentle Upward Editorial Recede on Scroll) */}
-        <motion.div
-          style={{ y: headerY, opacity: headerOpacity }}
-          className="relative text-center select-none space-y-1.5 sm:space-y-2"
-        >
-          {/* Micro Architectural Eyebrow */}
+      <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-end">
+        {/* Top Header Layer Stack (Eyebrow + H1 at z-10 BEHIND Portrait z-20; Interactive Roles at z-30 ABOVE) */}
+        <div className="relative select-none text-center">
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="relative z-10 hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80"
+            style={{ y: headerY, opacity: headerOpacity }}
+            className="relative z-10 space-y-1 sm:space-y-1.5"
           >
-            <span className="w-8 h-px bg-gradient-to-r from-transparent to-[#DDA15E]/50" aria-hidden="true" />
-            <span>{t("hero.specEyebrow")}</span>
-            <span className="w-8 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/50" aria-hidden="true" />
-          </motion.div>
+            {/* Micro Architectural Eyebrow */}
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80"
+            >
+              <span className="w-8 h-px bg-gradient-to-r from-transparent to-[#DDA15E]/50" aria-hidden="true" />
+              <span>{t("hero.specEyebrow")}</span>
+              <span className="w-8 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/50" aria-hidden="true" />
+            </motion.div>
 
-          {/* Giant H1 at z-10 so Portrait Head (z-20) Overlaps Cleanly IN FRONT of Letters */}
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="relative z-10 font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.1] text-[clamp(2.25rem,5.9vw,6.5rem)] rtl:text-[clamp(2.85rem,7.2vw,7.4rem)]"
-          >
-            {locale === "ar" ? "إبراهيم داود" : "IBRAHIM DAWOOD"}
-          </motion.h1>
+            {/* Giant H1 at z-10 so Portrait Head (z-20) Overlaps Cleanly IN FRONT of Letters */}
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="relative font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.06] text-[clamp(2.25rem,5.8vw,6.4rem)] rtl:text-[clamp(2.55rem,6.3vw,6.8rem)]"
+            >
+              {locale === "ar" ? "إبراهيم داود" : "IBRAHIM DAWOOD"}
+            </motion.h1>
 
-          {/* Mobile/Tablet Unified Role Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.06 }}
-            className="relative z-10 lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
-          >
-            <span>{t("hero.roleHeadline")} </span>
-            <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
-              {t("hero.roleHeadlineAccent")}
-            </span>
-          </motion.p>
-
-          {/* Desktop Split Role Typography Flanking Portrait Crown (z-30 Interactive Spotlights) */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="relative z-30 hidden lg:grid grid-cols-12 items-center mt-1.5 2xl:mt-2 pointer-events-none"
-          >
-            <div className="col-span-5 text-end pe-10 2xl:pe-14 rtl:pe-6 rtl:2xl:pe-8">
-              <span
-                onMouseEnter={() => isHoverStage && setLightTarget("software")}
-                onMouseLeave={() => setLightTarget("none")}
-                className={`pointer-events-auto cursor-pointer inline-block font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-3xl rtl:xl:text-5xl rtl:2xl:text-[3.25rem] font-light tracking-[0.22em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-700 ease-out ${
-                  softwareLightOn
-                    ? "text-white drop-shadow-[0_0_28px_rgba(186,216,226,0.7)]"
-                    : "text-gray-300/85 hover:text-white"
-                }`}
-              >
-                {t("hero.roleHeadline")}
-              </span>
-            </div>
-            <div className="col-span-2" aria-hidden="true" />
-            <div className="col-span-5 text-start ps-10 2xl:ps-14 rtl:ps-6 rtl:2xl:ps-8">
-              <span
-                onMouseEnter={() => isHoverStage && setLightTarget("engineer")}
-                onMouseLeave={() => setLightTarget("none")}
-                className={`pointer-events-auto cursor-pointer inline-block font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-3xl rtl:xl:text-5xl rtl:2xl:text-[3.25rem] font-semibold italic rtl:not-italic tracking-[0.18em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-700 ease-out ${
-                  engineerLightOn
-                    ? "text-[#E9B97E] drop-shadow-[0_0_30px_rgba(221,161,94,0.78)]"
-                    : "text-[#DDA15E]/90 hover:text-[#E9B97E]"
-                }`}
-              >
+            {/* Mobile/Tablet Unified Role Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.06 }}
+              className="relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
+            >
+              <span>{t("hero.roleHeadline")} </span>
+              <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
                 {t("hero.roleHeadlineAccent")}
               </span>
-            </div>
+            </motion.p>
           </motion.div>
-        </motion.div>
+
+          {/* Desktop Split Role Typography in Independent z-30 Stacking Layer ABOVE Portrait */}
+          <motion.div
+            style={{ y: headerY, opacity: headerOpacity }}
+            className="relative z-30 hidden lg:block mt-1 2xl:mt-1.5 pointer-events-none"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="grid grid-cols-12 items-center"
+            >
+              <div className="col-span-5 text-end pe-10 2xl:pe-14 rtl:pe-8 rtl:2xl:pe-12">
+                <span
+                  onPointerEnter={handleDesktopPointerEnter("software")}
+                  onPointerLeave={handleDesktopPointerLeave}
+                  className={`pointer-events-auto cursor-pointer inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-light tracking-[0.22em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
+                    softwareLightOn
+                      ? "text-white drop-shadow-[0_0_28px_rgba(186,216,226,0.8)] scale-[1.03]"
+                      : "text-gray-300/80 hover:text-white"
+                  }`}
+                >
+                  {t("hero.roleHeadline")}
+                </span>
+              </div>
+              <div className="col-span-2" aria-hidden="true" />
+              <div className="col-span-5 text-start ps-10 2xl:ps-14 rtl:ps-8 rtl:2xl:ps-12">
+                <span
+                  onPointerEnter={handleDesktopPointerEnter("engineer")}
+                  onPointerLeave={handleDesktopPointerLeave}
+                  className={`pointer-events-auto cursor-pointer inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-semibold italic rtl:not-italic tracking-[0.18em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
+                    engineerLightOn
+                      ? "text-[#E9B97E] drop-shadow-[0_0_32px_rgba(221,161,94,0.88)] scale-[1.03]"
+                      : "text-[#DDA15E]/85 hover:text-[#E9B97E]"
+                  }`}
+                >
+                  {t("hero.roleHeadlineAccent")}
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
-        <div className="relative mt-1 sm:mt-2 lg:-mt-14 xl:-mt-16 2xl:-mt-20 rtl:lg:-mt-10 rtl:xl:-mt-12 grid grid-cols-1 md:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-4">
+        <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-4">
           {/* Start Column: Availability, Value Pitch, Primary Gold CTA, Borderless Venture Links */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -256,7 +284,7 @@ export const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             style={{ y: portraitY, scale: portraitScale, opacity: portraitOpacity }}
-            className="order-1 md:col-span-12 lg:order-2 lg:col-span-4 relative z-20 flex justify-center items-end origin-bottom"
+            className="order-1 md:col-span-12 lg:order-2 lg:col-span-4 lg:-mt-7 xl:-mt-8 2xl:-mt-10 rtl:lg:-mt-5 rtl:xl:-mt-6 rtl:2xl:-mt-8 relative z-20 flex justify-center items-end origin-bottom"
           >
             {/* Mobile/Tablet Local Horizon Backdrop */}
             <div
@@ -280,59 +308,122 @@ export const HeroSection = () => {
               />
             </div>
 
-            <div
-              onMouseEnter={() => isHoverStage && setLightTarget("both")}
-              onMouseLeave={() => setLightTarget("none")}
-              className="relative w-[280px] sm:w-[340px] md:w-[390px] lg:w-[min(465px,39vw)] 2xl:w-[min(580px,35vw)] h-[340px] sm:h-[415px] md:h-[485px] lg:h-[min(635px,70svh)] 2xl:h-[min(845px,74svh)] flex items-end justify-center cursor-pointer"
-            >
+            <div className="relative pointer-events-none w-[290px] sm:w-[355px] md:w-[405px] lg:w-[min(500px,42vw)] 2xl:w-[min(640px,39vw)] h-[355px] sm:h-[430px] md:h-[505px] lg:h-[min(610px,64svh)] xl:h-[min(655px,66svh)] 2xl:h-[min(860px,68svh)] flex items-end justify-center">
+              {/* Tight Silhouette Hover Zone (Prevents Stealing Hover from SOFTWARE / ENGINEER Triggers) */}
+              <div
+                aria-hidden="true"
+                onPointerEnter={handleDesktopPointerEnter("both")}
+                onPointerLeave={handleDesktopPointerLeave}
+                className="pointer-events-auto cursor-pointer absolute bottom-0 left-1/2 -translate-x-1/2 w-[62%] h-[80%] z-30"
+              />
+
               {/* Subtle Crown Rim Separation Halo Behind Hair Curls */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[190px] sm:w-[220px] h-[150px] rounded-full -z-10 opacity-75"
+                className={`pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[190px] sm:w-[220px] h-[150px] rounded-full -z-10 transition-opacity duration-500 ${
+                  anyLightOn ? "opacity-80" : "opacity-40"
+                }`}
                 style={{
                   background:
-                    "radial-gradient(circle closest-side at 50% 50%, rgba(221,161,94,0.18) 0%, rgba(42,111,125,0.10) 55%, transparent 100%)",
+                    "radial-gradient(circle closest-side at 50% 50%, rgba(221,161,94,0.18) 0%, rgba(42,111,125,0.12) 55%, transparent 100%)",
                 }}
               />
 
-              <Image
-                src="/assets/images/me_hero-cutout.png"
-                alt={personalInfo.name}
-                fill
-                sizes="(max-width: 640px) 280px, (max-width: 1024px) 390px, (max-width: 1536px) 465px, 580px"
-                priority
-                fetchPriority="high"
-                quality={92}
-                className={`object-contain object-bottom transition-all duration-700 ease-out ${
-                  isHoverStage
-                    ? anyLightOn
-                      ? "brightness-[1.05] contrast-[1.04] saturate-[1.05] drop-shadow-[0_22px_55px_rgba(221,161,94,0.20)]"
-                      : "brightness-[0.95] contrast-[1.03] saturate-[0.98] drop-shadow-[0_20px_45px_rgba(0,0,0,0.82)]"
-                    : "brightness-100 contrast-[1.02] drop-shadow-[0_20px_45px_rgba(0,0,0,0.75)]"
-                }`}
-              />
+              {/* Subtle Bottom Alpha Fade on Portrait Only (Zero Rectangular Box Over Glowing Horizon) */}
+              <div className="relative w-full h-full [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.48)_7%,black_20%)] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.48)_7%,black_20%)]">
+                {/* Base Balanced Moody Studio Portrait (Darker Low-Key Tone Merging Into #090D10) */}
+                <Image
+                  src="/assets/images/me_hero-cutout.png"
+                  alt={personalInfo.name}
+                  fill
+                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 405px, (max-width: 1536px) 500px, 640px"
+                  priority
+                  fetchPriority="high"
+                  quality={92}
+                  className="object-contain object-bottom lg:brightness-[0.78] max-lg:brightness-[0.92] contrast-[1.06] saturate-[0.96]"
+                />
 
-              {/* Independent Directional Shoulder Rim Highlights on Hover */}
+                {/* Split Directional Spotlight Pass — Illuminates ONLY the SOFTWARE / مهندس Side */}
+                <div
+                  aria-hidden="true"
+                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                    softwareLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
+                  }`}
+                  style={{
+                    maskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                    WebkitMaskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                  }}
+                >
+                  <Image
+                    src="/assets/images/me_hero-cutout.png"
+                    alt=""
+                    fill
+                    sizes="(max-width: 1536px) 500px, 640px"
+                    quality={92}
+                    className="object-contain object-bottom brightness-[1.18] contrast-[1.05] saturate-[1.06]"
+                  />
+                </div>
+
+                {/* Split Directional Spotlight Pass — Illuminates ONLY the ENGINEER / برمجيات Side */}
+                <div
+                  aria-hidden="true"
+                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                    engineerLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
+                  }`}
+                  style={{
+                    maskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                    WebkitMaskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                  }}
+                >
+                  <Image
+                    src="/assets/images/me_hero-cutout.png"
+                    alt=""
+                    fill
+                    sizes="(max-width: 1536px) 500px, 640px"
+                    quality={92}
+                    className="object-contain object-bottom brightness-[1.20] contrast-[1.05] saturate-[1.12]"
+                  />
+                </div>
+
+                {/* Balanced Dual Studio Key Light when Hovering Portrait Center Directly */}
+                <div
+                  aria-hidden="true"
+                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                    lightTarget === "both" ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <Image
+                    src="/assets/images/me_hero-cutout.png"
+                    alt=""
+                    fill
+                    sizes="(max-width: 1536px) 500px, 640px"
+                    quality={92}
+                    className="object-contain object-bottom brightness-[1.10] contrast-[1.04] saturate-[1.06]"
+                  />
+                </div>
+              </div>
+
+              {/* Independent Directional Rim Highlights Cast Across Shoulder Edge */}
               <div
                 aria-hidden="true"
-                className="hidden lg:block pointer-events-none absolute -inset-12 rtl:-scale-x-100 mix-blend-screen"
+                className="hidden lg:block pointer-events-none absolute -inset-12 rtl:-scale-x-100 mix-blend-screen z-20"
               >
                 <div
-                  className={`absolute left-[2%] top-[18%] w-[58%] h-[64%] transition-opacity duration-700 ease-out ${
+                  className={`absolute left-[2%] top-[14%] w-[56%] h-[68%] transition-opacity duration-500 ease-out ${
                     softwareLightOn ? "opacity-100" : "opacity-0"
                   }`}
                   style={{
                     background:
-                      "radial-gradient(ellipse closest-side at 50% 50%, rgba(186,216,226,0.16) 0%, rgba(42,111,125,0.08) 50%, transparent 100%)",
+                      "radial-gradient(ellipse closest-side at 42% 45%, rgba(186,216,226,0.24) 0%, rgba(42,111,125,0.12) 52%, transparent 100%)",
                   }}
                 />
                 <div
-                  className={`absolute right-[2%] top-[18%] w-[58%] h-[64%] transition-opacity duration-700 ease-out ${
+                  className={`absolute right-[2%] top-[14%] w-[56%] h-[68%] transition-opacity duration-500 ease-out ${
                     engineerLightOn ? "opacity-100" : "opacity-0"
                   }`}
                   style={{
                     background:
-                      "radial-gradient(ellipse closest-side at 50% 50%, rgba(233,185,126,0.20) 0%, rgba(221,161,94,0.09) 50%, transparent 100%)",
+                      "radial-gradient(ellipse closest-side at 58% 45%, rgba(233,185,126,0.28) 0%, rgba(221,161,94,0.14) 52%, transparent 100%)",
                   }}
                 />
               </div>

@@ -16,11 +16,14 @@ import {
   Layers,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 
 interface CodeSnippetPanelProps {
   filename: string;
   code: string;
   showMobileCode: boolean;
+  copyLabel: string;
+  copiedLabel: string;
   isPerformance?: boolean;
 }
 
@@ -29,6 +32,8 @@ function CodeSnippetPanel({
   filename,
   code,
   showMobileCode,
+  copyLabel,
+  copiedLabel,
   isPerformance = false,
 }: CodeSnippetPanelProps) {
   const [copied, setCopied] = useState(false);
@@ -41,12 +46,12 @@ function CodeSnippetPanel({
 
   return (
     <div
-      className={`lg:col-span-8 bg-[#0C0D12] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-inner flex-col ${
+      className={`lg:col-span-8 bg-[#090D10] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-inner flex-col ${
         showMobileCode ? "flex" : "hidden lg:flex"
       }`}
     >
       <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#10171D] border-b border-white/10 font-mono text-xs text-gray-400">
-        <div className="flex items-center gap-2">
+        <div dir="ltr" className="flex items-center gap-2">
           {isPerformance ? (
             <Zap className="w-4 h-4 text-[#DDA15E]" />
           ) : (
@@ -56,11 +61,12 @@ function CodeSnippetPanel({
         </div>
 
         <button
+          type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-[#090D10] transition-colors text-gray-300 font-mono text-[10px] font-bold cursor-pointer"
         >
           {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-          <span>{copied ? "Copied!" : "Copy Code"}</span>
+          <span>{copied ? copiedLabel : copyLabel}</span>
         </button>
       </div>
       <pre className="p-4 sm:p-5 font-mono text-[11px] sm:text-xs text-amber-100/90 leading-relaxed overflow-x-auto whitespace-pre dir-ltr" dir="ltr">
@@ -262,49 +268,53 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
   return (
     <section
       id="engineering"
-      className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+      className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
+      <div className="shell-container section-spacing">
       {/* Header + Primary Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12">
-        <div className="max-w-3xl space-y-2 sm:space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold">
-            <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
-            <span className="text-white/20">|</span>
-            <span>{t("engineering.badge")}</span>
+        <div className="max-w-3xl space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
+            <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+            <span>{t("engineering.eyebrow")}</span>
           </div>
-          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            {t("engineering.title")}
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed">
+          <EditorialHeadingReveal>
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight text-balance">
+              {t("engineering.title")}
+            </h2>
+          </EditorialHeadingReveal>
+          <p className="text-gray-300 text-sm sm:text-base md:text-lg font-light leading-relaxed">
             {t("engineering.subtitle")}
           </p>
         </div>
 
-        {/* 2-Tab Mode Switcher */}
+        {/* 2-Tab Mode Switcher (Obsidian Gold-Border Active State Preserving Von Restorff CTA Isolation) */}
         <div className="inline-flex p-1.5 rounded-full bg-[#10171D] border border-white/10 self-start lg:self-auto shrink-0">
           <button
+            type="button"
             onClick={() => {
               setActiveMode("architecture");
               setShowMobileCode(false);
             }}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer border ${
               activeMode === "architecture"
-                ? "bg-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/25"
-                : "text-gray-300 hover:text-white"
+                ? "bg-[#152129] border-[#DDA15E]/60 text-[#DDA15E]"
+                : "border-transparent text-gray-300 hover:text-white"
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
             <span>{t("engineering.tabArchitecture")}</span>
           </button>
           <button
+            type="button"
             onClick={() => {
               setActiveMode("performance");
               setShowMobileCode(false);
             }}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer border ${
               activeMode === "performance"
-                ? "bg-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/25"
-                : "text-gray-300 hover:text-white"
+                ? "bg-[#152129] border-[#DDA15E]/60 text-[#DDA15E]"
+                : "border-transparent text-gray-300 hover:text-white"
             }`}
           >
             <Zap className="w-4 h-4" />
@@ -382,12 +392,13 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                 </div>
 
                 <button
+                  type="button"
                   onClick={toggleMobileCode}
                   className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
                 >
                   <div className="flex items-center gap-2">
                     <Code2 className="w-4 h-4" />
-                    <span>{showMobileCode ? "Hide Code" : "Show Dart Code"}</span>
+                    <span>{showMobileCode ? t("engineering.hideCode") : t("engineering.showDartCode")}</span>
                   </div>
                   <ChevronDown className={`w-4 h-4 transition-transform ${showMobileCode ? "rotate-180" : ""}`} />
                 </button>
@@ -397,6 +408,8 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                 filename={`${currentLayer.id}_impl.dart`}
                 code={currentLayer.code}
                 showMobileCode={showMobileCode}
+                copyLabel={t("engineering.copyCode")}
+                copiedLabel={t("engineering.copied")}
               />
             </div>
           </motion.div>
@@ -463,20 +476,22 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
 
                     <div className="flex items-center p-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono">
                       <button
+                        type="button"
                         onClick={() => setViewState("after")}
                         className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                          viewState === "after" ? "bg-[#DDA15E] text-black shadow-md" : "text-gray-400 hover:text-white"
+                          viewState === "after" ? "bg-[#152129] border border-[#DDA15E]/60 text-[#DDA15E]" : "text-gray-400 hover:text-white"
                         }`}
                       >
-                        After
+                        {t("engineering.afterLabel")}
                       </button>
                       <button
+                        type="button"
                         onClick={() => setViewState("before")}
                         className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                          viewState === "before" ? "bg-rose-500 text-white shadow-md" : "text-gray-400 hover:text-white"
+                          viewState === "before" ? "bg-rose-500/20 border border-rose-400/50 text-rose-300" : "text-gray-400 hover:text-white"
                         }`}
                       >
-                        Before
+                        {t("engineering.beforeLabel")}
                       </button>
                     </div>
                   </div>
@@ -524,12 +539,13 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                   </div>
 
                   <button
+                    type="button"
                     onClick={toggleMobileCode}
                     className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
                   >
                     <div className="flex items-center gap-2">
                       <Code2 className="w-4 h-4" />
-                      <span>{showMobileCode ? "Hide Code" : "Show Dart Profiling Code"}</span>
+                      <span>{showMobileCode ? t("engineering.hideCode") : t("engineering.showProfilingCode")}</span>
                     </div>
                     <ChevronDown className={`w-4 h-4 transition-transform ${showMobileCode ? "rotate-180" : ""}`} />
                   </button>
@@ -539,6 +555,8 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                   filename={`${currentBenchmark.id}_optimization.dart`}
                   code={currentBenchmark.code}
                   showMobileCode={showMobileCode}
+                  copyLabel={t("engineering.copyCode")}
+                  copiedLabel={t("engineering.copied")}
                   isPerformance
                 />
               </div>
@@ -546,6 +564,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 };

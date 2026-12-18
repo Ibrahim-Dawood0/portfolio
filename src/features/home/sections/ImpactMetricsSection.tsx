@@ -45,7 +45,7 @@ export const ImpactMetricsSection = () => {
     <section
       id="impact"
       aria-label={t("marquee.ariaLabel")}
-      className="marquee-wrapper relative w-full bg-[#0C1217]/95 border-t border-white/[0.08] border-b border-b-[#DDA15E]/45 py-4 sm:py-5 overflow-hidden select-none"
+      className="marquee-wrapper relative w-full bg-[#0C1217]/95 border-t border-white/[0.08] border-b border-b-[#DDA15E]/45 py-3.5 sm:py-4 overflow-hidden select-none"
     >
       <div className="marquee-mask w-full overflow-hidden dir-ltr" dir="ltr">
         <div className="marquee-track">
