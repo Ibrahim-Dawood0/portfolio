@@ -37,6 +37,8 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(manifest, /إبراهيم داود/);
     assert.match(manifest, /#090D10/);
 
+    assert.match(llms, /^# /m);
+    assert.match(llms, /\[[^\]]+\]\(https:\/\/ibrahimdawood\.vercel\.app/);
     assert.match(llms, /إبراهيم داود/);
     assert.match(llms, /Noorak \(نُورَك\)/);
     assert.match(llms, /Mot7km \(متحكم\)/);

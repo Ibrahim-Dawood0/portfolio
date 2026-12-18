@@ -1,36 +1,36 @@
 # Ibrahim Dawood · إبراهيم داود
 
-> Bilingual Technical Portfolio & Engineering Studio (English + العربية)
-> Canonical URL: https://ibrahimdawood.vercel.app
+> Cross-Platform Software Engineer & Technical Lead in Ismailia, Egypt building offline-first Mobile, Windows Desktop POS, Web, and Hybrid AI systems — مهندس برمجيات ومطور تطبيقات فلاتر ومواقع ويب في مصر بمعايير Clean Architecture.
 
-## Summary (English)
-Ibrahim Dawood (also known as Ibrahim Nasser / Ibrahim Nasser Dawood) is a Cross-Platform Software Engineer & Technical Lead based in Ismailia, Egypt (Suez Canal University Computer Science). He builds offline-first mobile, desktop POS, web, and applied AI products using Flutter (BLoC/Cubit, Clean Architecture, Drift SQLite + FTS5), native OS layers (Kotlin, Swift, Win32/Direct2D), ASP.NET Core, NestJS, Next.js, and Supabase.
+Ibrahim Dawood (also known as Ibrahim Nasser / إبراهيم ناصر داود) architects modular production software using Flutter (BLoC/Cubit, Clean Architecture, Drift SQLite + FTS5), native OS layers (Kotlin, Swift, Win32/Direct2D), ASP.NET Core, NestJS, Next.js, Supabase, and Python Hybrid RAG.
 
-## الملخص (بالعربية)
-إبراهيم داود (إبراهيم ناصر داود) مهندس برمجيات ومطور تطبيقات متعددة المنصات (Mobile, Desktop, Web, AI) مقيم في الإسماعيلية، مصر. متخصص في بناء أنظمة تعمل بدون إنترنت أولاً (Offline-First) بمعايير Clean Architecture وSOLID، تشمل تطبيقات iOS و Android و Windows، أنظمة كاشير المطاعم (POS)، منصات الويب بـ Next.js و Supabase، وتطبيقات الذكاء الاصطناعي الهجينة (RAG).
+## Pages
 
-## Core Services / الخدمات الأساسية
-- Cross-Platform Mobile Apps (iOS & Android via Flutter + Kotlin/Swift Native Engines) — تطبيقات موبايل أندرويد وآيفون
-- Desktop POS & Productivity Software (Flutter Windows + C++/Win32/Direct2D) — أنظمة سطح المكتب والكاشير
-- Web Portals & Admin Dashboards (Next.js, TypeScript, Tailwind CSS, Supabase RLS) — مواقع الويب ولوحات الإدارة
-- Multi-Branch Sync & Applied AI (ASP.NET Core, SignalR, NestJS, Python Hybrid RAG) — مزامنة الفروع والذكاء الاصطناعي
+- [Home · الرئيسية](https://ibrahimdawood.vercel.app/): Overview of software engineering solutions, featured case studies, delivery workflow, and verified endorsements.
+- [Selected Projects & System Design · أعمال ومشاريع](https://ibrahimdawood.vercel.app/work): Production Mobile, Desktop POS, and Web case studies backed by System Design trade-offs, 60 FPS code diffs, and QA & security gates.
+- [About, Stack & Credentials · عن إبراهيم داود](https://ibrahimdawood.vercel.app/about): Engineering leadership timeline, core architecture capabilities, tooling stack, and verified credentials.
+- [Engineering Journal · المدونة الهندسية](https://ibrahimdawood.vercel.app/blog): Bilingual technical deep-dives across Clean Architecture, shipped products, Applied AI, and client ROI.
+- [Contact & FAQ · تواصل معي](https://ibrahimdawood.vercel.app/contact): Project scope composer, engagement models, direct WhatsApp/Email outreach, and frequently asked questions.
 
-## Flagship Products & Case Studies
-- **Noorak (نُورَك)**: https://ibrahimdawood.vercel.app/project/noorak — Offline-first Islamic companion across Android, iOS & Windows Desktop with Win32/Direct2D Interactive Sanctuary Island, Kotlin/Swift autonomous alarm engines, and Drift SQLite FTS5. Live portal: https://noorak.vercel.app
-- **Mot7km (متحكم)**: https://ibrahimdawood.vercel.app/project/mot7km — Multi-branch restaurant POS & operations SaaS platform with offline order queueing, KDS screens, and Windows/Mobile sync.
-- **StudySync**: https://ibrahimdawood.vercel.app/project/studysync — Academic Hybrid RAG & cross-platform workspace delivering cited AI answers across PDFs/lectures.
-- **Client Portfolio & Supabase Admin CMS**: https://ibrahimdawood.vercel.app/project/client-portfolio-admin — Bilingual showcase + role-based Supabase Admin Panel.
+## Flagship Case Studies
 
-## Key Routes
-- Home: https://ibrahimdawood.vercel.app/
-- Projects & System Design (`/work`): https://ibrahimdawood.vercel.app/work
-- About, Experience & Credentials (`/about`): https://ibrahimdawood.vercel.app/about
-- Technical Journal EN/AR (`/blog`): https://ibrahimdawood.vercel.app/blog
-- Contact & FAQ (`/contact`): https://ibrahimdawood.vercel.app/contact
-- Privacy Policy (`/privacy`): https://ibrahimdawood.vercel.app/privacy
-- Terms of Use (`/terms`): https://ibrahimdawood.vercel.app/terms
+- [Noorak (نُورَك) Case Study](https://ibrahimdawood.vercel.app/project/noorak): Offline-first Islamic companion across Android, iOS & Windows Desktop featuring a C++/Win32/Direct2D Interactive Sanctuary Island, Kotlin/Swift autonomous alarm engines, and Drift SQLite FTS5.
+- [Noorak Official Web Portal](https://noorak.vercel.app/): Live bilingual portal and release documentation for Noorak.
+- [Mot7km (متحكم) Case Study](https://ibrahimdawood.vercel.app/project/mot7km): Multi-branch restaurant POS & operations SaaS platform with offline order queueing, KDS screens, and real-time sync.
+- [StudySync Case Study](https://ibrahimdawood.vercel.app/project/studysync): Academic Hybrid RAG & cross-platform workspace delivering cited AI answers across PDFs and lectures.
+- [Client Portfolio & Supabase Admin CMS](https://ibrahimdawood.vercel.app/project/client-portfolio-admin): Bilingual showcase paired with a role-based Supabase Admin Panel.
 
-## Contact
-- Email: 12baraka34@gmail.com
-- GitHub: https://github.com/Ibrahim-Nasser0
-- LinkedIn: https://www.linkedin.com/in/ibrahim-nasser-mobile/
+## Selected Technical Articles
+
+- [Architecting Enterprise Flutter Apps with Clean Architecture & BLoC](https://ibrahimdawood.vercel.app/blog/clean-architecture-flutter): Decoupling Domain, Data, and Presentation layers cleanly.
+- [Shipping Noorak: Offline Adhan Engines & FTS5 Quran Search](https://ibrahimdawood.vercel.app/blog/noorak-offline-adhan-fts5): Engineering architecture behind Android/iOS native schedulers and Windows Direct2D HUD.
+- [60 FPS Flutter Performance Profiling in Production](https://ibrahimdawood.vercel.app/blog/flutter-performance-profiling): Eliminating frame drops with Dart Isolates, RepaintBoundary, and BLoC buildWhen filtering.
+
+## Optional
+
+- [Privacy Policy · سياسة الخصوصية](https://ibrahimdawood.vercel.app/privacy): Zero ad trackers and transparent inquiry handling.
+- [Terms of Use · شروط الاستخدام](https://ibrahimdawood.vercel.app/terms): Portfolio licensing, educational code snippets, and project engagement terms.
+- [GitHub Profile](https://github.com/Ibrahim-Nasser0): Open-source repositories and Flutter/architecture implementations.
+- [LinkedIn Profile](https://www.linkedin.com/in/ibrahim-nasser-mobile/): Professional background, recommendations, and experience.
+- [Direct Email](mailto:12baraka34@gmail.com): Direct technical consulting and engineering role inquiries.
+- [XML Sitemap](https://ibrahimdawood.vercel.app/sitemap.xml): Full crawl index of static, project, and article routes.
