@@ -22,6 +22,7 @@ import {
   SolutionKind,
   SolutionStagePreview,
 } from "./SolutionStagePreview";
+import { EditorialFadeRise } from "@/components/motion/SectionChoreography";
 
 const CHAPTER_ICONS: Record<SolutionKind, React.ElementType> = {
   apps: Layers,
@@ -219,7 +220,7 @@ export const SolutionEditorialChapter = ({
             }`}
           />
 
-          <div className="space-y-4">
+          <EditorialFadeRise className="space-y-4">
             <span className="inline-block font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.14em] rtl:tracking-normal">
               {labels.beat1Label}
             </span>
@@ -255,7 +256,7 @@ export const SolutionEditorialChapter = ({
                 </div>
               ))}
             </div>
-          </div>
+          </EditorialFadeRise>
         </div>
 
         {/* BEAT 02 — Why These Engineering Standards? */}
@@ -275,7 +276,7 @@ export const SolutionEditorialChapter = ({
             }`}
           />
 
-          <div className="space-y-6">
+          <EditorialFadeRise delay={0.04} className="space-y-6">
             <span className="inline-block font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.14em] rtl:tracking-normal">
               {labels.beat2Label}
             </span>
@@ -300,7 +301,7 @@ export const SolutionEditorialChapter = ({
                 </div>
               ))}
             </div>
-          </div>
+          </EditorialFadeRise>
         </div>
 
         {/* BEAT 03 — Shipped Production Proof */}
@@ -320,7 +321,7 @@ export const SolutionEditorialChapter = ({
             }`}
           />
 
-          <div className="space-y-5">
+          <EditorialFadeRise delay={0.04} className="space-y-5">
             <span className="inline-block font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.14em] rtl:tracking-normal">
               {labels.beat3Label}
             </span>
@@ -380,7 +381,7 @@ export const SolutionEditorialChapter = ({
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
               </Link>
             </div>
-          </div>
+          </EditorialFadeRise>
         </div>
       </div>
     </article>

@@ -78,33 +78,92 @@ export const personalInfo = {
     "Computer Science @ Suez Canal University (2027). Co-Founder & Technical Lead at Mot7km, Team Lead at StudySync, and Author of Noorak (نُورَك) — shipping resilient, offline-first Mobile, Desktop & AI-powered products through Agentic AI-Native, Spec-Driven Engineering with Clean Architecture (BLoC/Cubit, get_it, dartz), Drift/SQLite, Python RAG, ASP.NET Core, NestJS, and automated CI/CD.",
 };
 
+export type EndorsementKind = "project-review" | "linkedin";
+
 export interface RecommendationModel {
   id: string;
+  kind: EndorsementKind;
   name: string;
+  nameAr?: string;
   date: string;
+  dateAr?: string;
+  projectId?: string;
+  projectLabel?: string;
+  projectLabelAr?: string;
+  rating?: number;
   linkedinUrl?: string;
   avatarInitials?: string;
 }
 
 export const recommendations: RecommendationModel[] = [
+  // Verified LinkedIn Recommendations
   {
     id: "amr-atef",
+    kind: "linkedin",
     name: "Amr Atef",
+    nameAr: "عمرو عاطف",
     date: "March 23, 2026",
+    dateAr: "٢٣ مارس ٢٠٢٦",
     linkedinUrl: "https://www.linkedin.com/in/amratef/",
     avatarInitials: "AA",
   },
+  // Mock Project Reviews — replace with real client/user quotes when ready
+  {
+    id: "review-mot7km",
+    kind: "project-review",
+    name: "Khaled Mansour",
+    nameAr: "خالد منصور",
+    date: "August 2026",
+    dateAr: "أغسطس ٢٠٢٦",
+    projectId: "mot7km",
+    projectLabel: "Mot7km POS & SaaS",
+    projectLabelAr: "منصة متحكم (Mot7km)",
+    rating: 5,
+    avatarInitials: "KM",
+  },
   {
     id: "ahmed-elshazly",
+    kind: "linkedin",
     name: "Ahmed El-Shazly",
+    nameAr: "أحمد الشاذلي",
     date: "September 15, 2025",
+    dateAr: "١٥ سبتمبر ٢٠٢٥",
     linkedinUrl: "https://www.linkedin.com/in/ahmedelshazly/",
     avatarInitials: "AS",
   },
   {
+    id: "review-noorak",
+    kind: "project-review",
+    name: "Youssef El-Sayed",
+    nameAr: "يوسف السيد",
+    date: "July 2026",
+    dateAr: "يوليو ٢٠٢٦",
+    projectId: "noorak",
+    projectLabel: "Noorak (نُورَك)",
+    projectLabelAr: "تطبيق وبوابة نُورَك",
+    rating: 5,
+    avatarInitials: "YS",
+  },
+  {
+    id: "review-studysync",
+    kind: "project-review",
+    name: "Mariam Tarek",
+    nameAr: "مريم طارق",
+    date: "June 2026",
+    dateAr: "يونيو ٢٠٢٦",
+    projectId: "studysync",
+    projectLabel: "StudySync AI & Mobile",
+    projectLabelAr: "منظومة StudySync",
+    rating: 5,
+    avatarInitials: "MT",
+  },
+  {
     id: "abdullah-mohammed",
+    kind: "linkedin",
     name: "Abdullah Mohammed",
+    nameAr: "عبد الله محمد",
     date: "September 14, 2025",
+    dateAr: "١٤ سبتمبر ٢٠٢٥",
     linkedinUrl: "https://www.linkedin.com/in/abdullahmohammed/",
     avatarInitials: "AM",
   },

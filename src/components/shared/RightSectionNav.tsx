@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { useTranslation } from "@/context/LanguageContext";
 
 interface SectionConfig {
@@ -121,13 +122,22 @@ export const RightSectionNav = () => {
               {sec.label}
             </span>
 
-            <span
-              className={`w-6 h-[2px] rounded-full transition-transform duration-300 origin-right ${
-                isActive
-                  ? "bg-[#DDA15E] scale-x-100"
-                  : "bg-white/30 scale-x-50 group-hover:scale-x-100 group-hover:bg-white/70"
-              }`}
-            />
+            <span className="relative flex items-center justify-end w-7 h-[3px]">
+              <span
+                className={`h-[1.5px] rounded-full transition-all duration-300 ${
+                  isActive
+                    ? "w-0 opacity-0"
+                    : "w-3 bg-white/30 group-hover:w-5 group-hover:bg-white/70"
+                }`}
+              />
+              {isActive && (
+                <motion.span
+                  layoutId="rightSectionActiveIndicator"
+                  transition={{ type: "spring", stiffness: 280, damping: 28 }}
+                  className="absolute inset-y-0 right-0 w-7 h-[2px] my-auto rounded-full bg-gradient-to-l from-[#DDA15E] to-[#E9B97E] shadow-[0_0_10px_rgba(221,161,94,0.65)]"
+                />
+              )}
+            </span>
           </a>
         );
       })}

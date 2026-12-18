@@ -8,6 +8,7 @@ import {
   SolutionKind,
 } from "@/features/home/sections/SolutionStagePreview";
 import { SolutionEditorialChapter } from "@/features/home/sections/SolutionEditorialChapter";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 
 const NAV_ICONS: Record<SolutionKind, React.ElementType> = {
   apps: Layers,
@@ -213,7 +214,7 @@ export const ServicesCapabilitiesSection = () => {
   return (
     <section
       id="capabilities"
-      className="relative section-spacing border-b border-white/[0.06]"
+      className="relative section-spacing"
     >
       <div className="shell-container">
         {/* Editorial Section Header + Quick 4-Chapter Anchor Rail */}
@@ -226,12 +227,14 @@ export const ServicesCapabilitiesSection = () => {
                 <span>{t("services.badge")}</span>
               </div>
 
-              <h2 className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24]">
-                {t("services.title")}{" "}
-                <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
-                  {t("services.titleAccent")}
-                </span>
-              </h2>
+              <EditorialHeadingReveal>
+                <h2 className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
+                  {t("services.title")}{" "}
+                  <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
+                    {t("services.titleAccent")}
+                  </span>
+                </h2>
+              </EditorialHeadingReveal>
 
               <p className="text-sm sm:text-base 2xl:text-lg text-gray-300 font-light leading-relaxed">
                 {t("services.subtitle")}

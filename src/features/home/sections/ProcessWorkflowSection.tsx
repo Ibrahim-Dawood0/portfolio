@@ -18,6 +18,7 @@ import {
   Clock,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 
 interface WorkflowStepData {
   step: string;
@@ -212,7 +213,7 @@ export const ProcessWorkflowSection = () => {
   return (
     <section
       id="process"
-      className="section-spacing shell-container border-b border-white/[0.06]"
+      className="section-spacing shell-container"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Sticky Left/Start Editorial Summary & Live Scroll Progress */}
@@ -224,9 +225,11 @@ export const ProcessWorkflowSection = () => {
               <span>{t("workflow.badge")}</span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-              {t("workflow.title")}
-            </h2>
+            <EditorialHeadingReveal>
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight text-balance">
+                {t("workflow.title")}
+              </h2>
+            </EditorialHeadingReveal>
 
             <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
               {t("workflow.subtitle")}

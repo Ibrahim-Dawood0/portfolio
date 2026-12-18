@@ -43,6 +43,12 @@ const TestimonialsSection = dynamic(() =>
   )
 );
 
+const SectionTransitionBridge = dynamic(() =>
+  import("@/components/motion/SectionTransitionBridge").then(
+    (mod) => mod.SectionTransitionBridge
+  )
+);
+
 export const metadata = {
   title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
   description:
@@ -59,9 +65,13 @@ export default function HomePage() {
         <HeroSection />
         <ImpactMetricsSection />
         <ServicesCapabilitiesSection />
+        <SectionTransitionBridge />
         <FeaturedProjectsSection />
+        <SectionTransitionBridge />
         <ProcessWorkflowSection />
+        <SectionTransitionBridge />
         <TestimonialsSection />
+        <SectionTransitionBridge />
       </main>
 
       <Footer />

@@ -4,6 +4,7 @@ import { GlobalAudioProvider } from "@/context/AudioContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ResponsiveProvider } from "@/context/ResponsiveContext";
 import { SplashScreen } from "@/components/ui/SplashScreen";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ibrahim-nasser.vercel.app"),
@@ -122,10 +123,12 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#090D10] text-[#F3F5F6] font-sans">
         <ResponsiveProvider>
           <LanguageProvider>
-            <GlobalAudioProvider>
-              <SplashScreen />
-              {children}
-            </GlobalAudioProvider>
+            <MotionProvider>
+              <GlobalAudioProvider>
+                <SplashScreen />
+                {children}
+              </GlobalAudioProvider>
+            </MotionProvider>
           </LanguageProvider>
         </ResponsiveProvider>
       </body>

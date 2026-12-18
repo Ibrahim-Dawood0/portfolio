@@ -7,6 +7,10 @@ import { projects, ProjectModel } from "@/data/portfolioData";
 import { EditorialCaseRow } from "@/components/shared/EditorialCaseRow";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import { useTranslation } from "@/context/LanguageContext";
+import {
+  EditorialHeadingReveal,
+  SectionDepthReveal,
+} from "@/components/motion/SectionChoreography";
 
 /**
  * Editorial showcase of flagship projects on Home, replacing traditional card grids
@@ -40,8 +44,9 @@ export const FeaturedProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="section-spacing shell-container border-b border-white/[0.06]"
+      className="section-spacing shell-container"
     >
+      <SectionDepthReveal>
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div className="max-w-3xl space-y-2.5">
@@ -50,9 +55,11 @@ export const FeaturedProjectsSection = () => {
             <span className="text-white/20">|</span>
             <span className="uppercase tracking-wider">{t("featuredProjects.badge")}</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
-            {t("featuredProjects.title")}
-          </h2>
+          <EditorialHeadingReveal>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight text-balance">
+              {t("featuredProjects.title")}
+            </h2>
+          </EditorialHeadingReveal>
           <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
             {t("featuredProjects.subtitle")}
           </p>
@@ -101,6 +108,7 @@ export const FeaturedProjectsSection = () => {
           />
         ))}
       </div>
+      </SectionDepthReveal>
 
       <ProjectQuickModal
         project={activeProject}

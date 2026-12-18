@@ -14,6 +14,10 @@ import {
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { useTranslation } from "@/context/LanguageContext";
+import {
+  EditorialFadeRise,
+  EditorialHeadingReveal,
+} from "@/components/motion/SectionChoreography";
 
 interface FooterProps {
   hideContactCard?: boolean;
@@ -70,19 +74,21 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
       <div className="shell-container space-y-14 sm:space-y-16 relative z-10">
         {/* Editorial Conversion CTA Band */}
         {!hideContactCard && (
-          <div className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <EditorialFadeRise className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]" aria-hidden="true" />
                 <span>{t("footer.available")}</span>
               </div>
 
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">
-                {t("footer.headline")}{" "}
-                <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
-                  {t("footer.headlineAccent")}
-                </span>
-              </h2>
+              <EditorialHeadingReveal>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08] text-balance">
+                  {t("footer.headline")}{" "}
+                  <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
+                    {t("footer.headlineAccent")}
+                  </span>
+                </h2>
+              </EditorialHeadingReveal>
 
               <p className="text-gray-400 text-sm sm:text-base font-light leading-relaxed max-w-xl">
                 {t("footer.desc")}
@@ -124,7 +130,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 <span>{copied ? t("footer.emailCopied") : personalInfo.email}</span>
               </button>
             </div>
-          </div>
+          </EditorialFadeRise>
         )}
 
         {/* Clean 12-Col Architectural Sitemap */}

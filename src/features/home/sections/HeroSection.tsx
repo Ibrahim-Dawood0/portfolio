@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
@@ -21,6 +21,19 @@ export const HeroSection = () => {
   const { t, locale } = useTranslation();
   const { isDesktop, pointer, isHydrated } = useViewport();
   const [lightTarget, setLightTarget] = useState<"none" | "both" | "software" | "engineer">("none");
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Luxury Editorial Depth Recede (GPU transform + opacity only)
+  const headerY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 22]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
+  const portraitOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.35]);
 
   const isHoverStage = isHydrated && isDesktop && pointer === "fine";
   const softwareLightOn = isHoverStage && (lightTarget === "both" || lightTarget === "software");
@@ -41,6 +54,7 @@ export const HeroSection = () => {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative w-full overflow-x-clip pt-[4.5rem] sm:pt-20 lg:pt-22 2xl:pt-26 pb-0 lg:min-h-[calc(100svh-4.25rem)] lg:flex lg:flex-col lg:justify-between"
     >
@@ -98,8 +112,11 @@ export const HeroSection = () => {
 
       {/* Constrained Editorial Shell Container */}
       <div className="shell-container relative flex-1 flex flex-col justify-between">
-        {/* Monumental Display Header Band */}
-        <div className="relative text-center select-none space-y-1.5 sm:space-y-2">
+        {/* Monumental Display Header Band (Gentle Upward Editorial Recede on Scroll) */}
+        <motion.div
+          style={{ y: headerY, opacity: headerOpacity }}
+          className="relative text-center select-none space-y-1.5 sm:space-y-2"
+        >
           {/* Micro Architectural Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 6 }}
@@ -170,7 +187,7 @@ export const HeroSection = () => {
               </span>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
         <div className="relative mt-1 sm:mt-2 lg:-mt-14 xl:-mt-16 2xl:-mt-20 rtl:lg:-mt-10 rtl:xl:-mt-12 grid grid-cols-1 md:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-4">
@@ -238,7 +255,8 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="order-1 md:col-span-12 lg:order-2 lg:col-span-4 relative z-20 flex justify-center items-end"
+            style={{ y: portraitY, scale: portraitScale, opacity: portraitOpacity }}
+            className="order-1 md:col-span-12 lg:order-2 lg:col-span-4 relative z-20 flex justify-center items-end origin-bottom"
           >
             {/* Mobile/Tablet Local Horizon Backdrop */}
             <div
