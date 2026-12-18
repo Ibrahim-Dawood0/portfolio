@@ -48,11 +48,12 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(nextConfig, /imageSizes:\s*\[16,\s*32,\s*48,\s*64,\s*96,\s*128,\s*256,\s*350,\s*440,\s*520\]/);
   });
 
-  it("defers below-the-fold solution mockup DOM via dynamic imports + IntersectionObserver", () => {
+  it("defers below-the-fold solution mockup DOM via IntersectionObserver + layout skeleton", () => {
     const stage = readSrc("src/features/home/sections/SolutionStagePreview.tsx");
 
-    assert.match(stage, /ssr:\s*false/);
+    assert.match(stage, /const \[shouldMount, setShouldMount\] = useState\(false\)/);
     assert.match(stage, /IntersectionObserver/);
+    assert.match(stage, /PreviewSkeleton/);
     assert.match(stage, /min-h-\[340px\]/);
   });
 

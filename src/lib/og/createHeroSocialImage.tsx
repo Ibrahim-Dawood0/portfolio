@@ -143,18 +143,18 @@ export async function createHeroSocialImage() {
                 fill="#46A1B3"
               />
             </svg>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "18px" }}>
-              <span style={{ fontWeight: 700, color: "#F3F5F6" }}>Ibrahim</span>
-              <span
-                style={{
-                  fontFamily: "Fraunces",
-                  fontStyle: "italic",
-                  fontWeight: 600,
-                  color: "#DDA15E",
-                }}
-              >
-                Dawood
-              </span>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                fontFamily: "Fraunces",
+                fontWeight: 700,
+                fontSize: "19px",
+              }}
+            >
+              <span style={{ color: "#F3F5F6" }}>Ibrahim</span>
+              <span style={{ color: "#DDA15E" }}>Dawood</span>
             </div>
           </div>
 

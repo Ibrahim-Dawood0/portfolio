@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { UnifiedAppsPreview } from "./solution-previews/UnifiedAppsPreview";
+import { WebPortalsPreview } from "./solution-previews/WebPortalsPreview";
+import { BackendSyncPreview } from "./solution-previews/BackendSyncPreview";
+import { AiRagPreview } from "./solution-previews/AiRagPreview";
 
 const PreviewSkeleton = () => (
   <div
@@ -21,36 +24,6 @@ const PreviewSkeleton = () => (
       <span className="h-5 w-20 rounded-full bg-white/[0.04]" />
     </div>
   </div>
-);
-
-const UnifiedAppsPreview = dynamic(
-  () =>
-    import("./solution-previews/UnifiedAppsPreview").then(
-      (mod) => mod.UnifiedAppsPreview
-    ),
-  { ssr: false, loading: PreviewSkeleton }
-);
-
-const WebPortalsPreview = dynamic(
-  () =>
-    import("./solution-previews/WebPortalsPreview").then(
-      (mod) => mod.WebPortalsPreview
-    ),
-  { ssr: false, loading: PreviewSkeleton }
-);
-
-const BackendSyncPreview = dynamic(
-  () =>
-    import("./solution-previews/BackendSyncPreview").then(
-      (mod) => mod.BackendSyncPreview
-    ),
-  { ssr: false, loading: PreviewSkeleton }
-);
-
-const AiRagPreview = dynamic(
-  () =>
-    import("./solution-previews/AiRagPreview").then((mod) => mod.AiRagPreview),
-  { ssr: false, loading: PreviewSkeleton }
 );
 
 export type SolutionKind = "apps" | "web" | "backend" | "ai";

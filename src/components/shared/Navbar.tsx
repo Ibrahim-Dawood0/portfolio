@@ -17,7 +17,7 @@ import {
   Mail,
   MessageSquare,
   ExternalLink,
-  Globe,
+  Languages,
 } from "lucide-react";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { BrandLogo } from "@/components/icons/BrandLogo";
@@ -123,17 +123,11 @@ export const Navbar = () => {
               />
               <span
                 dir="ltr"
-                className="dir-ltr inline-flex items-baseline gap-1.5 text-sm sm:text-[15px] leading-none"
+                className="dir-ltr inline-flex items-baseline gap-1.5 font-display font-bold tracking-tight text-sm sm:text-[15.5px] leading-none"
+                style={{ fontVariationSettings: '"opsz" 24' }}
               >
-                <span className="font-sans font-semibold tracking-[0.01em] text-[#F3F5F6]">
-                  Ibrahim
-                </span>
-                <span
-                  className="font-display italic font-semibold tracking-[0.015em] text-[#DDA15E]"
-                  style={{ fontVariationSettings: '"opsz" 18' }}
-                >
-                  Dawood
-                </span>
+                <span className="text-[#F3F5F6]">Ibrahim</span>
+                <span className="text-[#DDA15E]">Dawood</span>
               </span>
             </Link>
 
@@ -182,7 +176,7 @@ export const Navbar = () => {
                 title="Switch Language (EN / AR)"
                 aria-label="Switch Language"
               >
-                <Globe className="w-3.5 h-3.5 text-[#DDA15E]" />
+                <Languages className="w-3.5 h-3.5 text-[#DDA15E]" />
                 <span className="font-bold uppercase">{locale === "en" ? "AR" : "EN"}</span>
               </button>
 
@@ -272,7 +266,7 @@ export const Navbar = () => {
                 title="Switch Language (EN / AR)"
                 aria-label="Switch Language"
               >
-                <Globe className="w-3.5 h-3.5 text-[#DDA15E]" />
+                <Languages className="w-3.5 h-3.5 text-[#DDA15E]" />
                 <span className="font-bold uppercase">{locale === "en" ? "AR" : "EN"}</span>
               </button>
 
@@ -357,7 +351,7 @@ export const Navbar = () => {
                       onClick={toggleLocale}
                       className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-white/10 text-gray-200 hover:text-white font-mono text-xs font-bold active:scale-95 transition-all"
                     >
-                      <Globe className="w-4 h-4 text-[#DDA15E]" />
+                      <Languages className="w-4 h-4 text-[#DDA15E]" />
                       <span>{locale === "en" ? "العربية (AR)" : "English (EN)"}</span>
                     </button>
 

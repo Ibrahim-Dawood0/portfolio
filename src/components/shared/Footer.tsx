@@ -146,16 +146,12 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 size={40}
                 className="transition-transform duration-300 group-hover:scale-105"
               />
-              <span className="inline-flex items-baseline gap-2 leading-none">
-                <span className="font-sans font-semibold tracking-[-0.01em] text-[#F3F5F6]">
-                  Ibrahim
-                </span>
-                <span
-                  className="font-display italic font-semibold tracking-[0.01em] text-[#DDA15E]"
-                  style={{ fontVariationSettings: '"opsz" 28' }}
-                >
-                  Dawood
-                </span>
+              <span
+                className="inline-flex items-baseline gap-2 font-display font-bold tracking-tight leading-none"
+                style={{ fontVariationSettings: '"opsz" 32' }}
+              >
+                <span className="text-[#F3F5F6]">Ibrahim</span>
+                <span className="text-[#DDA15E]">Dawood</span>
               </span>
             </Link>
 
