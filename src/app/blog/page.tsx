@@ -1,11 +1,14 @@
 import React from "react";
 import { BlogClient } from "./BlogClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Engineering Blog · Ibrahim Dawood",
+export const metadata = buildPageMetadata({
+  title: "Engineering Journal · المدونة الهندسية",
   description:
-    "Deep-dive technical articles on Flutter, Clean Architecture, BLoC state management, offline caching, and 60 FPS mobile performance.",
-};
+    "Bilingual engineering articles on Flutter Clean Architecture, BLoC, Drift SQLite FTS5, Hybrid AI RAG, and 60 FPS performance — مقالات برمجية وهندسية بالعربية والإنجليزية.",
+  path: "/blog",
+  keywords: ["مقالات برمجة بالعربي", "مقالات Flutter", "هندسة البرمجيات", "Engineering Blog"],
+});
 
 export default function BlogPage() {
   return <BlogClient />;

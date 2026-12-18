@@ -1,8 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { en, TranslationKeys } from "@/i18n/locales/en";
 import { ar } from "@/i18n/locales/ar";
+import { ROUTE_TITLES } from "@/lib/seo";
 
 type Locale = "en" | "ar";
 
@@ -14,23 +16,37 @@ interface LanguageContextType {
   isRTL: boolean;
 }
 
+const LOCALE_EVENT = "portfolio-locale-change";
 const dictionaries: Record<Locale, TranslationKeys> = { en, ar };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const subscribeLocale = (onStoreChange: () => void) => {
+  window.addEventListener(LOCALE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener(LOCALE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+};
+
+const getLocaleSnapshot = (): Locale => {
+  const saved = window.localStorage.getItem("preferred_locale");
+  return saved === "ar" ? "ar" : "en";
+};
+
+const getServerLocaleSnapshot = (): Locale => "en";
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const locale = useSyncExternalStore(
+    subscribeLocale,
+    getLocaleSnapshot,
+    getServerLocaleSnapshot
+  );
+  const pathname = usePathname();
 
   useEffect(() => {
-    // Load saved locale from localStorage if available
-    const savedLocale = localStorage.getItem("preferred_locale") as Locale | null;
-    if (savedLocale === "en" || savedLocale === "ar") {
-      setLocaleState(savedLocale);
-    }
-  }, []);
-
-  useEffect(() => {
-    // Update HTML dir and lang attributes dynamically for full RTL/LTR support
+    // Sync DOM dir, lang, and localized browser title without triggering setState
     const root = document.documentElement;
     if (locale === "ar") {
       root.setAttribute("dir", "rtl");
@@ -39,31 +55,39 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       root.setAttribute("dir", "ltr");
       root.setAttribute("lang", "en");
     }
-    localStorage.setItem("preferred_locale", locale);
-  }, [locale]);
+    const routeTitle = pathname ? ROUTE_TITLES[pathname]?.[locale] : undefined;
+    if (routeTitle) {
+      document.title = routeTitle;
+    }
+  }, [locale, pathname]);
 
   const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
+    try {
+      window.localStorage.setItem("preferred_locale", newLocale);
+      window.dispatchEvent(new Event(LOCALE_EVENT));
+    } catch {
+      // Storage unavailable
+    }
   };
 
   const toggleLocale = () => {
-    setLocaleState((prev) => (prev === "en" ? "ar" : "en"));
+    setLocale(locale === "en" ? "ar" : "en");
   };
 
   // Safe nested translation key resolver e.g. t("hero.title")
   const t = (path: string): string => {
     const keys = path.split(".");
-    let current: any = dictionaries[locale];
+    let current: unknown = dictionaries[locale];
 
     for (const key of keys) {
-      if (current && typeof current === "object" && key in current) {
-        current = current[key];
+      if (typeof current === "object" && current !== null && key in current) {
+        current = (current as Record<string, unknown>)[key];
       } else {
         // Fallback to English dictionary if key is missing in active locale
-        let fallback: any = dictionaries["en"];
+        let fallback: unknown = dictionaries["en"];
         for (const fKey of keys) {
-          if (fallback && typeof fallback === "object" && fKey in fallback) {
-            fallback = fallback[fKey];
+          if (typeof fallback === "object" && fallback !== null && fKey in fallback) {
+            fallback = (fallback as Record<string, unknown>)[fKey];
           } else {
             return path;
           }

@@ -9,12 +9,15 @@ import { SkillsSection } from "@/features/about/sections/SkillsSection";
 import { CertificatesSection } from "@/features/recognition/sections/CertificatesSection";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About, Stack & Credentials · Ibrahim Dawood",
+export const metadata = buildPageMetadata({
+  title: "About, Stack & Credentials · عن المهندس والخبرات",
   description:
-    "Co-Founder & Technical Lead specializing in Clean Architecture, Flutter Mobile & Desktop POS, Python RAG, and verified credentials.",
-};
+    "Co-Founder & Technical Lead specializing in Clean Architecture, Flutter Mobile & Desktop POS, .NET/NestJS, Next.js & Python RAG — نبذة عن إبراهيم داود ومسيرته الهندسية.",
+  path: "/about",
+  keywords: ["سيرة ذاتية مهندس برمجيات", "خبرات إبراهيم داود", "Clean Architecture Egypt"],
+});
 
 export default function AboutPage() {
   return (

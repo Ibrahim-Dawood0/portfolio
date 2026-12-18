@@ -11,12 +11,15 @@ import { WorkQaSecuritySection } from "@/features/work/sections/WorkQaSecuritySe
 import { WorkHandoverSection } from "@/features/work/sections/WorkHandoverSection";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Selected Case Studies & System Design · Ibrahim Dawood",
+export const metadata = buildPageMetadata({
+  title: "Selected Projects & System Design · أعمال ومشاريع",
   description:
-    "Production mobile, desktop, and web case studies backed by pragmatic System Design trade-offs, 60 FPS code diffs, and verified QA & security gates.",
-};
+    "Production Mobile, Desktop POS, and Web case studies (Noorak نُورَك, Mot7km متحكم, StudySync) backed by System Design trade-offs, 60 FPS code diffs, and QA gates.",
+  path: "/work",
+  keywords: ["مشاريع فلاتر", "أعمال إبراهيم داود", "System Design", "Case Studies"],
+});
 
 export default function WorkPage() {
   return (

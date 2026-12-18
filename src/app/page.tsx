@@ -3,6 +3,7 @@ import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { HeroSection } from "@/features/home/sections/HeroSection";
 import { Footer } from "@/components/shared/Footer";
+import { buildPageMetadata } from "@/lib/seo";
 
 // Dynamic Client-Side Component Lazy Imports (Below-the-fold Code Splitting)
 const AuroraBackground = dynamic(() =>
@@ -49,11 +50,13 @@ const SectionTransitionBridge = dynamic(() =>
   )
 );
 
-export const metadata = {
-  title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
+export const metadata = buildPageMetadata({
+  absoluteTitle:
+    "Ibrahim Dawood · إبراهيم داود | Software Engineer & Flutter Developer",
   description:
-    "Detail-oriented Flutter Developer & Software Engineer experienced in architecting modular mobile, web, and desktop solutions using BLoC, Clean Architecture, and SOLID principles.",
-};
+    "Flutter & Cross-Platform Software Engineer building offline-first Mobile, Desktop POS, Web & AI systems — إبراهيم داود مهندس برمجيات ومطور تطبيقات فلاتر ومواقع ويب في مصر.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (

@@ -2,6 +2,7 @@ import React from "react";
 import { projects } from "@/data/portfolioData";
 import { notFound } from "next/navigation";
 import { ProjectDetailClient } from "@/features/project-detail/components/ProjectDetailClient";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((p) => ({
@@ -17,10 +18,24 @@ export async function generateMetadata({
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return { title: "Project Not Found" };
-  return {
-    title: `${project.name} Case Study · Ibrahim Dawood`,
-    description: project.heroDescription,
-  };
+
+  const title = project.nameAr
+    ? `${project.name} (${project.nameAr}) Case Study`
+    : `${project.name} Case Study`;
+  const description = project.heroDescriptionAr
+    ? `${project.heroDescription} — ${project.heroDescriptionAr}`
+    : project.heroDescription;
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/project/${project.id}`,
+    keywords: [
+      project.name,
+      ...(project.nameAr ? [project.nameAr] : []),
+      ...project.skillsUsed,
+    ],
+  });
 }
 
 export default async function ProjectDetailPage({
