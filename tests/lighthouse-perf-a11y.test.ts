@@ -100,6 +100,52 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(visualStage, /project\.id === "client-portfolio-admin"/);
   });
 
+  it("composes /work with separate scroll-driven sections (System Design, 60 FPS Code Diffs, QA Gates) and Handover CTA", () => {
+    const workPage = readSrc("src/app/work/page.tsx");
+    const proof = readSrc("src/features/work/sections/WorkDeliveryProofSection.tsx");
+    const atelier = readSrc("src/features/home/sections/EngineeringEdgeSection.tsx");
+    const codeDiffsSection = readSrc("src/features/work/sections/WorkCodeDiffsSection.tsx");
+    const qaSection = readSrc("src/features/work/sections/WorkQaSecuritySection.tsx");
+    const designStage = readSrc("src/features/work/components/SystemDesignStage.tsx");
+    const codeDiff = readSrc("src/features/work/components/ProductionCodeDiffStage.tsx");
+    const handover = readSrc("src/features/work/sections/WorkHandoverSection.tsx");
+    const rightNav = readSrc("src/components/shared/RightSectionNav.tsx");
+
+    assert.match(workPage, /WorkDeliveryProofSection/);
+    assert.match(workPage, /EngineeringEdgeSection/);
+    assert.match(workPage, /WorkCodeDiffsSection/);
+    assert.match(workPage, /WorkQaSecuritySection/);
+    assert.match(workPage, /WorkHandoverSection/);
+    assert.match(proof, /id="delivery-proof"/);
+    assert.match(atelier, /id="engineering"/);
+    assert.doesNotMatch(atelier, /engineeringModePill/);
+    assert.match(atelier, /layoutId="engineeringRailBeam"/);
+    assert.match(atelier, /skipToCodeDiffs/);
+    assert.match(codeDiffsSection, /id="performance-diffs"/);
+    assert.match(codeDiffsSection, /layoutId="codeDiffRailBeam"/);
+    assert.match(codeDiffsSection, /skipToQa/);
+    assert.match(qaSection, /id="qa-security"/);
+    assert.match(qaSection, /skipToHandover/);
+    assert.match(handover, /id="handover"/);
+    assert.match(handover, /\/contact\?scope=/);
+    assert.match(codeDiff, /isAfter \? diff\.afterCode : diff\.beforeCode/);
+    assert.match(rightNav, /id:\s*"delivery-proof"/);
+    assert.match(rightNav, /id:\s*"performance-diffs"/);
+    assert.match(rightNav, /id:\s*"qa-security"/);
+    assert.match(rightNav, /id:\s*"handover"/);
+
+    for (const scrollSection of [atelier, codeDiffsSection, qaSection]) {
+      assert.match(scrollSection, /overflow-x-clip/);
+      assert.match(scrollSection, /useScroll/);
+      assert.match(scrollSection, /useMotionValueEvent/);
+    }
+
+    for (const src of [proof, atelier, codeDiffsSection, qaSection, designStage, codeDiff, handover]) {
+      assert.doesNotMatch(src, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
+      assert.doesNotMatch(src, /\b(purple|violet|indigo|fuchsia)-/);
+    }
+  });
+
   it("structures /project/[id] as Story-First Stepper followed by Technical Deep-Dive with LazyMotion", () => {
     const client = readSrc("src/features/project-detail/components/ProjectDetailClient.tsx");
     const story = readSrc("src/features/project-detail/components/CaseStoryStepper.tsx");

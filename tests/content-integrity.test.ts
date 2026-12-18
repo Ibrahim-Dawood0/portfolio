@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import { ARTICLE_TRACKS, articles } from "../src/data/insightsData.ts";
 import { experiences, projects } from "../src/data/portfolioData.ts";
 import { getProjectCaseStudy } from "../src/data/projectCaseStudies.ts";
+import {
+  HANDOVER_DELIVERABLES,
+  PRODUCTION_CODE_DIFFS,
+  QA_DISCIPLINE_PILLARS,
+  SYSTEM_DESIGN_DECISIONS,
+  WORK_PROOF_METRICS,
+} from "../src/data/systemDesignData.ts";
 import { en } from "../src/i18n/locales/en.ts";
 import { ar } from "../src/i18n/locales/ar.ts";
 
@@ -88,5 +95,43 @@ describe("Content & Bilingual Locale Integrity", () => {
       assert.ok(ch.summaryAr.trim().length > 0);
       assert.ok(ch.points.length >= 3);
     }
+  });
+
+  it("provides bilingual System Design trade-off matrices, real before/after diffs, proof metrics, and handover standards", () => {
+    assert.deepEqual(
+      SYSTEM_DESIGN_DECISIONS.map((d) => d.id),
+      [
+        "clean-arch-vs-mvvm",
+        "supabase-vs-custom-backend",
+        "local-storage-matrix",
+        "api-protocols-matrix",
+        "native-vs-flutter",
+      ]
+    );
+
+    for (const decision of SYSTEM_DESIGN_DECISIONS) {
+      assert.ok(decision.shortTitleAr.trim().length > 0);
+      assert.ok(decision.questionAr.trim().length > 0);
+      assert.ok(decision.ruleAr.trim().length > 0);
+      assert.ok(decision.options.length >= 2);
+      assert.ok(decision.appliedIn.length >= 2);
+      for (const opt of decision.options) {
+        assert.ok(opt.bestForAr.trim().length > 0);
+        assert.ok(opt.watchOutAr.trim().length > 0);
+        assert.ok(opt.strengthsEn.length >= 2);
+        assert.ok(opt.strengthsAr.length >= 2);
+      }
+    }
+
+    assert.equal(PRODUCTION_CODE_DIFFS.length, 4);
+    for (const diff of PRODUCTION_CODE_DIFFS) {
+      assert.notEqual(diff.beforeCode.trim(), diff.afterCode.trim());
+      assert.notEqual(diff.beforeFile, diff.afterFile);
+      assert.ok(diff.titleAr.trim().length > 0);
+    }
+
+    assert.equal(WORK_PROOF_METRICS.length, 4);
+    assert.equal(QA_DISCIPLINE_PILLARS.length, 4);
+    assert.equal(HANDOVER_DELIVERABLES.length, 4);
   });
 });

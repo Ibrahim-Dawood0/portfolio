@@ -28,7 +28,11 @@ export const RightSectionNav = () => {
     } else if (pathname === "/work") {
       return [
         { id: "projects", label: t("rightNav.caseStudies") },
-        { id: "engineering", label: t("rightNav.engineering") },
+        { id: "delivery-proof", label: t("rightNav.proof") },
+        { id: "engineering", label: t("rightNav.systemDesign") },
+        { id: "performance-diffs", label: t("rightNav.codeDiffs") },
+        { id: "qa-security", label: t("rightNav.qaSecurity") },
+        { id: "handover", label: t("rightNav.handover") },
         { id: "contact", label: t("rightNav.contact") },
       ];
     } else if (pathname === "/about") {
