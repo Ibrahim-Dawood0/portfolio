@@ -59,9 +59,9 @@ export const SectionDepthReveal = ({
     offset: ["start 98%", "start 62%"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.98, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.985, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [16, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   return (
     <motion.div

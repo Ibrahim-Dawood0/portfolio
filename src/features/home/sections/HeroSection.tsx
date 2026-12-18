@@ -19,6 +19,7 @@ import { BrandLogo } from "@/components/icons/BrandLogo";
 export const HeroSection = () => {
   const { t, locale } = useTranslation();
   const [lightTarget, setLightTarget] = useState<"none" | "both" | "software" | "engineer">("none");
+  const [spotlightMounted, setSpotlightMounted] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const isRtl = locale === "ar";
 
@@ -44,6 +45,7 @@ export const HeroSection = () => {
     (target: "both" | "software" | "engineer") =>
     (e: React.PointerEvent<HTMLElement>) => {
       if (e.pointerType !== "touch") {
+        setSpotlightMounted(true);
         setLightTarget(target);
       }
     };
@@ -151,15 +153,12 @@ export const HeroSection = () => {
               <span className="w-8 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/50" aria-hidden="true" />
             </motion.div>
 
-            {/* Giant H1 at z-10 so Portrait Head (z-20) Overlaps Cleanly IN FRONT of Letters */}
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+            {/* Giant H1 paints immediately at opacity: 1 for optimal LCP */}
+            <h1
               className="relative font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.06] text-[clamp(2.25rem,5.8vw,6.4rem)] rtl:text-[clamp(2.55rem,6.3vw,6.8rem)]"
             >
               {locale === "ar" ? "إبراهيم داود" : "IBRAHIM DAWOOD"}
-            </motion.h1>
+            </h1>
 
             {/* Mobile/Tablet Unified Role Subtitle */}
             <motion.p
@@ -336,71 +335,76 @@ export const HeroSection = () => {
                   src="/assets/images/me_hero-cutout.png"
                   alt={personalInfo.name}
                   fill
-                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 405px, (max-width: 1536px) 500px, 640px"
+                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 380px, (max-width: 1536px) 380px, 460px"
                   priority
                   fetchPriority="high"
                   quality={92}
                   className="object-contain object-bottom lg:brightness-[0.78] max-lg:brightness-[0.92] contrast-[1.06] saturate-[0.96]"
                 />
 
-                {/* Split Directional Spotlight Pass — Illuminates ONLY the SOFTWARE / مهندس Side */}
-                <div
-                  aria-hidden="true"
-                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
-                    softwareLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
-                  }`}
-                  style={{
-                    maskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
-                    WebkitMaskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
-                  }}
-                >
-                  <Image
-                    src="/assets/images/me_hero-cutout.png"
-                    alt=""
-                    fill
-                    sizes="(max-width: 1536px) 500px, 640px"
-                    quality={92}
-                    className="object-contain object-bottom brightness-[1.18] contrast-[1.05] saturate-[1.06]"
-                  />
-                </div>
+                {/* Mount Directional Spotlight Cutout Overlays Only After Hover Intent to Save Initial Image Bytes */}
+                {spotlightMounted && (
+                  <>
+                    {/* Split Directional Spotlight Pass — Illuminates ONLY the SOFTWARE / مهندس Side */}
+                    <div
+                      aria-hidden="true"
+                      className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                        softwareLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
+                      }`}
+                      style={{
+                        maskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                        WebkitMaskImage: `linear-gradient(${softwareMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                      }}
+                    >
+                      <Image
+                        src="/assets/images/me_hero-cutout.png"
+                        alt=""
+                        fill
+                        sizes="(max-width: 1536px) 380px, 460px"
+                        quality={92}
+                        className="object-contain object-bottom brightness-[1.18] contrast-[1.05] saturate-[1.06]"
+                      />
+                    </div>
 
-                {/* Split Directional Spotlight Pass — Illuminates ONLY the ENGINEER / برمجيات Side */}
-                <div
-                  aria-hidden="true"
-                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
-                    engineerLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
-                  }`}
-                  style={{
-                    maskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
-                    WebkitMaskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
-                  }}
-                >
-                  <Image
-                    src="/assets/images/me_hero-cutout.png"
-                    alt=""
-                    fill
-                    sizes="(max-width: 1536px) 500px, 640px"
-                    quality={92}
-                    className="object-contain object-bottom brightness-[1.20] contrast-[1.05] saturate-[1.12]"
-                  />
-                </div>
+                    {/* Split Directional Spotlight Pass — Illuminates ONLY the ENGINEER / برمجيات Side */}
+                    <div
+                      aria-hidden="true"
+                      className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                        engineerLightOn && lightTarget !== "both" ? "opacity-100" : "opacity-0"
+                      }`}
+                      style={{
+                        maskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                        WebkitMaskImage: `linear-gradient(${engineerMaskAngle}, black 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.34) 50%, transparent 64%)`,
+                      }}
+                    >
+                      <Image
+                        src="/assets/images/me_hero-cutout.png"
+                        alt=""
+                        fill
+                        sizes="(max-width: 1536px) 380px, 460px"
+                        quality={92}
+                        className="object-contain object-bottom brightness-[1.20] contrast-[1.05] saturate-[1.12]"
+                      />
+                    </div>
 
-                {/* Balanced Dual Studio Key Light when Hovering Portrait Center Directly */}
-                <div
-                  aria-hidden="true"
-                  className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
-                    lightTarget === "both" ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  <Image
-                    src="/assets/images/me_hero-cutout.png"
-                    alt=""
-                    fill
-                    sizes="(max-width: 1536px) 500px, 640px"
-                    quality={92}
-                    className="object-contain object-bottom brightness-[1.10] contrast-[1.04] saturate-[1.06]"
-                  />
-                </div>
+                    {/* Balanced Dual Studio Key Light when Hovering Portrait Center Directly */}
+                    <div
+                      aria-hidden="true"
+                      className={`hidden lg:block pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+                        lightTarget === "both" ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      <Image
+                        src="/assets/images/me_hero-cutout.png"
+                        alt=""
+                        fill
+                        sizes="(max-width: 1536px) 380px, 460px"
+                        quality={92}
+                        className="object-contain object-bottom brightness-[1.10] contrast-[1.04] saturate-[1.06]"
+                      />
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Independent Directional Rim Highlights Cast Across Shoulder Edge */}

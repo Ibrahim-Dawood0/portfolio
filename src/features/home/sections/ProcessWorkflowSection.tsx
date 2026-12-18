@@ -77,7 +77,7 @@ function HorizontalSlabCard({
         className="absolute top-0 start-7 flex flex-col items-center z-20"
       >
         <div
-          className={`w-4 h-4 rotate-45 border flex items-center justify-center transition-all duration-300 ${
+          className={`w-4 h-4 rotate-45 border flex items-center justify-center transition-transform duration-300 ${
             isCurrent
               ? "bg-[#DDA15E] border-[#E9B97E] shadow-[0_0_14px_rgba(221,161,94,0.8)] scale-110"
               : isRevealed
@@ -105,7 +105,7 @@ function HorizontalSlabCard({
       {/* Double-Bevel Chamfered Card Container (Preserves Crisp 45deg Diagonal Border) */}
       <div
         style={{ clipPath: chamferClip }}
-        className={`relative p-[1px] transition-all duration-300 h-full ${
+        className={`relative p-[1px] h-full ${
           isCurrent
             ? "bg-gradient-to-br from-[#DDA15E]/65 via-[#2A6F7D]/40 to-white/15 shadow-xl shadow-black/50"
             : "bg-gradient-to-br from-white/15 via-white/[0.07] to-white/[0.04] hover:from-[#DDA15E]/40"
@@ -258,25 +258,32 @@ export const ProcessWorkflowSection = () => {
     },
   ];
 
-  // Sync smooth horizontal track offset purely via MotionValue (zero setState-in-effect)
+  // Sync smooth horizontal track offset inside RAF to prevent forced synchronous reflow
   useEffect(() => {
+    let rafId = 0;
     const syncTrackOffset = () => {
-      if (!isDesktop || !viewportRef.current || !trackRef.current) {
-        rawTrackX.set(0);
-        return;
-      }
-      const overflow = Math.max(
-        0,
-        trackRef.current.scrollWidth - viewportRef.current.clientWidth
-      );
-      const shiftRatios = [0, 0.26, 0.64, 1];
-      const shiftAmount = shiftRatios[activeStep] * overflow;
-      rawTrackX.set(isAr ? shiftAmount : -shiftAmount);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!isDesktop || !viewportRef.current || !trackRef.current) {
+          rawTrackX.set(0);
+          return;
+        }
+        const overflow = Math.max(
+          0,
+          trackRef.current.scrollWidth - viewportRef.current.clientWidth
+        );
+        const shiftRatios = [0, 0.26, 0.64, 1];
+        const shiftAmount = shiftRatios[activeStep] * overflow;
+        rawTrackX.set(isAr ? shiftAmount : -shiftAmount);
+      });
     };
 
     syncTrackOffset();
     window.addEventListener("resize", syncTrackOffset, { passive: true });
-    return () => window.removeEventListener("resize", syncTrackOffset);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", syncTrackOffset);
+    };
   }, [activeStep, isAr, isDesktop, rawTrackX]);
 
   const { scrollYProgress } = useScroll({
@@ -378,12 +385,12 @@ export const ProcessWorkflowSection = () => {
                         key={s.step}
                         type="button"
                         onClick={() => handleJumpToStep(idx)}
-                        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-bold cursor-pointer ${
                           isCurrent
                             ? "bg-[#152129] text-[#E9B97E] border border-[#DDA15E]/50"
                             : isUnlocked
                             ? "text-gray-200 hover:text-white border border-transparent"
-                            : "text-gray-500 hover:text-gray-300 border border-transparent"
+                            : "text-[#98A8B3] hover:text-white border border-transparent"
                         }`}
                       >
                         {s.step}

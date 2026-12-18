@@ -298,7 +298,7 @@ export const TestimonialsSection = () => {
                     <span
                       dir="ltr"
                       className={`text-[10px] tabular-nums ${
-                        isSelected ? "text-[#DDA15E]" : "text-gray-500"
+                        isSelected ? "text-[#DDA15E]" : "text-[#98A8B3]"
                       }`}
                     >
                       {tab.count}
@@ -454,7 +454,7 @@ export const TestimonialsSection = () => {
                 <div className="rounded-2xl p-[1px] bg-gradient-to-b from-[#DDA15E]/30 via-white/10 to-[#2A6F7D]/35 shadow-xl shadow-black/45">
                   <div className="rounded-[15px] bg-[#0B1116]/95 overflow-hidden">
                     {/* Top Dossier Seal Strip */}
-                    <div className="px-5 py-2.5 bg-[#080D11] border-b border-white/[0.08] flex items-center justify-between gap-2 font-mono text-[10px] text-[#98A8B3]">
+                    <div className="px-5 py-2.5 bg-[#080D11] border-b border-white/[0.08] flex items-center justify-between gap-2 font-mono text-[10px] text-gray-200">
                       <span className="inline-flex items-center gap-2 uppercase rtl:normal-case tracking-wider rtl:tracking-normal">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         <span>{t("testimonials.dossierLabel")}</span>
@@ -564,16 +564,16 @@ export const TestimonialsSection = () => {
                 key={rec.id}
                 type="button"
                 onClick={() => setActiveId(rec.id)}
-                className={`relative shrink-0 inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border transition-all cursor-pointer group ${
+                className={`relative shrink-0 inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border transition-transform cursor-pointer group ${
                   isSelected
                     ? "bg-[#10171D] border-[#DDA15E]/55 shadow-lg shadow-black/40"
-                    : "bg-[#0B1116]/60 border-white/[0.08] hover:border-white/20 hover:bg-[#10171D]/60"
+                    : "bg-[#0B1116] border-white/[0.08] hover:border-white/25 hover:bg-[#10171D]"
                 }`}
               >
                 <span
                   dir="ltr"
                   className={`font-mono text-[10.5px] font-bold tabular-nums ${
-                    isSelected ? "text-[#DDA15E]" : "text-gray-500 group-hover:text-gray-300"
+                    isSelected ? "text-[#DDA15E]" : "text-[#98A8B3] group-hover:text-gray-200"
                   }`}
                 >
                   0{idx + 1}
@@ -582,7 +582,7 @@ export const TestimonialsSection = () => {
                 <div className="text-start">
                   <div
                     className={`font-display text-sm font-bold leading-tight whitespace-nowrap ${
-                      isSelected ? "text-white" : "text-gray-300 group-hover:text-white"
+                      isSelected ? "text-white" : "text-gray-200 group-hover:text-white"
                     }`}
                   >
                     {recName}
@@ -596,7 +596,7 @@ export const TestimonialsSection = () => {
                           : "bg-[#DDA15E]"
                       }`}
                     />
-                    <span className="font-mono text-[10px] text-gray-400 whitespace-nowrap">
+                    <span className="font-mono text-[10px] text-gray-300 whitespace-nowrap">
                       {recSub}
                     </span>
                   </div>

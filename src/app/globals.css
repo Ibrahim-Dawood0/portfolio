@@ -14,12 +14,13 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-soft: rgba(255, 255, 255, 0.05);
 
-  /* Typography Variables (matching Google Fonts in layout.tsx) */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-arabic-display: 'Reem Kufi', 'Readex Pro', system-ui, sans-serif;
-  --font-arabic-body: 'Readex Pro', system-ui, -apple-system, sans-serif;
+  /* Typography Variables (self-hosted via next/font/google in layout.tsx;
+     explicit family names prevent "<Font> Fallback" local fonts from intercepting Arabic/Latin glyphs) */
+  --font-display: "Fraunces", "Reem Kufi", var(--next-font-display), var(--next-font-arabic-display), Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Readex Pro", var(--next-font-sans), var(--next-font-arabic-body), system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Readex Pro", var(--next-font-mono), var(--next-font-arabic-body), ui-monospace, monospace;
+  --font-arabic-display: "Reem Kufi", "Readex Pro", var(--next-font-arabic-display), var(--next-font-arabic-body), system-ui, sans-serif;
+  --font-arabic-body: "Readex Pro", var(--next-font-arabic-body), system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-arabic-body);
 
   /* Centralized Adaptive Layout Spacing Tokens */
@@ -121,18 +122,23 @@ body {
 
 /* Senior Frontend i18n Arabic Typography Scaling & Optical Balance */
 [dir="rtl"] {
-  font-family: var(--font-arabic-body), 'Readex Pro', system-ui, -apple-system, sans-serif;
+  font-family: "Readex Pro", "Plus Jakarta Sans", var(--next-font-arabic-body), var(--next-font-sans), system-ui, -apple-system, sans-serif;
   font-size: 1.03rem;
   line-height: 1.7;
 }
 
+[dir="rtl"] .font-sans {
+  font-family: "Readex Pro", "Plus Jakarta Sans", var(--next-font-arabic-body), var(--next-font-sans), system-ui, sans-serif;
+}
+
 [dir="rtl"] .font-display {
-  font-family: 'Fraunces', var(--font-arabic-display), 'Reem Kufi', sans-serif;
+  font-family: "Reem Kufi", "Fraunces", var(--next-font-arabic-display), var(--next-font-display), "Readex Pro", sans-serif;
   letter-spacing: 0;
+  font-variation-settings: normal;
 }
 
 [dir="rtl"] .font-mono {
-  font-family: 'JetBrains Mono', var(--font-arabic-body), 'Readex Pro', monospace;
+  font-family: "JetBrains Mono", "Readex Pro", var(--next-font-mono), var(--next-font-arabic-body), ui-monospace, monospace;
   letter-spacing: 0;
 }
 

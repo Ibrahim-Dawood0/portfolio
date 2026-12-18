@@ -341,7 +341,7 @@ export const ServicesCapabilitiesSection = () => {
               </div>
 
               <div
-                className="flex items-center gap-2 mx-auto lg:mx-0"
+                className="flex items-center gap-0.5 mx-auto lg:mx-0"
                 role="tablist"
                 aria-label="Solution slides"
               >
@@ -355,12 +355,16 @@ export const ServicesCapabilitiesSection = () => {
                       aria-selected={isSelected}
                       aria-label={ch.title}
                       onClick={() => selectChapterAt(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        isSelected
-                          ? "w-7 bg-[#DDA15E]"
-                          : "w-1.5 bg-white/20 hover:bg-white/45"
-                      }`}
-                    />
+                      className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center p-1 cursor-pointer group"
+                    >
+                      <span
+                        className={`block h-1.5 rounded-full transition-transform duration-300 ${
+                          isSelected
+                            ? "w-7 bg-[#DDA15E]"
+                            : "w-1.5 bg-white/25 group-hover:bg-white/55"
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>

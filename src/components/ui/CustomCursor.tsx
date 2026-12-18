@@ -63,15 +63,17 @@ export const CustomCursor = () => {
         transition={{ type: "spring", stiffness: 800, damping: 35, mass: 0.1 }}
       />
 
-      {/* Outer Spring Ring */}
+      {/* Outer Spring Ring (GPU transform-only animation) */}
       <motion.div
-        className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#DDA15E]/40 pointer-events-none z-[998] backdrop-blur-[1px]"
+        className={`fixed top-0 left-0 w-9 h-9 rounded-full border pointer-events-none z-[998] backdrop-blur-[1px] ${
+          isHovered
+            ? "border-[#DDA15E]/80 bg-[#DDA15E]/10"
+            : "border-[#DDA15E]/35 bg-transparent"
+        }`}
         animate={{
           x: mousePosition.x - 18,
           y: mousePosition.y - 18,
           scale: isHovered ? 1.8 : 1,
-          borderColor: isHovered ? "rgba(221, 161, 94, 0.8)" : "rgba(221, 161, 94, 0.3)",
-          backgroundColor: isHovered ? "rgba(221, 161, 94, 0.12)" : "rgba(221, 161, 94, 0)",
         }}
         transition={{ type: "spring", stiffness: 350, damping: 25, mass: 0.2 }}
       />

@@ -165,17 +165,17 @@ export const FeaturedProjectsSection = () => {
             </div>
 
             {/* ARCHITECTURAL FOLDER-TAB DECK */}
-            <div className="relative pt-9 sm:pt-11">
-              {/* Backmost Ghost Folder Layer (Peek #2) */}
+            <div className="relative pt-12 sm:pt-14">
+              {/* Backmost Ghost Folder Layer (Peek #2 — 24px+ unoccluded touch strip) */}
               {total > 2 && (
                 <button
                   type="button"
                   onClick={() => selectProjectAt((activeIndex + 2) % total)}
                   aria-label={`Open ${getShortTitle(nextTwo)}`}
-                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-14 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.07] hover:border-[#DDA15E]/40 px-5 pt-2 flex items-start justify-start transition-colors cursor-pointer z-0"
+                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-14 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.08] hover:border-[#DDA15E]/40 px-5 pt-1.5 flex items-start justify-start cursor-pointer z-0"
                 >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-400 group-hover:text-gray-200 transition-colors truncate">
-                    <span dir="ltr" className="text-[#DDA15E]/80 font-bold">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white truncate">
+                    <span dir="ltr" className="text-[#DDA15E] font-bold">
                       0{((activeIndex + 2) % total) + 1}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -184,15 +184,15 @@ export const FeaturedProjectsSection = () => {
                 </button>
               )}
 
-              {/* Middle Ghost Folder Layer (Peek #1) */}
+              {/* Middle Ghost Folder Layer (Peek #1 — 24px+ unoccluded touch strip) */}
               {total > 1 && (
                 <button
                   type="button"
                   onClick={handleNext}
                   aria-label={`Open ${getShortTitle(nextOne)}`}
-                  className="group absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/20 hover:border-[#DDA15E]/55 px-5 pt-2 flex items-start justify-start transition-colors cursor-pointer z-[5]"
+                  className="group absolute top-6 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/25 hover:border-[#DDA15E]/55 px-5 pt-1.5 flex items-start justify-start cursor-pointer z-[5]"
                 >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white transition-colors truncate">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-200 group-hover:text-white truncate">
                     <span dir="ltr" className="text-[#DDA15E] font-bold">
                       0{((activeIndex + 1) % total) + 1}
                     </span>
@@ -238,7 +238,7 @@ export const FeaturedProjectsSection = () => {
                 </button>
 
                 <div
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-0.5"
                   role="tablist"
                   aria-label="Select featured project"
                 >
@@ -252,12 +252,16 @@ export const FeaturedProjectsSection = () => {
                         aria-selected={isSelected}
                         aria-label={getShortTitle(proj)}
                         onClick={() => selectProjectAt(idx)}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          isSelected
-                            ? "w-7 bg-[#DDA15E]"
-                            : "w-1.5 bg-white/20 hover:bg-white/45"
-                        }`}
-                      />
+                        className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center p-1 cursor-pointer group"
+                      >
+                        <span
+                          className={`block h-1.5 rounded-full transition-transform duration-300 ${
+                            isSelected
+                              ? "w-7 bg-[#DDA15E]"
+                              : "w-1.5 bg-white/25 group-hover:bg-white/55"
+                          }`}
+                        />
+                      </button>
                     );
                   })}
                 </div>

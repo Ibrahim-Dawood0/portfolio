@@ -1,10 +1,57 @@
 import type { Metadata } from "next";
+import {
+  Fraunces,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Readex_Pro,
+  Reem_Kufi,
+} from "next/font/google";
 import "./globals.css";
 import { GlobalAudioProvider } from "@/context/AudioContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ResponsiveProvider } from "@/context/ResponsiveContext";
-import { SplashScreen } from "@/components/ui/SplashScreen";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--next-font-display",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "600", "700", "800"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--next-font-sans",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--next-font-mono",
+});
+
+const reemKufi = Reem_Kufi({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--next-font-arabic-display",
+});
+
+const readexPro = Readex_Pro({
+  subsets: ["arabic"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--next-font-arabic-body",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ibrahim-nasser.vercel.app"),
@@ -106,15 +153,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${reemKufi.variable} ${readexPro.variable} h-full antialiased`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap"
-        />
-        <link rel="preload" as="image" href="/assets/images/me_hero-cutout.png" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -125,7 +168,6 @@ export default function RootLayout({
           <LanguageProvider>
             <MotionProvider>
               <GlobalAudioProvider>
-                <SplashScreen />
                 {children}
               </GlobalAudioProvider>
             </MotionProvider>
