@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useSyncExternalStore } from "react";
 import {
   motion,
   AnimatePresence,
@@ -44,6 +44,26 @@ import { useTranslation } from "@/context/LanguageContext";
  *    brief launcher, 1-click Copy Email, and recruiter role selector.
  * 3. Frameless Editorial FAQ (#faq) separated by SectionTransitionBridge dividers.
  */
+const VALID_CONTACT_SCOPES = new Set([
+  "mobile",
+  "desktop",
+  "backend",
+  "role",
+  "audit",
+]);
+
+const subscribeUrlChange = (onStoreChange: () => void) => {
+  window.addEventListener("popstate", onStoreChange);
+  return () => window.removeEventListener("popstate", onStoreChange);
+};
+
+const getUrlScopeSnapshot = (): string | null => {
+  const param = new URLSearchParams(window.location.search).get("scope");
+  return param && VALID_CONTACT_SCOPES.has(param) ? param : null;
+};
+
+const getServerScopeSnapshot = (): string | null => null;
+
 export function ContactClient() {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
@@ -53,7 +73,13 @@ export function ContactClient() {
   const [submitted, setSubmitted] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [selectedScope, setSelectedScope] = useState("mobile");
+  const [scopeOverride, setSelectedScope] = useState<string | null>(null);
+  const urlScope = useSyncExternalStore(
+    subscribeUrlChange,
+    getUrlScopeSnapshot,
+    getServerScopeSnapshot
+  );
+  const selectedScope = scopeOverride ?? urlScope ?? "mobile";
   const [selectedEngagement, setSelectedEngagement] = useState("fixed");
   const [formData, setFormData] = useState({
     name: "",

@@ -50,8 +50,8 @@ export const WebPortalsPreview = () => {
               </a>
             </div>
 
-            {/* Segmented Mode Pill — Ultra-Wide (>= 2000px) Only */}
-            <div className="hidden min-[2000px]:inline-flex items-center gap-1 p-0.5 rounded-full bg-[#070B0E] border border-white/10">
+            {/* Segmented Mode Pill — Interactive Across Desktop & Laptop */}
+            <div className="hidden sm:inline-flex items-center gap-1 p-0.5 rounded-full bg-[#070B0E] border border-white/10">
               <button
                 type="button"
                 onClick={() => setViewMode("portal")}
@@ -79,7 +79,7 @@ export const WebPortalsPreview = () => {
 
           {/* Browser Viewport */}
           {viewMode === "portal" ? (
-            <div className="relative aspect-[16/8.8] min-[2000px]:aspect-[16/10] w-full overflow-hidden bg-[#060A0D]">
+            <div className="relative h-[220px] sm:h-[255px] xl:h-[275px] min-[2000px]:h-[345px] w-full overflow-hidden bg-[#060A0D]">
               <Image
                 src="/assets/projectImages/noorak-web.jpg"
                 alt="Noorak Official Bilingual Web Portal — Next.js 16 & Supabase"

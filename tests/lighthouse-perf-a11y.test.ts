@@ -54,7 +54,31 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(stage, /const \[shouldMount, setShouldMount\] = useState\(false\)/);
     assert.match(stage, /IntersectionObserver/);
     assert.match(stage, /PreviewSkeleton/);
-    assert.match(stage, /min-h-\[340px\]/);
+    assert.match(stage, /min-h-\[295px\]/);
+    assert.doesNotMatch(stage, /AiRagPreview/);
+  });
+
+  it("keeps Solutions section non-alternating across 4 focused chapters (Mobile, Desktop, Web, Ecosystem)", () => {
+    const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
+    const chapter = readSrc("src/features/home/sections/SolutionEditorialChapter.tsx");
+    const contact = readSrc("src/app/contact/ContactClient.tsx");
+    const stage = readSrc("src/features/home/sections/SolutionStagePreview.tsx");
+
+    assert.match(services, /lg:col-span-4/);
+    assert.match(services, /lg:col-span-8/);
+    assert.match(services, /role="tablist"/);
+    assert.match(services, /aria-expanded=\{isOpen\}/);
+    assert.match(services, /anchorId:\s*"solution-01"/);
+    assert.match(services, /anchorId:\s*"solution-04"/);
+    assert.match(stage, /MobileAppsPreview/);
+    assert.match(stage, /DesktopSystemsPreview/);
+    assert.match(stage, /WebPortalsPreview/);
+    assert.match(stage, /BackendSyncPreview/);
+    assert.doesNotMatch(chapter, /isReversed/);
+    assert.match(chapter, /\/contact\?scope=\$\{chapter\.contactScope\}/);
+    assert.match(contact, /URLSearchParams\(window\.location\.search\)\.get\("scope"\)/);
+    assert.doesNotMatch(services, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    assert.doesNotMatch(chapter, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
   });
 
   it("uses LazyMotion + modern browserslist baseline to trim unused and legacy JS", () => {
@@ -85,11 +109,12 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.doesNotMatch(layout, /me1\.jpeg/);
   });
 
-  it("ensures all dot carousel controls meet 24x24px minimum tap target sizing", () => {
+  it("ensures all carousel and solution controls meet minimum tap target sizing", () => {
     const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
     const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
 
-    assert.match(services, /min-w-\[24px\]\s+min-h-\[24px\]/);
+    assert.match(services, /min-w-\[34px\]\s+min-h-\[34px\]/);
+    assert.match(services, /min-h-\[54px\]/);
     assert.match(featured, /min-w-\[24px\]\s+min-h-\[24px\]/);
     assert.match(featured, /pt-12 sm:pt-14/);
     assert.match(featured, /top-6 left-1\/2/);
