@@ -55,7 +55,7 @@ export const ProductionCodeDiffStage = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/90 p-5 sm:p-6 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DDA15E]">
+            <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
               {isAr ? diff.tagAr : diff.tagEn}
             </span>
             <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#F3F5F6]">
@@ -76,7 +76,7 @@ export const ProductionCodeDiffStage = ({
               role="tab"
               aria-selected={!isAfter}
               onClick={() => setVariant("before")}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                 !isAfter
                   ? "bg-amber-500/20 text-amber-200 border border-amber-400/35"
                   : "text-[#94A3B8] hover:text-[#F3F5F6]"
@@ -89,7 +89,7 @@ export const ProductionCodeDiffStage = ({
               role="tab"
               aria-selected={isAfter}
               onClick={() => setVariant("after")}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                 isAfter
                   ? "bg-[#DDA15E]/20 text-[#E9B97E] border border-[#DDA15E]/40"
                   : "text-[#94A3B8] hover:text-[#F3F5F6]"
@@ -111,11 +111,11 @@ export const ProductionCodeDiffStage = ({
           >
             <div className="flex items-center gap-2">
               <Gauge className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
+              <span className="font-mono text-[10px] uppercase rtl:normal-case tracking-wider rtl:tracking-normal text-[#94A3B8]">
                 {t("workAtelier.beforeLabel")}
               </span>
             </div>
-            <span dir="ltr" className="font-mono text-xs font-semibold text-amber-200">
+            <span dir={isAr ? undefined : "ltr"} className="font-mono text-xs font-semibold text-amber-200">
               {isAr ? diff.beforeMetricAr : diff.beforeMetricEn}
             </span>
           </div>
@@ -129,11 +129,11 @@ export const ProductionCodeDiffStage = ({
           >
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#DDA15E] shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
+              <span className="font-mono text-[10px] uppercase rtl:normal-case tracking-wider rtl:tracking-normal text-[#94A3B8]">
                 {t("workAtelier.afterLabel")}
               </span>
             </div>
-            <span dir="ltr" className="font-mono text-xs font-semibold text-[#E9B97E]">
+            <span dir={isAr ? undefined : "ltr"} className="font-mono text-xs font-semibold text-[#E9B97E]">
               {isAr ? diff.afterMetricAr : diff.afterMetricEn}
             </span>
           </div>
@@ -156,7 +156,7 @@ export const ProductionCodeDiffStage = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:border-[#DDA15E]/40 text-xs font-mono text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:border-[#DDA15E]/40 text-xs font-mono text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer shrink-0"
           >
             {copied ? (
               <>
@@ -174,7 +174,7 @@ export const ProductionCodeDiffStage = ({
 
         <pre
           dir="ltr"
-          className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-[#E2E8F0]"
+          className="p-4 sm:p-5 overflow-x-auto lg:max-h-[36svh] xl:max-h-[42svh] overflow-y-auto text-xs sm:text-[13px] leading-relaxed font-mono text-[#E2E8F0]"
         >
           <code>{activeCode}</code>
         </pre>

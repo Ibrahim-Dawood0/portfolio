@@ -40,10 +40,13 @@ export const ProjectVisualStage = ({
   variant,
 }: ProjectVisualStageProps) => {
   const mediaSrc = project.mockupUrl || project.imageUrl;
-  const stageSizing =
-    variant === "spotlight"
+  const stageSizing = mediaSrc
+    ? variant === "spotlight"
       ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]"
-      : "aspect-[16/10]";
+      : "aspect-[16/10]"
+    : variant === "spotlight"
+      ? "min-h-[265px] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]"
+      : "min-h-[265px] sm:aspect-[16/10]";
 
   // 1. Live Screenshot Stage (Noorak & any image-backed project)
   if (mediaSrc) {
@@ -106,8 +109,8 @@ export const ProjectVisualStage = ({
         </div>
 
         {/* Center Mini POS + Live Sync Topology */}
-        <div className="my-auto py-3 grid grid-cols-12 gap-2.5">
-          <div className="col-span-7 rounded-xl bg-[#0D1419]/95 border border-white/[0.08] p-3 space-y-2 font-mono">
+        <div className="my-auto py-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div className="sm:col-span-7 rounded-xl bg-[#0D1419]/95 border border-white/[0.08] p-3 space-y-2 font-mono">
             <div className="flex items-center justify-between text-[10px]">
               <span className="text-[#DDA15E] font-bold flex items-center gap-1">
                 <Receipt className="w-3 h-3" />
@@ -135,7 +138,7 @@ export const ProjectVisualStage = ({
             </div>
           </div>
 
-          <div className="col-span-5 flex flex-col justify-between gap-2 font-mono">
+          <div className="sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-col justify-between gap-2 font-mono">
             <div className="rounded-xl bg-[#0D1419]/95 border border-[#2A6F7D]/45 p-2.5 space-y-0.5">
               <div className="flex items-center justify-between text-[9.5px] text-gray-400">
                 <span>RBAC</span>
@@ -209,7 +212,7 @@ export const ProjectVisualStage = ({
             </p>
           </div>
 
-          <div dir="ltr" className="grid grid-cols-3 gap-2 font-mono text-[9.5px]">
+          <div dir="ltr" className="grid grid-cols-3 gap-1.5 sm:gap-2 font-mono text-[9.5px]">
             <div className="px-2.5 py-2 rounded-lg bg-[#0D1419]/90 border border-white/[0.07] text-center">
               <span className="block text-[#DDA15E] font-bold">3 Roles</span>
               <span className="text-gray-400">Student·Admin</span>

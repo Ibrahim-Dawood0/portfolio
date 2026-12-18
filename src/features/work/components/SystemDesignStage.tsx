@@ -73,7 +73,7 @@ export const SystemDesignStage = ({
       {/* Options Comparison Grid */}
       <div
         className={`grid grid-cols-1 ${
-          isTwoCol ? "md:grid-cols-2" : "md:grid-cols-3"
+          isTwoCol ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"
         } gap-3.5`}
       >
         {decision.options.map((opt) => {
@@ -88,7 +88,7 @@ export const SystemDesignStage = ({
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-semibold uppercase tracking-wider ${styles.badge}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-semibold uppercase rtl:normal-case tracking-wider rtl:tracking-normal ${styles.badge}`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${styles.dot}`} />
                     {isAr ? opt.tagAr : opt.tagEn}
@@ -103,7 +103,7 @@ export const SystemDesignStage = ({
                 </h4>
 
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#DDA15E] mb-0.5">
+                  <span className="block font-mono text-[10px] uppercase rtl:normal-case tracking-[0.16em] rtl:tracking-normal text-[#DDA15E] mb-0.5">
                     {t("workAtelier.whenToChoose")}
                   </span>
                   <p className="text-xs text-[#CBD5E1] leading-relaxed">
@@ -151,7 +151,7 @@ export const SystemDesignStage = ({
             <Compass className="w-4 h-4 text-[#DDA15E]" aria-hidden="true" />
           </div>
           <div className="space-y-0.5">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DDA15E]">
+            <span className="font-mono text-[10px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
               {t("workAtelier.engineeringRule")}
             </span>
             <p className="text-xs sm:text-[13.5px] text-[#F3F5F6] leading-relaxed">
@@ -161,17 +161,17 @@ export const SystemDesignStage = ({
         </div>
 
         <div className="pt-2.5 border-t border-white/[0.07] flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94A3B8] me-1">
+          <span className="font-mono text-[10px] uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#94A3B8] me-1">
             {t("workAtelier.appliedIn")}
           </span>
           {decision.appliedIn.map((ref) => (
             <Link
               key={ref.id}
               href={ref.href}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:border-[#DDA15E]/40 hover:text-[#E9B97E] text-[11.5px] font-medium text-[#CBD5E1] transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[32px] px-3 py-1.5 sm:py-1 rounded-full border border-white/10 bg-white/[0.03] hover:border-[#DDA15E]/40 hover:text-[#E9B97E] text-[11.5px] font-medium text-[#CBD5E1] transition-colors"
             >
               <span>{isAr ? ref.labelAr : ref.labelEn}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           ))}
         </div>

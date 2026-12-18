@@ -71,14 +71,14 @@ export const EditorialCaseRow = ({
       transition={{ duration: 0.42, ease: LUXURY_EASE }}
       className={`group relative rounded-3xl bg-[#10171D]/85 border border-white/[0.09] hover:border-[#DDA15E]/45 transition-colors duration-300 shadow-[0_18px_48px_rgba(0,0,0,0.45)] overflow-hidden ${
         isSpotlight
-          ? "lg:col-span-12 grid grid-cols-1 lg:grid-cols-12"
-          : "lg:col-span-6 flex flex-col h-full"
+          ? "md:col-span-2 lg:col-span-12 grid grid-cols-1 lg:grid-cols-12"
+          : "md:col-span-1 lg:col-span-6 flex flex-col h-full"
       }`}
     >
       {/* Subtle Architectural Hover Sheen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(ellipse_at_top_right,rgba(221,161,94,0.08),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(ellipse_at_top_right,rgba(221,161,94,0.08),transparent_55%)] rtl:bg-[radial-gradient(ellipse_at_top_left,rgba(221,161,94,0.08),transparent_55%)]"
       />
 
       {/* VISUAL STAGE (Fixed Start on Spotlight, Top on Studio Card — Zero Left/Right Flipping) */}
@@ -198,7 +198,7 @@ export const EditorialCaseRow = ({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/project/${project.id}`}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full bg-[#090D10] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors group/btn"
+                className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#090D10] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors group/btn"
               >
                 <span>{t("projects.exploreCaseStudy")}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover/btn:-translate-x-0.5" />
@@ -209,7 +209,7 @@ export const EditorialCaseRow = ({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-full border border-white/12 hover:border-[#DDA15E]/50 text-gray-200 hover:text-[#DDA15E] font-mono text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-full border border-white/12 hover:border-[#DDA15E]/50 text-gray-200 hover:text-[#DDA15E] font-mono text-xs font-medium transition-colors"
                 >
                   <span>{t("services.openLiveLink")}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#DDA15E] rtl:-scale-x-100" />
@@ -223,7 +223,7 @@ export const EditorialCaseRow = ({
                 onClick={() => onQuickView(project)}
                 aria-label={`${displayName} — ${t("projects.quickSpecs")}`}
                 title={t("projects.quickSpecs")}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-[#090D10]/80 border border-white/10 hover:border-white/25 text-gray-300 hover:text-white font-mono text-[11px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-full bg-[#090D10]/80 border border-white/10 hover:border-white/25 text-gray-300 hover:text-white font-mono text-[11px] transition-colors cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5 text-[#DDA15E]" />
                 <span className={isSpotlight ? "inline" : "hidden sm:inline"}>
@@ -237,7 +237,7 @@ export const EditorialCaseRow = ({
                 rel="noopener noreferrer"
                 aria-label={`${project.name} GitHub`}
                 title="GitHub"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#090D10]/80 border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[#090D10]/80 border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
               </a>

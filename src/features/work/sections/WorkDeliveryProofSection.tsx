@@ -14,14 +14,14 @@ export const WorkDeliveryProofSection = () => {
     <section
       id="delivery-proof"
       aria-label={t("workAtelier.proofEyebrow")}
-      className="relative py-12 sm:py-16 px-4 sm:px-6 overflow-hidden"
+      className="relative py-12 sm:py-16 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="shell-container">
         <div className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/85 backdrop-blur-md overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 sm:px-7 py-3.5 border-b border-white/[0.06] bg-white/[0.015]">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#DDA15E] shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DDA15E]">
+              <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
                 {t("workAtelier.proofEyebrow")}
               </span>
             </div>
@@ -30,7 +30,7 @@ export const WorkDeliveryProofSection = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-white/[0.06]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.06]">
             {WORK_PROOF_METRICS.map((item, idx) => (
               <m.div
                 key={item.id}
@@ -38,7 +38,7 @@ export const WorkDeliveryProofSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="p-5 sm:p-6 flex flex-col justify-between gap-2 hover:bg-white/[0.02] transition-colors"
+                className="p-5 sm:p-6 bg-[#0C1319] flex flex-col justify-between gap-2 hover:bg-[#10171D] transition-colors"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span

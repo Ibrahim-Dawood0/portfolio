@@ -313,4 +313,32 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
       assert.doesNotMatch(src, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
     }
   });
+
+  it("enforces Phase 2 /work .shell-container parity, sticky gating, visual stages, and RTL fixes", () => {
+    const proof = readSrc("src/features/work/sections/WorkDeliveryProofSection.tsx");
+    const atelier = readSrc("src/features/home/sections/EngineeringEdgeSection.tsx");
+    const codeDiffs = readSrc("src/features/work/sections/WorkCodeDiffsSection.tsx");
+    const codeDiffStage = readSrc("src/features/work/components/ProductionCodeDiffStage.tsx");
+    const qa = readSrc("src/features/work/sections/WorkQaSecuritySection.tsx");
+    const handover = readSrc("src/features/work/sections/WorkHandoverSection.tsx");
+    const stage = readSrc("src/components/shared/ProjectVisualStage.tsx");
+    const designStage = readSrc("src/features/work/components/SystemDesignStage.tsx");
+
+    for (const sec of [proof, atelier, codeDiffs, qa, handover]) {
+      assert.match(sec, /shell-container/);
+      assert.doesNotMatch(sec, /max-w-7xl/);
+    }
+
+    for (const runway of [atelier, codeDiffs, qa]) {
+      assert.match(runway, /useStickyRunwayEnabled/);
+    }
+
+    assert.match(stage, /min-h-\[265px\] sm:aspect-\[16\/10\]/);
+    assert.match(proof, /gap-px bg-white\/\[0\.06\]/);
+    assert.match(designStage, /md:grid-cols-2 xl:grid-cols-3/);
+    assert.match(codeDiffStage, /lg:max-h-\[36svh\]/);
+    assert.match(qa, /md:grid-cols-2 xl:grid-cols-4/);
+    assert.match(handover, /rtl:not-italic/);
+    assert.match(handover, /rtl:-scale-x-100/);
+  });
 });

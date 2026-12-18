@@ -9,15 +9,14 @@ import {
 } from "framer-motion";
 import { ArrowDown, CheckCircle2, ShieldCheck } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
-import { useViewport } from "@/core/responsive/useViewport";
+import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
 import { QA_DISCIPLINE_PILLARS } from "@/data/systemDesignData";
 
 export const WorkQaSecuritySection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
-  const { width, isHydrated } = useViewport();
-  const isDesktop = isHydrated && width >= 1024;
+  const useRunway = useStickyRunwayEnabled();
 
   const [unlockedStep, setUnlockedStep] = useState(0);
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
@@ -31,7 +30,7 @@ export const WorkQaSecuritySection = () => {
   const beamScale = useTransform(scrollYProgress, [0, 1], [0.12, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
+    if (!useRunway) return;
     const nextUnlocked = Math.min(
       totalGates - 1,
       Math.max(0, Math.floor(latest * totalGates * 0.9999))
@@ -44,7 +43,7 @@ export const WorkQaSecuritySection = () => {
   const scrollToGate = (idx: number) => {
     setUnlockedStep(idx);
     const track = scrollTrackRef.current;
-    if (isDesktop && track) {
+    if (useRunway && track) {
       const rect = track.getBoundingClientRect();
       const trackTop = rect.top + window.scrollY;
       const scrollable = track.offsetHeight - window.innerHeight;
@@ -73,10 +72,18 @@ export const WorkQaSecuritySection = () => {
     >
       <div
         ref={scrollTrackRef}
-        className="relative py-14 sm:py-16 lg:py-0 lg:min-h-[210vh]"
+        className={`relative py-14 sm:py-16 ${
+          useRunway ? "lg:py-0 lg:min-h-[210vh]" : "lg:py-20"
+        }`}
       >
-        <div className="lg:sticky lg:top-16 lg:min-h-[calc(100svh-4rem)] lg:py-8 flex flex-col justify-center">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 space-y-8">
+        <div
+          className={
+            useRunway
+              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-8 flex flex-col justify-center"
+              : "flex flex-col justify-center"
+          }
+        >
+          <div className="shell-container space-y-8">
             {/* Section Header + Readiness Telemetry + Skip */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-2.5">
@@ -103,19 +110,19 @@ export const WorkQaSecuritySection = () => {
 
               <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-[#090D10]/90">
-                  <span dir="ltr" className="font-mono text-xs font-bold text-[#DDA15E]">
-                    183 {t("workAtelier.qaMetricTests")}
+                  <span className="font-mono text-xs font-bold text-[#DDA15E]">
+                    <span dir="ltr">183</span> {t("workAtelier.qaMetricTests")}
                   </span>
                   <span className="w-px h-3.5 bg-white/15" aria-hidden="true" />
-                  <span dir="ltr" className="font-mono text-xs font-semibold text-[#6CC3D4]">
-                    0 {t("workAtelier.qaMetricWarnings")}
+                  <span className="font-mono text-xs font-semibold text-[#6CC3D4]">
+                    <span dir="ltr">0</span> {t("workAtelier.qaMetricWarnings")}
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleSkipNext}
-                  className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-[#CBD5E1] hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                  className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] lg:min-h-[36px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-[#CBD5E1] hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
                 >
                   <span>{t("workAtelier.skipToHandover")}</span>
                   <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
@@ -124,26 +131,26 @@ export const WorkQaSecuritySection = () => {
             </div>
 
             {/* Desktop Connected 4-Gate Verification Beam */}
-            <div className="hidden lg:block relative pt-3">
+            <div className="hidden xl:block relative pt-3">
               <div className="relative h-8 flex items-center">
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] bg-white/[0.08] rounded-full overflow-hidden">
                   <m.div
-                    style={{ scaleX: beamScale }}
+                    style={{ scaleX: useRunway ? beamScale : 1 }}
                     className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] via-[#DDA15E] to-[#E9B97E]"
                   />
                 </div>
 
                 <div className="relative z-10 w-full grid grid-cols-4 gap-5">
                   {QA_DISCIPLINE_PILLARS.map((pillar, idx) => {
-                    const isUnlocked = idx <= unlockedStep;
-                    const isCurrent = idx === unlockedStep;
+                    const isUnlocked = !useRunway || idx <= unlockedStep;
+                    const isCurrent = useRunway && idx === unlockedStep;
                     return (
                       <div key={pillar.id} className="flex items-center gap-2.5">
                         <button
                           type="button"
                           onClick={() => scrollToGate(idx)}
                           aria-label={`${pillar.index} ${isAr ? pillar.titleAr : pillar.titleEn}`}
-                          className="group inline-flex items-center gap-2.5 cursor-pointer"
+                          className="group inline-flex items-center gap-2.5 py-1.5 cursor-pointer"
                         >
                           <span
                             className={`w-4 h-4 rotate-45 rounded-[3px] border flex items-center justify-center transition-transform ${
@@ -183,11 +190,11 @@ export const WorkQaSecuritySection = () => {
             </div>
 
             {/* 4 Progressive Verification Gate Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5">
               {QA_DISCIPLINE_PILLARS.map((pillar, idx) => {
                 const points = isAr ? pillar.pointsAr : pillar.pointsEn;
-                const isUnlocked = !isDesktop || idx <= unlockedStep;
-                const isCurrent = isDesktop && idx === unlockedStep;
+                const isUnlocked = !useRunway || idx <= unlockedStep;
+                const isCurrent = useRunway && idx === unlockedStep;
 
                 return (
                   <m.div
@@ -198,9 +205,9 @@ export const WorkQaSecuritySection = () => {
                       y: isUnlocked ? 0 : 14,
                     }}
                     transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                    onClick={() => isDesktop && scrollToGate(idx)}
+                    onClick={() => useRunway && scrollToGate(idx)}
                     className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-colors ${
-                      isDesktop ? "cursor-pointer" : ""
+                      useRunway ? "cursor-pointer" : ""
                     } ${
                       isCurrent
                         ? "border-[#DDA15E]/45 bg-[#10171D] shadow-[0_12px_32px_-16px_rgba(221,161,94,0.3)]"
@@ -256,12 +263,14 @@ export const WorkQaSecuritySection = () => {
             </div>
 
             {/* Desktop Bottom Scroll Reading Cue */}
-            <div className="hidden lg:flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
-              <span>{t("workAtelier.qaScrollHint")}</span>
-              <span dir="ltr" className="text-[#DDA15E] tabular-nums">
-                {`0${unlockedStep + 1} / 0${totalGates}`}
-              </span>
-            </div>
+            {useRunway && (
+              <div className="hidden lg:flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
+                <span>{t("workAtelier.qaScrollHint")}</span>
+                <span dir="ltr" className="text-[#DDA15E] tabular-nums">
+                  {`0${unlockedStep + 1} / 0${totalGates}`}
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </div>

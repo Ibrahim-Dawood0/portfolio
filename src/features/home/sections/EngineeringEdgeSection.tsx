@@ -16,7 +16,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
-import { useViewport } from "@/core/responsive/useViewport";
+import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 import { SYSTEM_DESIGN_DECISIONS } from "@/data/systemDesignData";
 import { SystemDesignStage } from "@/features/work/components/SystemDesignStage";
@@ -24,8 +24,7 @@ import { SystemDesignStage } from "@/features/work/components/SystemDesignStage"
 export const EngineeringEdgeSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
-  const { width, isHydrated } = useViewport();
-  const isDesktop = isHydrated && width >= 1024;
+  const useRunway = useStickyRunwayEnabled();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -44,7 +43,7 @@ export const EngineeringEdgeSection = () => {
   const progressScale = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
+    if (!useRunway) return;
     const nextIdx = Math.min(
       itemCount - 1,
       Math.max(0, Math.floor(latest * itemCount * 0.9999))
@@ -63,7 +62,7 @@ export const EngineeringEdgeSection = () => {
     }
 
     const track = scrollTrackRef.current;
-    if (isDesktop && track) {
+    if (useRunway && track) {
       const rect = track.getBoundingClientRect();
       const trackTop = rect.top + window.scrollY;
       const scrollable = track.offsetHeight - window.innerHeight;
@@ -96,10 +95,18 @@ export const EngineeringEdgeSection = () => {
     >
       <div
         ref={scrollTrackRef}
-        className="relative py-14 sm:py-16 lg:py-0 lg:min-h-[275vh]"
+        className={`relative py-14 sm:py-16 ${
+          useRunway ? "lg:py-0 lg:min-h-[275vh]" : "lg:py-20"
+        }`}
       >
-        <div className="lg:sticky lg:top-16 lg:min-h-[calc(100svh-4rem)] lg:py-6 flex flex-col justify-center">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 relative z-10">
+        <div
+          className={
+            useRunway
+              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-6 flex flex-col justify-center"
+              : "flex flex-col justify-center"
+          }
+        >
+          <div className="shell-container relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-start lg:items-center">
               {/* START COLUMN (4 Cols): Header + 5-Decision Scroll Rail + Stepper */}
               <div className="lg:col-span-4 space-y-4">
@@ -198,7 +205,7 @@ export const EngineeringEdgeSection = () => {
                         type="button"
                         onClick={handlePrev}
                         aria-label={t("workAtelier.prevItem")}
-                        className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] lg:min-w-[36px] lg:min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                       </button>
@@ -212,7 +219,7 @@ export const EngineeringEdgeSection = () => {
                         type="button"
                         onClick={handleNext}
                         aria-label={t("workAtelier.nextItem")}
-                        className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] lg:min-w-[36px] lg:min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                       </button>
@@ -221,22 +228,24 @@ export const EngineeringEdgeSection = () => {
                     <button
                       type="button"
                       onClick={handleSkipNext}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-[#CBD5E1] hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] lg:min-h-[36px] rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-[#CBD5E1] hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
                     >
                       <span>{t("workAtelier.skipToCodeDiffs")}</span>
                       <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-2.5 font-mono text-[10.5px] text-[#94A3B8]">
-                    <div className="w-24 h-[2px] rounded-full bg-white/10 overflow-hidden">
-                      <m.div
-                        style={{ scaleX: progressScale }}
-                        className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
-                      />
+                  {useRunway && (
+                    <div className="flex items-center gap-2.5 font-mono text-[10.5px] text-[#94A3B8]">
+                      <div className="w-24 h-[2px] rounded-full bg-white/10 overflow-hidden">
+                        <m.div
+                          style={{ scaleX: progressScale }}
+                          className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+                        />
+                      </div>
+                      <span>{t("workAtelier.scrollHint")}</span>
                     </div>
-                    <span>{t("workAtelier.scrollHint")}</span>
-                  </div>
+                  )}
                 </div>
               </div>
 

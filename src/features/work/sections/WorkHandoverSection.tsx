@@ -35,19 +35,19 @@ export const WorkHandoverSection = () => {
   return (
     <section
       id="handover"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 overflow-hidden"
+      className="relative py-20 sm:py-24 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="shell-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Start Column (7 Cols): What Clients & Teams Actually Receive */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DDA15E] mb-3">
+              <span className="inline-block font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E] mb-3">
                 {t("workAtelier.handoverEyebrow")}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F3F5F6] tracking-tight leading-tight">
                 {t("workAtelier.handoverTitle")}{" "}
-                <span className="italic text-[#DDA15E]">
+                <span className="italic rtl:not-italic text-[#DDA15E]">
                   {t("workAtelier.handoverTitleAccent")}
                 </span>
               </h2>
@@ -88,7 +88,7 @@ export const WorkHandoverSection = () => {
           {/* End Column (5 Cols): Build Scope Launcher & Single Isolated Primary CTA */}
           <div className="lg:col-span-5 rounded-2xl border border-[#DDA15E]/25 bg-gradient-to-b from-[#10171D] to-[#0C1319] p-6 sm:p-7 space-y-5">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6CC3D4]">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#6CC3D4]">
                 <span className="w-2 h-2 rounded-full bg-[#3D95A6]" />
                 {t("workAtelier.ctaBadge")}
               </span>
@@ -100,7 +100,7 @@ export const WorkHandoverSection = () => {
               </p>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-2.5">
               {scopeLaunchers.map((launcher) => {
                 const Icon = launcher.icon;
                 return (
@@ -123,7 +123,7 @@ export const WorkHandoverSection = () => {
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="w-4 h-4 text-[#94A3B8] group-hover:text-[#DDA15E] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="w-4 h-4 text-[#94A3B8] group-hover:text-[#DDA15E] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                       aria-hidden="true"
                     />
                   </Link>
@@ -138,7 +138,7 @@ export const WorkHandoverSection = () => {
                 className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-semibold text-sm px-6 py-3 transition-colors shadow-[0_10px_28px_-10px_rgba(221,161,94,0.55)]"
               >
                 <span>{t("workAtelier.primaryCta")}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
               </Link>
             </div>
           </div>
