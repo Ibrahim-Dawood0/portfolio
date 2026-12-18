@@ -10,7 +10,12 @@ import {
 import { ArrowDown, CheckCircle2, ShieldCheck } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
-import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  LUXURY_EASE,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { QA_DISCIPLINE_PILLARS } from "@/data/systemDesignData";
 
 export const WorkQaSecuritySection = () => {
@@ -87,12 +92,14 @@ export const WorkQaSecuritySection = () => {
             {/* Section Header + Readiness Telemetry + Skip */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-2.5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#DDA15E]/25 bg-[#DDA15E]/[0.06]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#DDA15E]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#DDA15E]">
-                    {t("workAtelier.qaSectionEyebrow")}
+                <EditorialRuleReveal withRule={false}>
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#DDA15E]/25 bg-[#DDA15E]/[0.06]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#DDA15E]" aria-hidden="true" />
+                    <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#DDA15E]">
+                      {t("workAtelier.qaSectionEyebrow")}
+                    </span>
                   </span>
-                </div>
+                </EditorialRuleReveal>
 
                 <EditorialHeadingReveal>
                   <h2 className="font-display text-2xl sm:text-3xl xl:text-[2.25rem] font-bold text-[#F3F5F6] tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
@@ -190,6 +197,7 @@ export const WorkQaSecuritySection = () => {
             </div>
 
             {/* 4 Progressive Verification Gate Cards */}
+            <VisualStageReveal delay={0.08} showSheen={false}>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5">
               {QA_DISCIPLINE_PILLARS.map((pillar, idx) => {
                 const points = isAr ? pillar.pointsAr : pillar.pointsEn;
@@ -261,6 +269,7 @@ export const WorkQaSecuritySection = () => {
                 );
               })}
             </div>
+            </VisualStageReveal>
 
             {/* Desktop Bottom Scroll Reading Cue */}
             {useRunway && (

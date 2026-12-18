@@ -19,7 +19,11 @@ import { ProjectModel, projects } from "@/data/portfolioData";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import { useTranslation } from "@/context/LanguageContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { FolderProjectCard } from "./FolderProjectCard";
 
 /**
@@ -126,11 +130,13 @@ export const FeaturedProjectsSection = () => {
             {/* Airy Header Row + Direct Next-Section Skip Button */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
               <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                  <span className="text-[#98A8B3] font-mono font-bold">{"// 02"}</span>
-                  <span className="text-white/20">|</span>
-                  <span>{t("featuredProjects.badge")}</span>
-                </div>
+                <EditorialRuleReveal withRule={false}>
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                    <span className="text-[#98A8B3] font-mono font-bold">{"// 02"}</span>
+                    <span className="text-white/20">|</span>
+                    <span>{t("featuredProjects.badge")}</span>
+                  </span>
+                </EditorialRuleReveal>
 
                 <EditorialHeadingReveal>
                   <h2 className="font-display text-3xl sm:text-4xl xl:text-[2.65rem] 2xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
@@ -175,6 +181,7 @@ export const FeaturedProjectsSection = () => {
             </div>
 
             {/* ARCHITECTURAL FOLDER-TAB DECK */}
+            <VisualStageReveal delay={0.1} showSheen={false}>
             <div className="relative pt-14 sm:pt-16">
               {/* Backmost Ghost Folder Layer (Peek #2 — 32px unoccluded touch strip) */}
               {total > 2 && (
@@ -224,6 +231,7 @@ export const FeaturedProjectsSection = () => {
                 />
               </AnimatePresence>
             </div>
+            </VisualStageReveal>
 
             {/* Bottom Stepper, Scroll Progress Cue & Skip Action */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">

@@ -2,10 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { m } from "framer-motion";
 import { ArrowUpRight, Layers, Monitor, Smartphone } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 import { HANDOVER_DELIVERABLES } from "@/data/systemDesignData";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  SectionDepthReveal,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 
 export const WorkHandoverSection = () => {
   const { t, locale } = useTranslation();
@@ -37,56 +44,58 @@ export const WorkHandoverSection = () => {
       id="handover"
       className="relative py-20 sm:py-24 overflow-hidden"
     >
-      <div className="shell-container">
+      <SectionDepthReveal className="shell-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Start Column (7 Cols): What Clients & Teams Actually Receive */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="inline-block font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E] mb-3">
-                {t("workAtelier.handoverEyebrow")}
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F3F5F6] tracking-tight leading-tight">
-                {t("workAtelier.handoverTitle")}{" "}
-                <span className="italic rtl:not-italic text-[#DDA15E]">
-                  {t("workAtelier.handoverTitleAccent")}
-                </span>
-              </h2>
+              <EditorialRuleReveal className="mb-3">
+                <span>{t("workAtelier.handoverEyebrow")}</span>
+              </EditorialRuleReveal>
+              <EditorialHeadingReveal>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F3F5F6] tracking-tight leading-tight">
+                  {t("workAtelier.handoverTitle")}{" "}
+                  <span className="italic rtl:not-italic text-[#DDA15E]">
+                    {t("workAtelier.handoverTitleAccent")}
+                  </span>
+                </h2>
+              </EditorialHeadingReveal>
               <p className="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl">
                 {t("workAtelier.handoverSubtitle")}
               </p>
             </div>
 
-            <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            <EditorialStaggerGroup className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {HANDOVER_DELIVERABLES.map((item, idx) => (
-                <m.div
+                <EditorialStaggerItem
                   key={item.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="py-4 sm:py-5 flex items-start gap-4"
+                  index={idx}
+                  className="py-4 sm:py-5"
                 >
-                  <span
-                    dir="ltr"
-                    className="font-mono text-xs font-bold text-[#DDA15E] mt-1 shrink-0"
-                  >
-                    {item.index}
-                  </span>
-                  <div className="space-y-1">
-                    <h3 className="text-sm sm:text-base font-semibold text-[#F3F5F6]">
-                      {isAr ? item.titleAr : item.titleEn}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                      {isAr ? item.descAr : item.descEn}
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <span
+                      dir="ltr"
+                      className="font-mono text-xs font-bold text-[#DDA15E] mt-1 shrink-0"
+                    >
+                      {item.index}
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-sm sm:text-base font-semibold text-[#F3F5F6]">
+                        {isAr ? item.titleAr : item.titleEn}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                        {isAr ? item.descAr : item.descEn}
+                      </p>
+                    </div>
                   </div>
-                </m.div>
+                </EditorialStaggerItem>
               ))}
-            </div>
+            </EditorialStaggerGroup>
           </div>
 
           {/* End Column (5 Cols): Build Scope Launcher & Single Isolated Primary CTA */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#DDA15E]/25 bg-gradient-to-b from-[#10171D] to-[#0C1319] p-6 sm:p-7 space-y-5">
+          <VisualStageReveal delay={0.1} className="lg:col-span-5">
+            <div className="rounded-2xl border border-[#DDA15E]/25 bg-gradient-to-b from-[#10171D] to-[#0C1319] p-6 sm:p-7 space-y-5">
             <div className="space-y-2">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#6CC3D4]">
                 <span className="w-2 h-2 rounded-full bg-[#3D95A6]" />
@@ -142,8 +151,9 @@ export const WorkHandoverSection = () => {
               </Link>
             </div>
           </div>
+          </VisualStageReveal>
         </div>
-      </div>
+      </SectionDepthReveal>
     </section>
   );
 };

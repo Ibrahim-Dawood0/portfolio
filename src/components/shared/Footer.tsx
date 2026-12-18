@@ -17,6 +17,9 @@ import { useTranslation } from "@/context/LanguageContext";
 import {
   EditorialFadeRise,
   EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
 } from "@/components/motion/SectionChoreography";
 
 interface FooterProps {
@@ -76,10 +79,12 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
         {!hideContactCard && (
           <EditorialFadeRise className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]" aria-hidden="true" />
-                <span>{t("footer.available")}</span>
-              </div>
+              <EditorialRuleReveal withRule={false}>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]" aria-hidden="true" />
+                  <span>{t("footer.available")}</span>
+                </span>
+              </EditorialRuleReveal>
 
               <EditorialHeadingReveal>
                 <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08] text-balance">
@@ -136,9 +141,9 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
         )}
 
         {/* Clean 12-Col Architectural Sitemap */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-10 border-b border-white/10 pb-12">
+        <EditorialStaggerGroup className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-10 border-b border-white/10 pb-12">
           {/* Brand Column (5 cols) */}
-          <div className="sm:col-span-3 lg:col-span-5 space-y-4">
+          <EditorialStaggerItem index={0} className="sm:col-span-3 lg:col-span-5 space-y-4">
             <Link
               href="/"
               dir="ltr"
@@ -174,10 +179,10 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 </strong>
               </span>
             </div>
-          </div>
+          </EditorialStaggerItem>
 
           {/* Pages Column (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <EditorialStaggerItem index={1} className="lg:col-span-2 space-y-3">
             <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.navigation")}
             </p>
@@ -208,10 +213,10 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 </Link>
               </li>
             </ul>
-          </div>
+          </EditorialStaggerItem>
 
           {/* Flagship Work Column (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          <EditorialStaggerItem index={2} className="lg:col-span-3 space-y-3">
             <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.caseStudies")}
             </p>
@@ -238,10 +243,10 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 </Link>
               </li>
             </ul>
-          </div>
+          </EditorialStaggerItem>
 
           {/* Direct Channels Column (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <EditorialStaggerItem index={3} className="lg:col-span-2 space-y-3">
             <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.connectLabel")}
             </p>
@@ -280,8 +285,8 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
+          </EditorialStaggerItem>
+        </EditorialStaggerGroup>
 
         {/* Bottom Copyright, Legal Links & Back to Top */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-400">

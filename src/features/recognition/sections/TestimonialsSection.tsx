@@ -26,8 +26,11 @@ import { en } from "@/i18n/locales/en";
 import { ar } from "@/i18n/locales/ar";
 import {
   EditorialHeadingReveal,
+  EditorialRuleReveal,
   LUXURY_EASE,
   SectionDepthReveal,
+  SectionStageEntrance,
+  VisualStageReveal,
 } from "@/components/motion/SectionChoreography";
 
 type ReviewFilter = "all" | EndorsementKind;
@@ -258,11 +261,13 @@ export const TestimonialsSection = () => {
         {/* Top Editorial Header + Dual-Lens Filter & Stepper */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-              <span className="text-[#98A8B3] font-mono font-bold">{"// 04"}</span>
-              <span className="text-white/20">|</span>
-              <span>{t("testimonials.badge")}</span>
-            </div>
+            <EditorialRuleReveal withRule={false}>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                <span className="text-[#98A8B3] font-mono font-bold">{"// 04"}</span>
+                <span className="text-white/20">|</span>
+                <span>{t("testimonials.badge")}</span>
+              </span>
+            </EditorialRuleReveal>
 
             <EditorialHeadingReveal>
               <h2 className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
@@ -455,7 +460,7 @@ export const TestimonialsSection = () => {
               </div>
 
               {/* END COLUMN (5 Cols): Bespoke Architectural Verification Dossier */}
-              <div className="lg:col-span-5 w-full md:max-w-xl md:mx-auto lg:max-w-none">
+              <VisualStageReveal delay={0.08} className="lg:col-span-5 w-full md:max-w-xl md:mx-auto lg:max-w-none">
                 <div className="rounded-2xl p-[1px] bg-gradient-to-b from-[#DDA15E]/30 via-white/10 to-[#2A6F7D]/35 shadow-xl shadow-black/45">
                   <div className="rounded-[15px] bg-[#0B1116]/95 overflow-hidden">
                     {/* Top Dossier Seal Strip */}
@@ -547,12 +552,13 @@ export const TestimonialsSection = () => {
                     )}
                   </div>
                 </div>
-              </div>
+              </VisualStageReveal>
             </m.div>
           </AnimatePresence>
         </div>
 
         {/* AIRY NON-TRUNCATING REVIEWER DOCK */}
+        <SectionStageEntrance delay={0.1}>
         <div className="pt-6 flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
           {filteredItems.map((rec, idx) => {
             const isSelected = rec.id === current.id;
@@ -618,6 +624,7 @@ export const TestimonialsSection = () => {
             );
           })}
         </div>
+        </SectionStageEntrance>
       </SectionDepthReveal>
     </section>
   );

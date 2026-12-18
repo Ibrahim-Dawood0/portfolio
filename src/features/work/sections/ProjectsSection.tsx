@@ -20,7 +20,11 @@ import {
 } from "@/data/portfolioData";
 import { EditorialCaseRow } from "@/components/shared/EditorialCaseRow";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  SectionStageEntrance,
+} from "@/components/motion/SectionChoreography";
 import { useTranslation } from "@/context/LanguageContext";
 
 type PlatformFilterKey = "All" | PlatformDiscipline;
@@ -218,12 +222,11 @@ export const ProjectsSection = () => {
       <div className="space-y-6 pb-8 border-b border-white/[0.08]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+            <EditorialRuleReveal immediate>
               <span>{t("projects.heroEyebrow")}</span>
-            </div>
+            </EditorialRuleReveal>
 
-            <EditorialHeadingReveal>
+            <EditorialHeadingReveal immediate>
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.08] text-balance">
                 {t("projects.title")}{" "}
                 <span className="block text-[#DDA15E] italic rtl:not-italic font-semibold mt-1">
@@ -382,7 +385,7 @@ export const ProjectsSection = () => {
 
       {/* Hybrid Depth-Driven Architectural Showcase (Spotlight 12-col + Studio 6-col Pairs) */}
       {viewMode === "editorial" && filteredProjects.length > 0 && (
-        <div className="pt-8 space-y-12">
+        <SectionStageEntrance delay={0.05} className="pt-8 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
             {resolvedShowcaseCards.map(({ project, weight }, idx) => (
               <EditorialCaseRow
@@ -417,7 +420,7 @@ export const ProjectsSection = () => {
               </div>
             </div>
           )}
-        </div>
+        </SectionStageEntrance>
       )}
 
       {/* Full Compact Ledger View */}

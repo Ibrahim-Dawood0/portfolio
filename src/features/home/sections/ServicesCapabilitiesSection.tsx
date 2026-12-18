@@ -13,7 +13,13 @@ import { useTranslation } from "@/context/LanguageContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import { SolutionChapterData } from "@/features/home/sections/SolutionStagePreview";
 import { SolutionEditorialChapter } from "@/features/home/sections/SolutionEditorialChapter";
-import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  LUXURY_EASE,
+  SectionStageEntrance,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 
 /**
  * Scroll-Driven Fixed-Stage 4-Step Product Ladder (`#capabilities`):
@@ -265,11 +271,13 @@ export const ServicesCapabilitiesSection = () => {
               {/* START COLUMN (4 cols): Fixed Section Header, 4-Step Index & Stepper */}
               <div className="lg:col-span-4 space-y-4">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-[11px] font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                    <span className="text-[#98A8B3] font-mono font-bold">{"// 01"}</span>
-                    <span className="text-white/20">|</span>
-                    <span>{t("services.badge")}</span>
-                  </div>
+                  <EditorialRuleReveal withRule={false}>
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-[11px] font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                      <span className="text-[#98A8B3] font-mono font-bold">{"// 01"}</span>
+                      <span className="text-white/20">|</span>
+                      <span>{t("services.badge")}</span>
+                    </span>
+                  </EditorialRuleReveal>
 
                   <EditorialHeadingReveal>
                     <h2 className="font-display text-2xl sm:text-3xl xl:text-[2.1rem] min-[2000px]:text-4xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.26] text-balance">
@@ -286,6 +294,7 @@ export const ServicesCapabilitiesSection = () => {
                 </div>
 
                 {/* Desktop Architectural 4-Solution Ladder Rail */}
+                <SectionStageEntrance delay={0.08}>
                 <div
                   className="hidden lg:block border-y border-white/[0.08] divide-y divide-white/[0.06]"
                   role="tablist"
@@ -348,6 +357,7 @@ export const ServicesCapabilitiesSection = () => {
                     );
                   })}
                 </div>
+                </SectionStageEntrance>
 
                 {/* Controls Row: Prev / 01 / 04 / Next + See Real Projects Jump */}
                 <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 pt-0.5">
@@ -404,14 +414,16 @@ export const ServicesCapabilitiesSection = () => {
 
               {/* END COLUMN (8 cols): Consistent Non-Alternating Active Stage (Desktop lg+) */}
               <div className="hidden lg:block lg:col-span-8 lg:border-s lg:border-white/[0.08] lg:ps-8 xl:ps-10">
-                <AnimatePresence mode="wait">
-                  <SolutionEditorialChapter
-                    key={activeChapter.id}
-                    chapter={activeChapter}
-                    direction={direction}
-                    labels={sharedLabels}
-                  />
-                </AnimatePresence>
+                <VisualStageReveal delay={0.1}>
+                  <AnimatePresence mode="wait">
+                    <SolutionEditorialChapter
+                      key={activeChapter.id}
+                      chapter={activeChapter}
+                      direction={direction}
+                      labels={sharedLabels}
+                    />
+                  </AnimatePresence>
+                </VisualStageReveal>
               </div>
             </div>
 

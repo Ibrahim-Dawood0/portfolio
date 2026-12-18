@@ -17,7 +17,9 @@ import { useTranslation } from "@/context/LanguageContext";
 import { useStickyRunwayEnabled, useViewport } from "@/core/responsive/useViewport";
 import {
   EditorialHeadingReveal,
+  EditorialRuleReveal,
   LUXURY_EASE,
+  SectionStageEntrance,
 } from "@/components/motion/SectionChoreography";
 
 interface WorkflowStepData {
@@ -381,11 +383,13 @@ export const ProcessWorkflowSection = () => {
             {/* Editorial Section Header + Disclaimer + Phase Jumpers & Skip Button */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
               <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                  <span className="text-[#98A8B3] font-mono font-bold">{"// 03"}</span>
-                  <span className="text-white/20">|</span>
-                  <span>{t("workflow.badge")}</span>
-                </div>
+                <EditorialRuleReveal withRule={false}>
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                    <span className="text-[#98A8B3] font-mono font-bold">{"// 03"}</span>
+                    <span className="text-white/20">|</span>
+                    <span>{t("workflow.badge")}</span>
+                  </span>
+                </EditorialRuleReveal>
 
                 <EditorialHeadingReveal>
                   <h2 className="font-display text-3xl sm:text-4xl xl:text-[2.65rem] 2xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
@@ -440,6 +444,7 @@ export const ProcessWorkflowSection = () => {
             </div>
 
             {/* HORIZONTAL CONNECTED TRACK */}
+            <SectionStageEntrance delay={0.08}>
             <div
               ref={viewportRef}
               className={`relative overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 ${
@@ -479,6 +484,7 @@ export const ProcessWorkflowSection = () => {
                 ))}
               </m.div>
             </div>
+            </SectionStageEntrance>
 
             {/* Bottom Progress Status & Skip-to-Reviews Control */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">

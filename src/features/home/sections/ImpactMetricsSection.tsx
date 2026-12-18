@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslation } from "@/context/LanguageContext";
 import { BrandLogo } from "@/components/icons/BrandLogo";
+import { SectionStageEntrance } from "@/components/motion/SectionChoreography";
 
 /**
  * Full-bleed horizontal capability marquee bridging the Hero and Solutions sections,
@@ -51,10 +52,12 @@ export const ImpactMetricsSection = () => {
         className="marquee-mask w-full overflow-hidden"
         dir={locale === "ar" ? "rtl" : "ltr"}
       >
-        <div className="marquee-track">
-          {renderTrack("main")}
-          {renderTrack("dup")}
-        </div>
+        <SectionStageEntrance delay={0.02}>
+          <div className="marquee-track">
+            {renderTrack("main")}
+            {renderTrack("dup")}
+          </div>
+        </SectionStageEntrance>
       </div>
     </section>
   );

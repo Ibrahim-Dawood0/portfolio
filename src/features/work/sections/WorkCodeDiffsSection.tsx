@@ -17,7 +17,11 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { PRODUCTION_CODE_DIFFS } from "@/data/systemDesignData";
 import { ProductionCodeDiffStage } from "@/features/work/components/ProductionCodeDiffStage";
 
@@ -108,12 +112,14 @@ export const WorkCodeDiffsSection = () => {
               {/* START COLUMN (4 Cols): Heading + 4-Benchmark Rail + Stepper */}
               <div className="lg:col-span-4 space-y-4">
                 <div className="space-y-2.5">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#2A6F7D]/40 bg-[#2A6F7D]/12">
-                    <Code2 className="w-3.5 h-3.5 text-[#6CC3D4]" aria-hidden="true" />
-                    <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#6CC3D4]">
-                      {t("workAtelier.codeDiffEyebrow")}
+                  <EditorialRuleReveal withRule={false}>
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#2A6F7D]/40 bg-[#2A6F7D]/12">
+                      <Code2 className="w-3.5 h-3.5 text-[#6CC3D4]" aria-hidden="true" />
+                      <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#6CC3D4]">
+                        {t("workAtelier.codeDiffEyebrow")}
+                      </span>
                     </span>
-                  </div>
+                  </EditorialRuleReveal>
 
                   <EditorialHeadingReveal>
                     <h2 className="font-display text-2xl sm:text-3xl xl:text-[2.2rem] font-bold text-[#F3F5F6] tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
@@ -251,13 +257,15 @@ export const WorkCodeDiffsSection = () => {
 
               {/* END COLUMN (8 Cols): Live Before/After Code Stage (Desktop lg+) */}
               <div className="hidden lg:block lg:col-span-8 lg:border-s lg:border-white/[0.08] lg:ps-8 xl:ps-10 min-w-0">
-                <AnimatePresence mode="wait">
-                  <ProductionCodeDiffStage
-                    key={activeDiff.id}
-                    diff={activeDiff}
-                    direction={direction}
-                  />
-                </AnimatePresence>
+                <VisualStageReveal delay={0.08}>
+                  <AnimatePresence mode="wait">
+                    <ProductionCodeDiffStage
+                      key={activeDiff.id}
+                      diff={activeDiff}
+                      direction={direction}
+                    />
+                  </AnimatePresence>
+                </VisualStageReveal>
               </div>
             </div>
 
