@@ -262,3 +262,232 @@ body {
     animation: none;
   }
 }
+
+/* Frame-0 GPU-only Hero Per-Element Choreography (Zero opacity:0 LCP delay) */
+@keyframes hero-rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-name-first-ltr {
+  from {
+    transform: translate3d(-28px, -20px, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-name-second-ltr {
+  from {
+    transform: translate3d(28px, 20px, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-name-first-rtl {
+  from {
+    transform: translate3d(28px, -20px, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-name-second-rtl {
+  from {
+    transform: translate3d(-28px, 20px, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-portrait-rise {
+  from {
+    transform: translate3d(0, 72px, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-ring-expand {
+  from {
+    transform: scale(0.78) rotate(-18deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hero-studio-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  42% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-role-part-start-ltr {
+  from {
+    transform: translate3d(78px, 0, 0) scale(0.88);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-role-part-end-ltr {
+  from {
+    transform: translate3d(-78px, 0, 0) scale(0.88);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise-settle {
+  from {
+    transform: translate3d(0, 26px, 0) scale(0.95);
+    opacity: 0.2;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-seal-settle {
+  from {
+    transform: rotate(-50deg) scale(0.74);
+    opacity: 0.2;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-cta-sweep-once {
+  0% {
+    transform: translateX(-150%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(440%) skewX(-12deg);
+  }
+}
+
+@keyframes hero-cta-sweep-once-rtl {
+  0% {
+    transform: translateX(150%) skewX(12deg);
+  }
+  100% {
+    transform: translateX(-440%) skewX(12deg);
+  }
+}
+
+.hero-eyebrow-rule {
+  animation: hero-rule-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-name-first {
+  display: inline-block;
+  animation: hero-name-first-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-name-second {
+  display: inline-block;
+  animation: hero-name-second-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+
+[dir="rtl"] .hero-name-first {
+  animation-name: hero-name-first-rtl;
+}
+
+[dir="rtl"] .hero-name-second {
+  animation-name: hero-name-second-rtl;
+}
+
+.hero-portrait-rise {
+  animation: hero-portrait-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-ring-expand {
+  animation: hero-ring-expand 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-studio-ignite {
+  animation: hero-studio-ignite 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-role-part-start {
+  animation: hero-role-part-start-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.hero-role-part-end {
+  animation: hero-role-part-end-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+[dir="rtl"] .hero-role-part-start {
+  animation-name: hero-role-part-end-ltr;
+}
+
+[dir="rtl"] .hero-role-part-end {
+  animation-name: hero-role-part-start-ltr;
+}
+
+.hero-rise-stagger {
+  animation: hero-rise-settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) both;
+}
+
+.hero-seal-enter {
+  animation: hero-seal-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.hero-cta-sheen-auto {
+  animation: hero-cta-sweep-once 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+[dir="rtl"] .hero-cta-sheen-auto {
+  animation-name: hero-cta-sweep-once-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow-rule,
+  .hero-name-first,
+  .hero-name-second,
+  .hero-portrait-rise,
+  .hero-ring-expand,
+  .hero-studio-ignite,
+  .hero-role-part-start,
+  .hero-role-part-end,
+  .hero-rise-stagger,
+  .hero-seal-enter,
+  .hero-cta-sheen-auto {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-studio-ignite {
+    opacity: 0 !important;
+  }
+}

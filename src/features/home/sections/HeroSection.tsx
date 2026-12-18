@@ -143,19 +143,29 @@ export const HeroSection = () => {
             style={{ rotate: ringScrollRotate, scale: ringScrollScale }}
             className="absolute left-1/2 -translate-x-1/2 bottom-10 w-[560px] xl:w-[660px] 2xl:w-[860px] h-[560px] xl:h-[660px] 2xl:h-[860px]"
           >
-            <m.div
-              initial={prefersReducedMotion ? false : { scale: 0.94 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.05, ease: LUXURY_EASE }}
-              className="w-full h-full rounded-full border border-white/[0.045] flex items-center justify-center"
-            >
+            <div className="hero-ring-expand w-full h-full rounded-full border border-white/[0.045] flex items-center justify-center">
               <div className="w-[82%] h-[82%] rounded-full border border-dashed border-[#DDA15E]/[0.07] animate-[spin_56s_linear_infinite_reverse] motion-reduce:animate-none" />
-            </m.div>
+            </div>
           </m.div>
         </m.div>
 
         {/* Split Ambient Core Halos Behind Torso (Follows Hovered Side Independently) */}
         <div className="absolute inset-0 rtl:-scale-x-100">
+          {/* Initial Studio Key-Light Ignition Wave on Mount */}
+          <div
+            className="hero-studio-ignite absolute left-1/2 -translate-x-[62%] bottom-10 w-[440px] 2xl:w-[580px] h-[440px] 2xl:h-[580px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle closest-side at 50% 50%, rgba(42,111,125,0.42) 0%, transparent 100%)",
+            }}
+          />
+          <div
+            className="hero-studio-ignite absolute left-1/2 -translate-x-[38%] bottom-10 w-[440px] 2xl:w-[580px] h-[440px] 2xl:h-[580px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle closest-side at 50% 50%, rgba(221,161,94,0.38) 0%, transparent 100%)",
+            }}
+          />
           <div
             className={`absolute left-1/2 -translate-x-[68%] bottom-12 w-[420px] 2xl:w-[560px] h-[440px] 2xl:h-[580px] rounded-full transition-opacity duration-500 ease-out ${
               softwareLightOn ? "opacity-95" : "opacity-20"
@@ -243,54 +253,56 @@ export const HeroSection = () => {
             <m.div style={{ x: h1ParallaxX, y: h1ParallaxY }} className="space-y-1 sm:space-y-1.5">
               {/* Micro Architectural Eyebrow with Drawing Gold Hairlines */}
               <div className="relative hidden sm:inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-mono uppercase rtl:normal-case tracking-[0.26em] rtl:tracking-normal text-[#98A8B3]/80">
-                <m.span
-                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.7, delay: 0.12, ease: LUXURY_EASE }}
-                  className="w-8 h-px origin-right bg-gradient-to-r from-transparent to-[#DDA15E]/55"
+                <span
+                  className="hero-eyebrow-rule w-8 h-px origin-right bg-gradient-to-r from-transparent to-[#DDA15E]/55"
                   aria-hidden="true"
                 />
-                <span>{t("hero.specEyebrow")}</span>
-                <m.span
-                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.7, delay: 0.12, ease: LUXURY_EASE }}
-                  className="w-8 h-px origin-left bg-gradient-to-l from-transparent to-[#DDA15E]/55"
+                <span
+                  className="hero-rise-stagger"
+                  style={{ "--hero-delay": "0.04s" } as React.CSSProperties}
+                >
+                  {t("hero.specEyebrow")}
+                </span>
+                <span
+                  className="hero-eyebrow-rule w-8 h-px origin-left bg-gradient-to-l from-transparent to-[#DDA15E]/55"
                   aria-hidden="true"
                 />
               </div>
 
-              {/* Giant H1 paints immediately at opacity: 1 for optimal LCP (transform-only settle) */}
-              <m.h1
-                initial={prefersReducedMotion ? false : { y: 22, scale: 0.985 }}
-                animate={{ y: 0, scale: 1 }}
-                transition={{ duration: 0.78, ease: LUXURY_EASE }}
+              {/* Giant H1: Split-Word Convergence From Frame 0 at opacity: 1 (Zero LCP Penalty) */}
+              <h1
+                key={`hero-h1-${locale}`}
                 className="relative font-display font-bold text-white uppercase rtl:normal-case md:whitespace-nowrap tracking-[0.02em] rtl:tracking-normal leading-[0.95] rtl:leading-[1.06] text-[clamp(2.25rem,5.8vw,6.4rem)] rtl:text-[clamp(2.55rem,6.3vw,6.8rem)]"
               >
-                {locale === "ar" ? "إبراهيم داود" : "IBRAHIM DAWOOD"}
-              </m.h1>
+                <span className="hero-name-first">
+                  {locale === "ar" ? "إبراهيم" : "IBRAHIM"}
+                </span>{" "}
+                <span className="hero-name-second">
+                  {locale === "ar" ? "داود" : "DAWOOD"}
+                </span>
+              </h1>
 
-              {/* Mobile/Tablet Unified Role Subtitle (paints immediately at opacity: 1) */}
-              <m.p
-                initial={prefersReducedMotion ? false : { y: 12 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
-                className="relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
+              {/* Mobile/Tablet Unified Role Subtitle (Frame-0 rise, opacity: 1) */}
+              <p
+                key={`hero-role-mob-${locale}`}
+                className="hero-rise-stagger relative lg:hidden mt-1 font-display text-lg sm:text-2xl font-medium tracking-[0.14em] rtl:tracking-normal uppercase rtl:normal-case text-gray-300"
+                style={{ "--hero-delay": "0.12s" } as React.CSSProperties}
               >
                 <span>{t("hero.roleHeadline")} </span>
                 <span className="italic text-[#DDA15E] rtl:not-italic font-semibold">
                   {t("hero.roleHeadlineAccent")}
                 </span>
-              </m.p>
+              </p>
             </m.div>
           </m.div>
 
-          {/* Desktop Split Role Typography — Split-Curtain Scroll + Pointer Depth ABOVE Portrait */}
+          {/* Desktop Split Role Typography — Portrait-Parting Entrance + Split-Curtain Scroll + Hover Beams */}
           <m.div
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-30 hidden lg:block mt-1 2xl:mt-1.5 pointer-events-none"
           >
             <m.div
+              key={`hero-roles-desk-${locale}`}
               style={{ x: rolesParallaxX, y: rolesParallaxY }}
               className="grid grid-cols-12 items-center"
             >
@@ -298,40 +310,46 @@ export const HeroSection = () => {
                 style={{ x: startRoleScrollX }}
                 className="col-span-5 text-end pe-10 2xl:pe-14 rtl:pe-8 rtl:2xl:pe-12"
               >
-                <m.span
-                  initial={prefersReducedMotion ? false : { x: isRtl ? 20 : -20 }}
-                  animate={{ x: 0 }}
-                  transition={{ duration: 0.72, delay: 0.1, ease: LUXURY_EASE }}
+                <span
                   onPointerEnter={handleDesktopPointerEnter("software")}
                   onPointerLeave={handleDesktopPointerLeave}
-                  className={`pointer-events-auto cursor-pointer inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-light tracking-[0.22em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
+                  className={`hero-role-part-start pointer-events-auto cursor-pointer relative inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-light tracking-[0.22em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
                     softwareLightOn
                       ? "text-white drop-shadow-[0_0_28px_rgba(186,216,226,0.8)] scale-[1.03]"
                       : "text-gray-300/80 hover:text-white"
                   }`}
                 >
-                  {t("hero.roleHeadline")}
-                </m.span>
+                  <span>{t("hero.roleHeadline")}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`block h-[1.5px] mt-1 origin-center bg-gradient-to-r from-transparent via-[#98C1C9] to-transparent transition-transform duration-300 ${
+                      softwareLightOn ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </span>
               </m.div>
               <div className="col-span-2" aria-hidden="true" />
               <m.div
                 style={{ x: endRoleScrollX }}
                 className="col-span-5 text-start ps-10 2xl:ps-14 rtl:ps-8 rtl:2xl:ps-12"
               >
-                <m.span
-                  initial={prefersReducedMotion ? false : { x: isRtl ? -20 : 20 }}
-                  animate={{ x: 0 }}
-                  transition={{ duration: 0.72, delay: 0.1, ease: LUXURY_EASE }}
+                <span
                   onPointerEnter={handleDesktopPointerEnter("engineer")}
                   onPointerLeave={handleDesktopPointerLeave}
-                  className={`pointer-events-auto cursor-pointer inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-semibold italic rtl:not-italic tracking-[0.18em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
+                  className={`hero-role-part-end pointer-events-auto cursor-pointer relative inline-block px-3 py-1 font-display text-2xl xl:text-4xl 2xl:text-[2.65rem] rtl:text-2xl rtl:xl:text-[2.65rem] rtl:2xl:text-[3rem] font-semibold italic rtl:not-italic tracking-[0.18em] rtl:tracking-normal uppercase rtl:normal-case transition-all duration-500 ease-out ${
                     engineerLightOn
                       ? "text-[#E9B97E] drop-shadow-[0_0_32px_rgba(221,161,94,0.88)] scale-[1.03]"
                       : "text-[#DDA15E]/85 hover:text-[#E9B97E]"
                   }`}
                 >
-                  {t("hero.roleHeadlineAccent")}
-                </m.span>
+                  <span>{t("hero.roleHeadlineAccent")}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`block h-[1.5px] mt-1 origin-center bg-gradient-to-r from-transparent via-[#DDA15E] to-transparent transition-transform duration-300 ${
+                      engineerLightOn ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </span>
               </m.div>
             </m.div>
           </m.div>
@@ -339,14 +357,12 @@ export const HeroSection = () => {
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
         <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-4 sm:gap-6 lg:gap-4">
-          {/* Start Column: Availability, Value Pitch, Primary Gold CTA, Borderless Venture Links (Transform-only LCP-safe arrival) */}
-          <m.div
-            initial={prefersReducedMotion ? false : { y: 16 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
-            className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs font-medium backdrop-blur-md">
+          {/* Start Column: Frame-0 Staggered Editorial Pitch (Badge -> Tagline -> CTAs -> Ventures) */}
+          <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start">
+            <div
+              className="hero-rise-stagger inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs font-medium backdrop-blur-md"
+              style={{ "--hero-delay": "0.08s" } as React.CSSProperties}
+            >
               <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
@@ -354,12 +370,18 @@ export const HeroSection = () => {
               <span>{t("hero.statusBadge")}</span>
             </div>
 
-            <p className="text-[13.5px] sm:text-base 2xl:text-lg text-gray-200 font-light leading-relaxed max-w-md 2xl:max-w-lg mx-auto md:mx-0">
+            <p
+              className="hero-rise-stagger text-[13.5px] sm:text-base 2xl:text-lg text-gray-200 font-light leading-relaxed max-w-md 2xl:max-w-lg mx-auto md:mx-0"
+              style={{ "--hero-delay": "0.18s" } as React.CSSProperties}
+            >
               {t("hero.tagline")}
             </p>
 
-            {/* Primary Solid Champagne Gold CTA (Specular Sheen Sweep + Sole Solid Gold Element Above the Fold) + Secondary Ghost Pill */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-0.5">
+            {/* Primary Solid Champagne Gold CTA (Auto Sheen + Hover Sheen) + Secondary Ghost Pill */}
+            <div
+              className="hero-rise-stagger flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-0.5"
+              style={{ "--hero-delay": "0.26s" } as React.CSSProperties}
+            >
               <m.div
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.025 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.975 }}
@@ -369,6 +391,10 @@ export const HeroSection = () => {
                   href="/contact"
                   className="relative overflow-hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 2xl:px-6 py-2.5 2xl:py-3 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-bold text-xs sm:text-sm 2xl:text-base transition-colors shadow-lg shadow-[#DDA15E]/25 group"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="hero-cta-sheen-auto pointer-events-none absolute inset-y-0 -start-10 w-10 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                  />
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent translate-x-[-140%] group-hover:translate-x-[420%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-420%] transition-transform duration-700 ease-out"
@@ -387,14 +413,20 @@ export const HeroSection = () => {
               </a>
             </div>
 
-            {/* Clean Borderless Inline Venture Trail (Eliminates Duplicate Pill Clutter) */}
+            {/* Clean Borderless Inline Venture Trail (Staggered Reveal) */}
             <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 font-mono text-[11px] 2xl:text-xs text-[#98A8B3]">
-              <span>{t("hero.flagshipPrefix")}</span>
+              <span
+                className="hero-rise-stagger"
+                style={{ "--hero-delay": "0.34s" } as React.CSSProperties}
+              >
+                {t("hero.flagshipPrefix")}
+              </span>
               {flagshipVentures.map((venture, idx) => (
                 <React.Fragment key={venture.href}>
                   <Link
                     href={venture.href}
-                    className="inline-flex items-center min-h-[44px] lg:min-h-0 px-1.5 lg:px-0 py-1.5 lg:py-0 text-gray-200 hover:text-[#DDA15E] font-medium underline-offset-4 hover:underline transition-colors"
+                    style={{ "--hero-delay": `${0.4 + idx * 0.08}s` } as React.CSSProperties}
+                    className="hero-rise-stagger inline-flex items-center min-h-[44px] lg:min-h-0 px-1.5 lg:px-0 py-1.5 lg:py-0 text-gray-200 hover:text-[#DDA15E] font-medium underline-offset-4 hover:underline transition-colors"
                   >
                     {venture.name}
                   </Link>
@@ -406,7 +438,7 @@ export const HeroSection = () => {
                 </React.Fragment>
               ))}
             </div>
-          </m.div>
+          </div>
 
           {/* Center Column (z-20): Commanding Cutout Portrait Overlapping H1 (z-10) */}
           <m.div
@@ -439,12 +471,7 @@ export const HeroSection = () => {
               style={{ x: portraitParallaxX, y: portraitParallaxY }}
               className="relative pointer-events-none origin-bottom w-[290px] sm:w-[340px] md:w-[360px] lg:w-[min(420px,34vw)] xl:w-[min(500px,35vw)] 2xl:w-[min(620px,36vw)] h-[340px] sm:h-[400px] md:h-[400px] lg:h-[min(580px,62svh)] xl:h-[min(640px,65svh)] 2xl:h-[min(840px,68svh)] [@media(max-height:759px)]:lg:h-[54svh]"
             >
-              <m.div
-                initial={prefersReducedMotion ? false : { y: 24, scale: 1.035 }}
-                animate={{ y: 0, scale: 1 }}
-                transition={{ duration: 0.92, ease: LUXURY_EASE }}
-                className="relative w-full h-full origin-bottom flex items-end justify-center"
-              >
+              <div className="hero-portrait-rise relative w-full h-full origin-bottom flex items-end justify-center">
               {/* Tight Silhouette Hover Zone (Desktop fine pointer only; prevents stealing touch taps) */}
               <div
                 aria-hidden="true"
@@ -568,23 +595,18 @@ export const HeroSection = () => {
                   }}
                 />
               </div>
-              </m.div>
+              </div>
             </m.div>
           </m.div>
 
-          {/* End Column: Architectural ID Seal, Editorial Quote & Crisp 1-Line KPI Strip */}
-          <m.div
-            initial={prefersReducedMotion ? false : { y: 16 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.65, delay: 0.14, ease: LUXURY_EASE }}
-            className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-end"
-          >
-            {/* Architectural Circular Seal (LTR-Locked SVG textPath + Interactive Scale) */}
+          {/* End Column: Frame-0 Staggered ID Seal, Quote & KPI Metric Wave */}
+          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-end">
+            {/* Architectural Circular Seal (Frame-0 Scale/Spin Entrance + Hover Pop) */}
             <m.div
               dir="ltr"
               whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="hidden lg:inline-flex items-center justify-center relative w-[86px] h-[86px] 2xl:w-[96px] 2xl:h-[96px] ms-auto cursor-default"
+              className="hero-seal-enter hidden lg:inline-flex items-center justify-center relative w-[86px] h-[86px] 2xl:w-[96px] 2xl:h-[96px] ms-auto cursor-default"
             >
               <span
                 aria-hidden="true"
@@ -623,7 +645,10 @@ export const HeroSection = () => {
             </m.div>
 
             <div className="space-y-1.5 max-w-sm 2xl:max-w-md mx-auto md:mx-0 md:ms-auto">
-              <p className="text-[13.5px] sm:text-base 2xl:text-lg text-gray-200 font-light leading-relaxed">
+              <p
+                className="hero-rise-stagger text-[13.5px] sm:text-base 2xl:text-lg text-gray-200 font-light leading-relaxed"
+                style={{ "--hero-delay": "0.22s" } as React.CSSProperties}
+              >
                 <span className="text-[#DDA15E] font-display text-lg me-1">
                   {locale === "ar" ? "«" : "“"}
                 </span>
@@ -632,15 +657,22 @@ export const HeroSection = () => {
                   <span className="text-[#DDA15E] font-display text-lg ms-1">»</span>
                 )}
               </p>
-              <p className="font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs uppercase tracking-[0.16em] rtl:tracking-normal text-[#98A8B3]">
+              <p
+                className="hero-rise-stagger font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs uppercase tracking-[0.16em] rtl:tracking-normal text-[#98A8B3]"
+                style={{ "--hero-delay": "0.3s" } as React.CSSProperties}
+              >
                 {t("hero.location")}
               </p>
             </div>
 
-            {/* Clean Single-Line Engineering Proof Metrics (Zero Mobile Collision) */}
+            {/* Clean Single-Line Engineering Proof Metrics (Wave Stagger) */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3.5 border-t border-white/[0.08] max-w-[350px] 2xl:max-w-[400px] mx-auto md:mx-0 md:ms-auto text-center md:text-end">
-              {heroKpis.map((kpi) => (
-                <div key={kpi.label} className="space-y-0.5 min-w-0">
+              {heroKpis.map((kpi, idx) => (
+                <div
+                  key={kpi.label}
+                  className="hero-rise-stagger space-y-0.5 min-w-0"
+                  style={{ "--hero-delay": `${0.36 + idx * 0.09}s` } as React.CSSProperties}
+                >
                   <div
                     dir="ltr"
                     className="font-mono text-sm sm:text-base 2xl:text-lg font-bold text-[#DDA15E] tabular-nums"
@@ -653,7 +685,7 @@ export const HeroSection = () => {
                 </div>
               ))}
             </div>
-          </m.div>
+          </div>
         </div>
       </div>
     </section>

@@ -169,8 +169,9 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(experience, /useReducedMotion/);
   });
 
-  it("equips HeroSection with zero-rerender 3D parallax, split-curtain scroll, and LCP-safe arrival", () => {
+  it("equips HeroSection with frame-0 per-element choreography, zero-rerender 3D parallax, split-curtain scroll, and LCP-safe arrival", () => {
     const hero = readSrc("src/features/home/sections/HeroSection.tsx");
+    const css = readSrc("src/app/globals.css");
 
     assert.doesNotMatch(hero, /initial=\{\{\s*opacity:\s*0/);
     assert.match(hero, /useMotionValue/);
@@ -182,5 +183,23 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(hero, /e\.pointerType === "touch"/);
     assert.match(hero, /useReducedMotion/);
     assert.match(hero, /LUXURY_EASE/);
+
+    for (const cls of [
+      "hero-eyebrow-rule",
+      "hero-name-first",
+      "hero-name-second",
+      "hero-portrait-rise",
+      "hero-ring-expand",
+      "hero-studio-ignite",
+      "hero-role-part-start",
+      "hero-role-part-end",
+      "hero-rise-stagger",
+      "hero-seal-enter",
+      "hero-cta-sheen-auto",
+    ]) {
+      assert.match(hero, new RegExp(cls));
+      assert.match(css, new RegExp(`\\.${cls}`));
+    }
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*hero-portrait-rise/);
   });
 });
