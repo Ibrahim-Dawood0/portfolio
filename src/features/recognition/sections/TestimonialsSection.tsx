@@ -40,12 +40,12 @@ export const TestimonialsSection = () => {
   return (
     <section
       id="testimonials"
-      className="py-14 sm:py-20 md:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+      className="section-spacing shell-container border-b border-white/[0.06]"
     >
       {/* Header Row */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
         <div className="max-w-3xl space-y-2.5 sm:space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
             <span className="text-[#94A3B8] font-mono font-bold">{"// 04"}</span>
             <span className="text-white/20">|</span>
             <span>{t("testimonials.badge")}</span>
@@ -66,7 +66,7 @@ export const TestimonialsSection = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous recommendation"
-            className="p-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors cursor-pointer"
+            className="p-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
           </button>
@@ -77,7 +77,7 @@ export const TestimonialsSection = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next recommendation"
-            className="p-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors cursor-pointer"
+            className="p-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4 rtl:rotate-180" />
           </button>
@@ -99,15 +99,15 @@ export const TestimonialsSection = () => {
                 onClick={() => setActiveIndex(idx)}
                 className={`w-full text-start p-4 rounded-2xl border transition-all duration-300 flex items-center gap-3.5 cursor-pointer ${
                   isSelected
-                    ? "bg-[#15171E] border-[#E58A2B] shadow-xl shadow-[#E58A2B]/10"
-                    : "bg-[#15171E]/45 border-white/10 hover:border-white/25"
+                    ? "bg-[#10171D] border-[#DDA15E] shadow-xl shadow-[#DDA15E]/10"
+                    : "bg-[#10171D]/45 border-white/10 hover:border-white/25"
                 }`}
               >
                 <div
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-colors ${
                     isSelected
-                      ? "bg-[#E58A2B] text-black"
-                      : "bg-[#0B0C0E] border border-white/10 text-[#E58A2B]"
+                      ? "bg-[#DDA15E] text-black"
+                      : "bg-[#090D10] border border-white/10 text-[#DDA15E]"
                   }`}
                 >
                   {rec.avatarInitials || "LI"}
@@ -144,14 +144,14 @@ export const TestimonialsSection = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.24 }}
-              className="rounded-3xl bg-[#15171E] border border-white/10 p-6 sm:p-10 shadow-2xl space-y-6"
+              className="rounded-3xl bg-[#10171D] border border-white/10 p-6 sm:p-10 shadow-2xl space-y-6"
             >
               {/* Quote Header Meta */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="font-display text-5xl leading-none text-[#E58A2B] select-none"
+                    className="font-display text-5xl leading-none text-[#DDA15E] select-none"
                   >
                     “
                   </span>
@@ -159,7 +159,7 @@ export const TestimonialsSection = () => {
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                       {current.name}
                     </h3>
-                    <p className="font-mono text-xs text-[#E58A2B]">
+                    <p className="font-mono text-xs text-[#DDA15E]">
                       {itemCopy.relationship}
                     </p>
                   </div>
@@ -195,9 +195,9 @@ export const TestimonialsSection = () => {
                     {itemCopy.highlights.map((hl) => (
                       <span
                         key={hl}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0C0E] border border-white/10 font-mono text-xs text-gray-200"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10] border border-white/10 font-mono text-xs text-gray-200"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#E58A2B] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#DDA15E] shrink-0" />
                         <span>{hl}</span>
                       </span>
                     ))}

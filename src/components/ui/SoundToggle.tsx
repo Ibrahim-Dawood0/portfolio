@@ -41,11 +41,11 @@ export const SoundToggle = () => {
     <button
       onClick={toggleSound}
       aria-label="Toggle Sound Effects"
-      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-[#E58A2B]/50 text-xs font-mono text-gray-300 hover:text-white transition-colors"
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono text-gray-300 hover:text-white transition-colors"
     >
       {soundEnabled ? (
         <>
-          <Volume2 className="w-3.5 h-3.5 text-[#E58A2B] animate-pulse" />
+          <Volume2 className="w-3.5 h-3.5 text-[#DDA15E] animate-pulse" />
           <span className="hidden sm:inline text-[11px]">Sound: ON</span>
         </>
       ) : (

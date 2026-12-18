@@ -209,7 +209,7 @@ export const ParticlePortraitCanvas = ({ imageSrc }: { imageSrc: string }) => {
         if (finalAlpha > 0.01) {
           // Color rendering: Warm Gold/Amber for highlights, Soft Ice Blue-White for midtones
           if (dot.brightness > 0.55 || dist < maxDist) {
-            ctx.fillStyle = `rgba(229, 138, 43, ${finalAlpha})`;
+            ctx.fillStyle = `rgba(221, 161, 94, ${finalAlpha})`;
           } else {
             ctx.fillStyle = `rgba(235, 238, 245, ${finalAlpha * 0.85})`;
           }
@@ -254,7 +254,7 @@ export const ParticlePortraitCanvas = ({ imageSrc }: { imageSrc: string }) => {
         className="w-full h-full object-contain cursor-pointer transition-transform duration-300"
       />
       {/* Ambient background glow */}
-      <div className="absolute inset-0 bg-radial from-[#E58A2B]/10 via-transparent to-transparent pointer-events-none blur-2xl z-[-1]" />
+      <div className="absolute inset-0 bg-radial from-[#DDA15E]/10 via-transparent to-transparent pointer-events-none blur-2xl z-[-1]" />
     </div>
   );
 };

@@ -63,7 +63,7 @@ export const ProjectsSection = () => {
     >
       {/* Work Page Header */}
       <div className="space-y-4 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
           <span>{t("projects.badge")}</span>
         </div>
 
@@ -90,8 +90,8 @@ export const ProjectsSection = () => {
                   onClick={() => setSelectedCategory(cat.key)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all duration-300 cursor-pointer ${
                     selectedCategory === cat.key
-                      ? "bg-[#E58A2B] text-black shadow-lg shadow-[#E58A2B]/20 font-bold"
-                      : "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:border-[#E58A2B]/40"
+                      ? "bg-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/20 font-bold"
+                      : "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:border-[#DDA15E]/40"
                   }`}
                 >
                   {cat.label} <span className="opacity-75 text-[10px]">({count})</span>
@@ -108,7 +108,7 @@ export const ProjectsSection = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search stack, tech, or title..."
-                className="w-full ps-10 pe-8 py-2 rounded-full bg-[#15171E] border border-white/10 focus:border-[#E58A2B] text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
+                className="w-full ps-10 pe-8 py-2 rounded-full bg-[#10171D] border border-white/10 focus:border-[#DDA15E] text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
               />
               {searchQuery && (
                 <button
@@ -122,14 +122,14 @@ export const ProjectsSection = () => {
               )}
             </div>
 
-            <div className="flex items-center p-1 rounded-full bg-[#15171E] border border-white/10 shrink-0">
+            <div className="flex items-center p-1 rounded-full bg-[#10171D] border border-white/10 shrink-0">
               <button
                 type="button"
                 onClick={() => setViewMode("editorial")}
                 aria-label="Editorial Showcase View"
                 className={`p-2 rounded-full transition-colors cursor-pointer ${
                   viewMode === "editorial"
-                    ? "bg-[#E58A2B] text-black"
+                    ? "bg-[#DDA15E] text-black"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -141,7 +141,7 @@ export const ProjectsSection = () => {
                 aria-label="Compact Index View"
                 className={`p-2 rounded-full transition-colors cursor-pointer ${
                   viewMode === "index"
-                    ? "bg-[#E58A2B] text-black"
+                    ? "bg-[#DDA15E] text-black"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -154,8 +154,8 @@ export const ProjectsSection = () => {
 
       {/* Empty Search Fallback */}
       {filteredProjects.length === 0 && (
-        <div className="py-20 text-center space-y-3 bg-[#15171E] rounded-2xl border border-white/10">
-          <Code className="w-12 h-12 text-[#E58A2B] mx-auto opacity-80" />
+        <div className="py-20 text-center space-y-3 bg-[#10171D] rounded-2xl border border-white/10">
+          <Code className="w-12 h-12 text-[#DDA15E] mx-auto opacity-80" />
           <h3 className="font-display text-xl font-bold text-white">No projects found</h3>
           <p className="text-gray-400 text-sm font-mono">
             No case studies match &quot;{searchQuery}&quot;. Try resetting your filter.
@@ -166,7 +166,7 @@ export const ProjectsSection = () => {
               setSearchQuery("");
               setSelectedCategory("All");
             }}
-            className="mt-2 px-5 py-2 rounded-full bg-white/10 hover:bg-[#E58A2B] hover:text-black font-mono text-xs text-gray-300 font-bold transition-colors cursor-pointer"
+            className="mt-2 px-5 py-2 rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-black font-mono text-xs text-gray-300 font-bold transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
@@ -199,18 +199,18 @@ export const ProjectsSection = () => {
               className="group py-5 px-2 sm:px-4 hover:bg-white/[0.02] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div className="flex items-start sm:items-center gap-5">
-                <span className="font-display text-2xl font-bold text-[#E58A2B] shrink-0 tabular-nums">
+                <span className="font-display text-2xl font-bold text-[#DDA15E] shrink-0 tabular-nums">
                   0{idx + 1}
                 </span>
 
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/project/${project.id}`}>
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-[#DDA15E] transition-colors">
                         {project.name}
                       </h3>
                     </Link>
-                    <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-[#E58A2B]">
+                    <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-[#DDA15E]">
                       {project.category}
                     </span>
                   </div>
@@ -224,9 +224,9 @@ export const ProjectsSection = () => {
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/50 text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <Eye className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>Specs</span>
                 </button>
 
@@ -235,10 +235,10 @@ export const ProjectsSection = () => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-white/10 hover:border-[#E58A2B] text-xs font-mono text-gray-300 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-white/10 hover:border-[#DDA15E] text-xs font-mono text-gray-300 hover:text-white transition-colors"
                   >
                     <span>Live</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#E58A2B]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#DDA15E]" />
                   </a>
                 )}
 
@@ -247,14 +247,14 @@ export const ProjectsSection = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Repo"
-                  className="p-2 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors"
+                  className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
                 </a>
 
                 <Link
                   href={`/project/${project.id}`}
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black text-xs font-mono font-bold transition-colors"
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black text-xs font-mono font-bold transition-colors"
                 >
                   <span>{t("projects.exploreCaseStudy")}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

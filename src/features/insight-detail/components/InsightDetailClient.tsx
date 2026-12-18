@@ -28,27 +28,27 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
         <div className="flex items-center justify-between">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] font-mono text-xs font-semibold transition-all group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] font-mono text-xs font-semibold transition-all group"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#E58A2B] rtl:rotate-180" />
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#DDA15E] rtl:rotate-180" />
             <span>{t("insightDetail.backToAll")}</span>
           </Link>
 
-          <span className="px-3.5 py-1 rounded-full bg-[#E58A2B]/15 text-[#E58A2B] font-mono text-xs font-bold uppercase tracking-wider">
+          <span className="px-3.5 py-1 rounded-full bg-[#DDA15E]/15 text-[#DDA15E] font-mono text-xs font-bold uppercase tracking-wider">
             {article.category}
           </span>
         </div>
 
         {/* Article Container */}
-        <article className="p-8 sm:p-12 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-8">
+        <article className="p-8 sm:p-12 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-8">
           {/* Header Banner */}
           <div className="space-y-4 border-b border-white/10 pb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-gray-400">
-              <span className="text-[#E58A2B] font-bold">Ibrahim Nasser</span>
+              <span className="text-[#DDA15E] font-bold">Ibrahim Nasser</span>
               <span>•</span>
               <span>{article.date}</span>
               <span>•</span>
-              <div className="flex items-center gap-1 text-[#E58A2B]">
+              <div className="flex items-center gap-1 text-[#DDA15E]">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{article.readTime}</span>
               </div>
@@ -114,7 +114,7 @@ class GetUserProfileUseCase {
           {/* Author Meta Footer */}
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#E58A2B] text-black font-bold flex items-center justify-center font-display text-base">
+              <div className="w-10 h-10 rounded-full bg-[#DDA15E] text-black font-bold flex items-center justify-center font-display text-base">
                 IN
               </div>
               <div>
@@ -125,7 +125,7 @@ class GetUserProfileUseCase {
 
             <Link
               href="/blog"
-              className="text-xs font-mono font-bold text-[#E58A2B] hover:underline"
+              className="text-xs font-mono font-bold text-[#DDA15E] hover:underline"
             >
               {t("insightDetail.moreArticles")}
             </Link>

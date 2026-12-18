@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { certifications, CertificateModel } from "@/data/portfolioData";
 import {
@@ -8,69 +8,30 @@ import {
   Eye,
   X,
   CheckCircle2,
-  Sparkles,
   Search,
-  Smartphone,
-  Server,
-  Palette,
-  Wrench,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
-import { TiltCard } from "@/components/ui/TiltCard";
 import Image from "next/image";
 import { useTranslation } from "@/context/LanguageContext";
 
-// Swiper imports
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-
-interface CategoryGroup {
-  name: string;
-  categoryKey: 'Mobile' | 'Backend' | 'UI/UX' | 'Tools & Core';
-  icon: React.ElementType;
-  description: string;
-}
+const INITIAL_ALL_LIMIT = 6;
 
 export const CertificatesSection = () => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAllInAllTab, setShowAllInAllTab] = useState<boolean>(false);
   const [activeCert, setActiveCert] = useState<CertificateModel | null>(null);
 
-  const categoryGroups: CategoryGroup[] = [
-    {
-      name: t("certificates.mobileCategory"),
-      categoryKey: "Mobile",
-      icon: Smartphone,
-      description: t("certificates.mobileCategoryDesc"),
-    },
-    {
-      name: t("certificates.backendCategory"),
-      categoryKey: "Backend",
-      icon: Server,
-      description: t("certificates.backendCategoryDesc"),
-    },
-    {
-      name: t("certificates.uiuxCategory"),
-      categoryKey: "UI/UX",
-      icon: Palette,
-      description: t("certificates.uiuxCategoryDesc"),
-    },
-    {
-      name: t("certificates.toolsCategory"),
-      categoryKey: "Tools & Core",
-      icon: Wrench,
-      description: t("certificates.toolsCategoryDesc"),
-    },
-  ];
-
-  const getCategoryCount = (categoryKey: string) => {
-    if (categoryKey === "All") return certifications.length;
-    return certifications.filter((c) => c.category === categoryKey).length;
-  };
+  useEffect(() => {
+    if (!activeCert) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveCert(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeCert]);
 
   const categories = [
     { key: "All", label: t("certificates.all") },
@@ -80,39 +41,95 @@ export const CertificatesSection = () => {
     { key: "Tools & Core", label: t("certificates.core") },
   ];
 
+  const getCategoryCount = (categoryKey: string) => {
+    if (categoryKey === "All") return certifications.length;
+    return certifications.filter((c) => c.category === categoryKey).length;
+  };
+
+  const getCategoryDisplayLabel = (categoryKey: CertificateModel["category"]) => {
+    switch (categoryKey) {
+      case "Mobile":
+        return t("certificates.mobile");
+      case "Backend":
+        return t("certificates.backend");
+      case "UI/UX":
+        return t("certificates.uiux");
+      case "Tools & Core":
+        return t("certificates.core");
+    }
+  };
+
+  const filteredCerts = useMemo(() => {
+    const query = searchQuery.toLowerCase().trim();
+    return certifications.filter((cert) => {
+      const matchesCategory =
+        selectedCategory === "All" || cert.category === selectedCategory;
+      const matchesSearch =
+        !query ||
+        cert.title.toLowerCase().includes(query) ||
+        cert.issuer.toLowerCase().includes(query) ||
+        cert.skillsAcquired.some((s) => s.toLowerCase().includes(query));
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const isFilteredView =
+    selectedCategory !== "All" || searchQuery.trim().length > 0;
+  const visibleCerts =
+    isFilteredView || showAllInAllTab
+      ? filteredCerts
+      : filteredCerts.slice(0, INITIAL_ALL_LIMIT);
+
+  const subtitleText = t("certificates.subtitle").replace(
+    "{count}",
+    String(certifications.length)
+  );
+
   return (
-    <section id="certificates" className="py-24 md:py-32 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06] space-y-20">
-      {/* Header */}
-      <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-          <span>{t("certificates.badge")}</span>
+    <section
+      id="certificates"
+      className="py-20 md:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06] space-y-12"
+    >
+      {/* Editorial Header + Controls */}
+      <div className="space-y-5">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.18em]">
+          <span>
+            {certifications.length} · {t("certificates.badge")}
+          </span>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.02]">
-          {t("certificates.title")} <br className="hidden sm:block" />
-          <span className="text-gray-400 font-normal hover:text-[#E58A2B] transition-colors">
-            {t("certificates.subtitle")}
+        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.22]">
+          {t("certificates.title")}{" "}
+          <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
+            {t("certificates.titleAccent")}
           </span>
         </h2>
 
-        <p className="max-w-2xl text-gray-300 text-base sm:text-lg font-light leading-relaxed">
-          A verified collection of 25 accredited certificates organized into interactive Swiper carousel sliders for each domain category.
+        <p className="max-w-3xl text-gray-300 text-base font-light leading-relaxed">
+          {subtitleText}
         </p>
 
-        {/* Filter Controls & Search */}
-        <div className="pt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-t border-white/10">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Category Filter Tabs & RTL-Safe Search Input */}
+        <div className="pt-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 border-t border-white/10">
+          <div
+            role="tablist"
+            aria-label={t("certificates.badge")}
+            className="flex flex-wrap items-center gap-2"
+          >
             {categories.map((cat) => {
               const count = getCategoryCount(cat.key);
+              const isActive = selectedCategory === cat.key;
               return (
                 <button
                   key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all duration-300 ${
-                    selectedCategory === cat.key
-                      ? "bg-[#E58A2B] text-black shadow-lg shadow-[#E58A2B]/20 font-bold"
-                      : "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:border-[#E58A2B]/40"
+                  className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#DDA15E] text-black font-bold"
+                      : "bg-[#10171D] border border-white/10 text-gray-300 hover:border-[#DDA15E]/40 hover:text-white"
                   }`}
                 >
                   {cat.label} <span className="opacity-75 text-[10px]">({count})</span>
@@ -121,20 +138,22 @@ export const CertificatesSection = () => {
             })}
           </div>
 
-          {/* Search Input */}
-          <div className="relative md:w-72">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 rtl:left-auto rtl:right-3.5" />
+          <div className="relative lg:w-72">
+            <Search className="w-4 h-4 text-gray-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("certificates.searchPlaceholder")}
-              className="w-full pl-10 pr-4 rtl:pl-4 rtl:pr-10 py-2 rounded-full bg-[#15171E] border border-white/10 focus:border-[#E58A2B] text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
+              aria-label={t("certificates.searchPlaceholder")}
+              className="w-full ps-10 pe-9 py-2.5 rounded-full bg-[#10171D] border border-white/10 focus:border-[#DDA15E] text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
             />
             {searchQuery && (
               <button
+                type="button"
+                aria-label={t("certificates.resetFilters")}
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-white"
+                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -143,197 +162,163 @@ export const CertificatesSection = () => {
         </div>
       </div>
 
-      {/* Categorized Swiper Clusters */}
-      <div className="space-y-24">
-        {categoryGroups.map((group) => {
-          // Filter certs for this category
-          const groupCerts = certifications.filter((cert) => {
-            const matchesCategory =
-              selectedCategory === "All" || cert.category === group.categoryKey;
-            const matchesGroup = cert.category === group.categoryKey;
+      {/* Filtered Credentials Grid */}
+      {visibleCerts.length === 0 ? (
+        <div className="p-12 rounded-3xl bg-[#10171D] border border-white/10 text-center space-y-4">
+          <p className="text-gray-300 text-sm font-mono">{t("certificates.noResults")}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCategory("All");
+              setSearchQuery("");
+            }}
+            className="px-5 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs font-bold transition-colors cursor-pointer"
+          >
+            {t("certificates.resetFilters")}
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleCerts.map((cert) => (
+              <button
+                key={cert.id}
+                type="button"
+                onClick={() => setActiveCert(cert)}
+                className="group text-start rounded-3xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 overflow-hidden transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 shadow-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#DDA15E]"
+              >
+                <div className="w-full">
+                  {/* Certificate Media Preview */}
+                  <div className="relative aspect-[16/10] w-full bg-[#090D10] overflow-hidden">
+                    <Image
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#10171D] via-transparent to-transparent opacity-85" />
 
-            const query = searchQuery.toLowerCase().trim();
-            const matchesSearch =
-              !query ||
-              cert.title.toLowerCase().includes(query) ||
-              cert.issuer.toLowerCase().includes(query) ||
-              cert.skillsAcquired.some((s) => s.toLowerCase().includes(query));
+                    {/* Top Badges */}
+                    <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+                      <span className="px-2.5 py-1 rounded-full bg-black/75 border border-white/10 text-[#DDA15E] font-mono text-[10px] font-bold backdrop-blur-md truncate">
+                        {getCategoryDisplayLabel(cert.category)}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-black/75 border border-white/10 text-[#DDA15E] font-mono text-[10px] font-bold backdrop-blur-md inline-flex items-center gap-1 shrink-0">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>{t("certificates.verified")}</span>
+                      </span>
+                    </div>
 
-            return matchesCategory && matchesGroup && matchesSearch;
-          });
-
-          if (groupCerts.length === 0) return null;
-
-          const Icon = group.icon;
-          const prevBtnId = `swiper-prev-${group.categoryKey.replace(/[^a-z0-9]/gi, '')}`;
-          const nextBtnId = `swiper-next-${group.categoryKey.replace(/[^a-z0-9]/gi, '')}`;
-
-          return (
-            <div key={group.categoryKey} className="space-y-8">
-              {/* Category Group Header & Navigation Controls */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#15171E] border border-white/10 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="p-3.5 rounded-2xl bg-[#E58A2B]/10 text-[#E58A2B]">
-                    <Icon className="w-6 h-6" />
+                    {/* Hover Lens */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#DDA15E] text-black font-mono text-xs font-bold shadow-2xl">
+                        <Eye className="w-4 h-4" />
+                        <span>{t("certificates.inspectCredential")}</span>
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                      {group.name}
-                    </h2>
-                    <p className="text-xs font-mono text-gray-400 mt-1">
-                      {group.description}
-                    </p>
+
+                  {/* Certificate Details */}
+                  <div className="p-6 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#DDA15E]">
+                      <span className="font-bold inline-flex items-center gap-1.5 truncate">
+                        <Award className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{cert.issuer}</span>
+                      </span>
+                      <span className="text-gray-400 shrink-0">{cert.date}</span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-white group-hover:text-[#DDA15E] transition-colors leading-snug line-clamp-2">
+                      {cert.title}
+                    </h3>
+
+                    {cert.credentialId && (
+                      <p className="text-[11px] text-gray-400 font-mono truncate">
+                        {t("certificates.idPrefix")}{" "}
+                        <span className="text-gray-300">{cert.credentialId}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 self-start md:self-auto">
-                  <span className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#E58A2B] font-mono text-xs font-bold mr-2">
-                    {groupCerts.length} Badges
-                  </span>
-
-                  {/* Custom Swiper Controls */}
-                  <button
-                    id={prevBtnId}
-                    aria-label="Previous Slide"
-                    className="p-3 rounded-full bg-white/5 border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-
-                  <button
-                    id={nextBtnId}
-                    aria-label="Next Slide"
-                    className="p-3 rounded-full bg-white/5 border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-colors"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
+                {/* Skill Tags Footer */}
+                <div className="w-full px-6 pb-6 pt-0">
+                  <div className="flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
+                    {cert.skillsAcquired.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-gray-300 bg-white/[0.03]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </button>
+            ))}
+          </div>
 
-              {/* Swiper Slider for Category */}
-              <div className="relative">
-                <Swiper
-                  modules={[Navigation, Autoplay]}
-                  spaceBetween={24}
-                  slidesPerView={1.1}
-                  breakpoints={{
-                    640: { slidesPerView: 2.1 },
-                    1024: { slidesPerView: 3 },
-                  }}
-                  navigation={{
-                    prevEl: `#${prevBtnId}`,
-                    nextEl: `#${nextBtnId}`,
-                  }}
-                  autoplay={{
-                    delay: 4500,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true,
-                  }}
-                  className="pb-4"
-                >
-                  {groupCerts.map((cert) => (
-                    <SwiperSlide key={cert.id} className="h-auto">
-                      <TiltCard className="h-full">
-                        <div
-                          onClick={() => setActiveCert(cert)}
-                          className="group cursor-pointer rounded-3xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 overflow-hidden transition-all duration-500 flex flex-col justify-between h-full hover:-translate-y-1.5 shadow-2xl space-y-4 min-h-[420px]"
-                        >
-                          <div>
-                            {/* Card Media Header */}
-                            <div className="relative aspect-[16/10] w-full bg-[#0B0C10] overflow-hidden">
-                              <Image
-                                src={cert.imageUrl}
-                                alt={cert.title}
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#15171E] via-transparent to-transparent opacity-85" />
-
-                              {/* Top Badges */}
-                              <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                                <span className="px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-[#E58A2B] font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
-                                  {cert.category}
-                                </span>
-                                <span className="px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-[#E58A2B] font-mono text-[10px] font-bold backdrop-blur-md flex items-center gap-1">
-                                  <CheckCircle2 className="w-3 h-3" />
-                                  <span>VERIFIED</span>
-                                </span>
-                              </div>
-
-                              {/* Hover Lens */}
-                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#E58A2B] text-black font-mono text-xs font-bold shadow-2xl shadow-[#E58A2B]/50 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                                  <Eye className="w-4 h-4" />
-                                  <span>Inspect Credential</span>
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Content */}
-                            <div className="p-6 space-y-2.5">
-                              <div className="flex items-center justify-between text-xs font-mono text-[#E58A2B]">
-                                <span className="font-bold flex items-center gap-1.5">
-                                  <Award className="w-3.5 h-3.5" />
-                                  {cert.issuer}
-                                </span>
-                                <span className="text-gray-400">{cert.date}</span>
-                              </div>
-
-                              <h3 className="font-display text-lg font-bold text-white group-hover:text-[#E58A2B] transition-colors leading-tight line-clamp-2">
-                                {cert.title}
-                              </h3>
-
-                              {cert.credentialId && (
-                                <p className="text-[11px] text-gray-400 font-mono truncate">
-                                  ID: <span className="text-gray-300">{cert.credentialId}</span>
-                                </p>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Skill Badges Footer */}
-                          <div className="px-6 pb-6 pt-0">
-                            <div className="flex flex-wrap gap-1 border-t border-white/10 pt-3">
-                              {cert.skillsAcquired.map((skill) => (
-                                <span
-                                  key={skill}
-                                  className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-gray-300 bg-white/5"
-                                >
-                                  {skill}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </TiltCard>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-              </div>
+          {/* Expand / Collapse All toggle when viewing default "All" tab */}
+          {!isFilteredView && filteredCerts.length > INITIAL_ALL_LIMIT && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllInAllTab((prev) => !prev)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10171D] border border-[#DDA15E]/40 hover:bg-[#DDA15E] hover:text-black text-[#DDA15E] font-mono text-xs font-bold transition-colors cursor-pointer"
+              >
+                {showAllInAllTab ? (
+                  <>
+                    <ChevronUp className="w-4 h-4" />
+                    <span>
+                      {locale === "ar"
+                        ? "عرض أبرز 6 شهادات فقط"
+                        : "Show Top 6 Flagship Credentials"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4" />
+                    <span>
+                      {locale === "ar"
+                        ? `عرض جميع الشهادات (${filteredCerts.length})`
+                        : `View All ${filteredCerts.length} Verified Credentials`}
+                    </span>
+                  </>
+                )}
+              </button>
             </div>
-          );
-        })}
-      </div>
+          )}
+        </div>
+      )}
 
       {/* High-Res Lightbox Modal */}
       <AnimatePresence>
         {activeCert && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCert.title}
+            onClick={() => setActiveCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-4xl max-h-[90vh] bg-[#15171E] border border-[#E58A2B]/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl overflow-y-auto space-y-6"
+              exit={{ opacity: 0, scale: 0.96 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl max-h-[90vh] bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl overflow-y-auto space-y-6"
             >
               <button
+                type="button"
+                aria-label={t("certificates.closeModal")}
                 onClick={() => setActiveCert(null)}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-[#E58A2B] hover:text-black text-gray-300 transition-colors z-10"
+                className="absolute top-4 end-4 p-2.5 rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-black text-gray-300 transition-colors z-10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative w-full h-[55vh] min-h-[320px] rounded-2xl overflow-hidden bg-black border border-white/10">
+              <div className="relative w-full h-[55vh] min-h-[300px] rounded-2xl overflow-hidden bg-black border border-white/10">
                 <Image
                   src={activeCert.imageUrl}
                   alt={activeCert.title}
@@ -344,18 +329,23 @@ export const CertificatesSection = () => {
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-center gap-3 font-mono text-xs">
-                  <span className="px-3 py-1 rounded-full bg-[#E58A2B]/20 text-[#E58A2B] font-bold uppercase">
-                    {activeCert.category}
+                <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                  <span className="px-3 py-1 rounded-full bg-[#DDA15E]/20 text-[#DDA15E] font-bold">
+                    {getCategoryDisplayLabel(activeCert.category)}
                   </span>
-                  <span className="text-gray-300 font-bold">{activeCert.issuer} · {activeCert.date}</span>
+                  <span className="text-gray-300 font-bold">
+                    {activeCert.issuer} · {activeCert.date}
+                  </span>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">{activeCert.title}</h3>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                  {activeCert.title}
+                </h3>
 
                 {activeCert.credentialId && (
                   <p className="text-xs text-gray-400 font-mono">
-                    Credential ID: <span className="text-[#E58A2B] font-bold">{activeCert.credentialId}</span>
+                    {t("certificates.credentialId")}{" "}
+                    <span className="text-[#DDA15E] font-bold">{activeCert.credentialId}</span>
                   </p>
                 )}
 

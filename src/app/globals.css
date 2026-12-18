@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0c0e;
-  --bg-elev: #15171e;
-  --bg-elev-hover: #1c1f28;
-  --fg: #f3f4f6;
-  --fg-muted: #9ca3af;
-  --fg-faint: #6b7280;
-  --accent: #e58a2b;
-  --accent-light: #f5a642;
-  --accent-secondary: #94a3b8;
-  --accent-glow: rgba(229, 138, 43, 0.18);
+  --bg: #090d10;
+  --bg-elev: #10171d;
+  --bg-elev-hover: #152129;
+  --fg: #f3f5f6;
+  --fg-muted: #98a8b3;
+  --fg-faint: #64748b;
+  --accent: #dda15e;
+  --accent-light: #e9b97e;
+  --accent-secondary: #2a6f7d;
+  --accent-glow: rgba(221, 161, 94, 0.16);
   --line: rgba(255, 255, 255, 0.08);
   --line-soft: rgba(255, 255, 255, 0.05);
 
@@ -22,19 +22,93 @@
   --font-arabic-body: 'Readex Pro', system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-arabic-body);
 
-  /* Centralized Layout Spacing Tokens */
+  /* Centralized Adaptive Layout Spacing Tokens */
+  --shell-max-w: 80rem; /* 1280px (expands to 90rem / 1440px at xxl) */
+  --shell-px: 1.25rem;
   --section-py-mobile: 3.5rem;
+  --section-py-tablet: 4.5rem;
   --section-py-desktop: 5.5rem;
+  --section-py-xxl: 6.5rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --shell-px: 1.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --shell-px: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --shell-px: 3rem;
+  }
+}
+
+@media (min-width: 96rem) {
+  :root {
+    --shell-max-w: 94rem; /* 1504px clean XL/XXL desktop */
+    --shell-px: 4rem;
+    --section-py-xxl: 6.5rem;
+  }
+}
+
+@media (min-width: 120rem) {
+  :root {
+    --shell-max-w: 108rem; /* 1728px balanced 2K/QHD stage */
+    --shell-px: 5rem;
+  }
 }
 
 @theme {
-  --color-accent: #e58a2b;
-  --color-accent-light: #f5a642;
-  --color-accent-secondary: #94a3b8;
-  --color-accent-glow: rgba(229, 138, 43, 0.18);
-  --color-surface: #15171e;
-  --color-surface-hover: #1c1f28;
-  --color-canvas: #0b0c0e;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --breakpoint-xxl: 96rem;
+
+  --color-accent: #dda15e;
+  --color-accent-light: #e9b97e;
+  --color-accent-secondary: #2a6f7d;
+  --color-accent-glow: rgba(221, 161, 94, 0.16);
+  --color-surface: #10171d;
+  --color-surface-hover: #152129;
+  --color-canvas: #090d10;
+}
+
+/* Unified Responsive Shell Container & Adaptive Section Rhythm */
+.shell-container {
+  width: 100%;
+  max-width: var(--shell-max-w);
+  margin-inline: auto;
+  padding-inline: var(--shell-px);
+}
+
+.section-spacing {
+  padding-block: var(--section-py-mobile);
+}
+
+@media (min-width: 48rem) {
+  .section-spacing {
+    padding-block: var(--section-py-tablet);
+  }
+}
+
+@media (min-width: 64rem) {
+  .section-spacing {
+    padding-block: var(--section-py-desktop);
+  }
+}
+
+@media (min-width: 96rem) {
+  .section-spacing {
+    padding-block: var(--section-py-xxl);
+  }
 }
 
 body {
@@ -93,14 +167,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0c0e;
+  background: #090d10;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f232d;
+  background: #152129;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e58a2b;
+  background: #dda15e;
 }
 
 /* Boilerlab.ai Style Scroll Snap Slide Deck */

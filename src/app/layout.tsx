@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { GlobalAudioProvider } from "@/context/AudioContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ResponsiveProvider } from "@/context/ResponsiveContext";
 import { SplashScreen } from "@/components/ui/SplashScreen";
 
 export const metadata: Metadata = {
@@ -111,19 +112,21 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" as="image" href="/assets/images/me1.jpeg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/assets/images/me_hero-cutout.png" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#0B0C0E] text-[#F3F4F6] font-sans">
-        <LanguageProvider>
-          <GlobalAudioProvider>
-            <SplashScreen />
-            {children}
-          </GlobalAudioProvider>
-        </LanguageProvider>
+      <body className="min-h-full flex flex-col bg-[#090D10] text-[#F3F5F6] font-sans">
+        <ResponsiveProvider>
+          <LanguageProvider>
+            <GlobalAudioProvider>
+              <SplashScreen />
+              {children}
+            </GlobalAudioProvider>
+          </LanguageProvider>
+        </ResponsiveProvider>
       </body>
     </html>
   );

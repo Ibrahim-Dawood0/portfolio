@@ -51,10 +51,10 @@ export const StatsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="p-3.5 sm:p-6 rounded-2xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/40 transition-all duration-300 group shadow-xl"
+              className="p-3.5 sm:p-6 rounded-2xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/40 transition-all duration-300 group shadow-xl"
             >
               <div className="flex items-center justify-between mb-3 sm:mb-4">
-                <div className="p-2 sm:p-2.5 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] group-hover:scale-110 transition-transform">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-[#DDA15E]/10 text-[#DDA15E] group-hover:scale-110 transition-transform">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <span className="font-mono text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest">
@@ -62,7 +62,7 @@ export const StatsSection = () => {
                 </span>
               </div>
 
-              <div className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white group-hover:text-[#E58A2B] transition-colors tracking-tight">
+              <div className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white group-hover:text-[#DDA15E] transition-colors tracking-tight">
                 {stat.value}
               </div>
 

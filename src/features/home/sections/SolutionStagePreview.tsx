@@ -64,21 +64,21 @@ function SolutionVisualFrame({ id }: { id: SolutionKind }) {
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
             <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E58A2B]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DDA15E]" />
           </div>
 
           <a
             href="https://noorak.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 text-[10px] font-mono text-gray-200 hover:text-[#E58A2B] transition-colors truncate"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 text-[10px] font-mono text-gray-200 hover:text-[#DDA15E] transition-colors truncate"
           >
             <Lock className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
             <span className="truncate">https://noorak.vercel.app/</span>
-            <ArrowUpRight className="w-3 h-3 text-[#E58A2B] shrink-0" />
+            <ArrowUpRight className="w-3 h-3 text-[#DDA15E] shrink-0" />
           </a>
 
-          <span className="px-2 py-0.5 rounded-full bg-[#E58A2B]/15 text-[#E58A2B] font-mono text-[9px] font-bold shrink-0">
+          <span className="px-2 py-0.5 rounded-full bg-[#DDA15E]/15 text-[#DDA15E] font-mono text-[9px] font-bold shrink-0">
             Next.js 16
           </span>
         </div>
@@ -106,9 +106,9 @@ function SolutionVisualFrame({ id }: { id: SolutionKind }) {
 
   if (id === "backend") {
     return (
-      <div className="w-full rounded-2xl bg-[#0B0C0E] border border-white/15 p-4 shadow-2xl space-y-3 font-mono text-[11px]">
+      <div className="w-full rounded-2xl bg-[#090D10] border border-white/15 p-4 shadow-2xl space-y-3 font-mono text-[11px]">
         <div className="flex items-center justify-between text-xs text-gray-400">
-          <span className="flex items-center gap-1.5 text-[#E58A2B] font-bold">
+          <span className="flex items-center gap-1.5 text-[#DDA15E] font-bold">
             <Server className="w-3.5 h-3.5" />
             <span>Multi-Tenant API Mesh</span>
           </span>
@@ -122,11 +122,11 @@ function SolutionVisualFrame({ id }: { id: SolutionKind }) {
           ].map((row) => (
             <div
               key={row.layer}
-              className="p-2.5 rounded-xl bg-[#15171E] border border-white/10 flex items-center justify-between"
+              className="p-2.5 rounded-xl bg-[#10171D] border border-white/10 flex items-center justify-between"
             >
               <span className="text-gray-400 text-[10px]">{row.layer}</span>
               <span className="text-white font-bold flex items-center gap-1.5">
-                <Database className="w-3 h-3 text-[#E58A2B]" />
+                <Database className="w-3 h-3 text-[#DDA15E]" />
                 {row.tech}
               </span>
             </div>
@@ -137,9 +137,9 @@ function SolutionVisualFrame({ id }: { id: SolutionKind }) {
   }
 
   return (
-    <div className="w-full rounded-2xl bg-[#0B0C0E] border border-white/15 p-4 shadow-2xl space-y-3 font-mono text-[11px]">
+    <div className="w-full rounded-2xl bg-[#090D10] border border-white/15 p-4 shadow-2xl space-y-3 font-mono text-[11px]">
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-[#E58A2B] font-bold">
+        <span className="flex items-center gap-1.5 text-[#DDA15E] font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Hybrid RAG + 60 FPS</span>
         </span>
@@ -148,15 +148,15 @@ function SolutionVisualFrame({ id }: { id: SolutionKind }) {
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <div className="p-3 rounded-xl bg-[#15171E] border border-white/10 space-y-1">
+        <div className="p-3 rounded-xl bg-[#10171D] border border-white/10 space-y-1">
           <span className="text-[9px] text-gray-400 block">RETRIEVAL</span>
           <span className="text-white font-bold block">ChromaDB + BM25</span>
-          <span className="text-[10px] text-[#E58A2B]">Page Citations</span>
+          <span className="text-[10px] text-[#DDA15E]">Page Citations</span>
         </div>
-        <div className="p-3 rounded-xl bg-[#15171E] border border-[#E58A2B]/30 space-y-1">
+        <div className="p-3 rounded-xl bg-[#10171D] border border-[#DDA15E]/30 space-y-1">
           <span className="text-[9px] text-gray-400 block">FLUTTER PROFILER</span>
           <span className="text-white font-bold flex items-center gap-1">
-            <Zap className="w-3 h-3 text-[#E58A2B]" />
+            <Zap className="w-3 h-3 text-[#DDA15E]" />
             <span>60 FPS Lock</span>
           </span>
           <span className="text-[10px] text-emerald-400">-50% Split APK</span>
@@ -187,7 +187,7 @@ export const SolutionStagePreview = ({
   const ActiveIcon = iconMap[active.id];
 
   return (
-    <div className="rounded-3xl bg-[#15171E] border border-white/10 p-6 shadow-2xl space-y-6">
+    <div className="rounded-3xl bg-[#10171D] border border-white/10 p-6 shadow-2xl space-y-6">
       {/* Step Navigation Pills */}
       <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
@@ -202,7 +202,7 @@ export const SolutionStagePreview = ({
               aria-label={`Jump to ${item.title}`}
               className={`px-2.5 py-1 rounded-full font-mono text-[10px] font-bold transition-all cursor-pointer ${
                 idx === activeIndex
-                  ? "bg-[#E58A2B] text-black shadow-md shadow-[#E58A2B]/25"
+                  ? "bg-[#DDA15E] text-black shadow-md shadow-[#DDA15E]/25"
                   : "bg-white/5 text-gray-400 hover:text-white"
               }`}
             >
@@ -224,11 +224,11 @@ export const SolutionStagePreview = ({
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-[#E58A2B]/15 text-[#E58A2B]">
+              <div className="p-2 rounded-xl bg-[#DDA15E]/15 text-[#DDA15E]">
                 <ActiveIcon className="w-4 h-4" />
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#E58A2B] font-bold">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#DDA15E] font-bold">
                   {active.step} · {active.stat}
                 </p>
                 <h3 className="font-display text-lg font-bold text-white leading-tight">
@@ -241,9 +241,9 @@ export const SolutionStagePreview = ({
           <SolutionVisualFrame id={active.id} />
 
           {/* Real Example Spotlight Card */}
-          <div className="p-4 rounded-2xl bg-[#0B0C0E] border border-[#E58A2B]/30 space-y-2.5">
+          <div className="p-4 rounded-2xl bg-[#090D10] border border-[#DDA15E]/30 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#E58A2B] font-bold">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#DDA15E] font-bold">
                 {t("services.exampleLabel")}
               </span>
               <span className="font-display text-sm font-bold text-white">
@@ -256,7 +256,7 @@ export const SolutionStagePreview = ({
             <div className="pt-1 flex flex-wrap items-center gap-3 font-mono text-xs">
               <Link
                 href={active.exampleHref}
-                className="inline-flex items-center gap-1 font-bold text-[#E58A2B] hover:underline"
+                className="inline-flex items-center gap-1 font-bold text-[#DDA15E] hover:underline"
               >
                 <span>{t("services.viewCaseLink")}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export const SolutionStagePreview = ({
                   className="inline-flex items-center gap-1 text-gray-300 hover:text-white"
                 >
                   <span>{t("services.openLiveLink")}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#DDA15E]" />
                 </a>
               )}
             </div>

@@ -61,7 +61,7 @@ class WavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFE58A2B)
+      ..color = const Color(0xFFDDA15E)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.0;
     
@@ -97,9 +97,9 @@ ClipRRect(
   return (
     <section id="playground" className="py-24 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold mb-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold mb-4">
           <Sparkles className="w-3.5 h-3.5" />
-          <span className="text-[#94A3B8] font-mono font-bold">// 03</span>
+          <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
           <span className="text-white/20">|</span>
           <span>{t("playground.badge")}</span>
         </div>
@@ -121,7 +121,7 @@ ClipRRect(
             </h3>
             <button
               onClick={() => setShowCode(!showCode)}
-              className="text-[11px] font-mono text-[#E58A2B] hover:underline flex items-center gap-1"
+              className="text-[11px] font-mono text-[#DDA15E] hover:underline flex items-center gap-1"
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>{showCode ? t("playground.hideCode") : t("playground.showCode")}</span>
@@ -169,13 +169,13 @@ ClipRRect(
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
                 className={`w-full text-left rtl:text-right p-4 rounded-2xl border transition-all duration-300 flex items-start gap-4 ${
                   isSelected
-                    ? "bg-[#15171E] border-[#E58A2B] shadow-xl shadow-[#E58A2B]/10 scale-[1.01]"
+                    ? "bg-[#10171D] border-[#DDA15E] shadow-xl shadow-[#DDA15E]/10 scale-[1.01]"
                     : "bg-white/[0.02] border-white/5 hover:border-white/15 hover:bg-white/[0.04]"
                 }`}
               >
                 <div
                   className={`p-2.5 rounded-xl ${
-                    isSelected ? "bg-[#E58A2B] text-black" : "bg-white/5 text-gray-400"
+                    isSelected ? "bg-[#DDA15E] text-black" : "bg-white/5 text-gray-400"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -195,7 +195,7 @@ ClipRRect(
 
         {/* Right Column: Phone Simulator Canvas + Dynamic Code Drawer (7 cols) */}
         <div className="lg:col-span-7 space-y-6 flex flex-col items-center">
-          <div className="relative w-full max-w-[310px] xs:max-w-[340px] sm:max-w-[380px] aspect-[9/18] bg-[#0B0C0E] border-[8px] border-[#15171E] rounded-[48px] shadow-2xl shadow-black ring-1 ring-white/10 overflow-hidden flex flex-col">
+          <div className="relative w-full max-w-[310px] xs:max-w-[340px] sm:max-w-[380px] aspect-[9/18] bg-[#090D10] border-[8px] border-[#10171D] rounded-[48px] shadow-2xl shadow-black ring-1 ring-white/10 overflow-hidden flex flex-col">
             {/* Dynamic Island / Notch */}
             <div className="absolute top-3 inset-x-0 flex justify-center z-30 pointer-events-none">
               <div className="w-28 h-4 bg-black rounded-full flex items-center justify-between px-2">
@@ -205,14 +205,14 @@ ClipRRect(
             </div>
 
             {/* Simulated Mobile Screen Content */}
-            <div className="relative flex-1 pt-12 pb-6 px-5 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#111319] via-[#0B0C0E] to-[#15171E]">
+            <div className="relative flex-1 pt-12 pb-6 px-5 flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#111319] via-[#090D10] to-[#10171D]">
               {/* Screen Top Status Bar */}
               <div className="flex items-center justify-between font-mono text-[10px] text-gray-400 mb-4 z-20">
                 <span>09:41</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[#E58A2B] font-bold">5G</span>
+                  <span className="text-[#DDA15E] font-bold">5G</span>
                   <div className="w-4 h-2 border border-gray-400 rounded-sm p-[1px] flex items-center">
-                    <div className="h-full w-full bg-[#E58A2B]" />
+                    <div className="h-full w-full bg-[#DDA15E]" />
                   </div>
                 </div>
               </div>
@@ -229,21 +229,21 @@ ClipRRect(
                       className="space-y-5 text-center"
                     >
                       <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-                        <span className="font-mono text-[10px] text-[#E58A2B] font-bold tracking-widest uppercase">
+                        <span className="font-mono text-[10px] text-[#DDA15E] font-bold tracking-widest uppercase">
                           BLoC CounterState
                         </span>
                         <div className="text-5xl font-extrabold text-white font-mono">
                           {counter}
                         </div>
                         <p className="text-[11px] text-gray-400 font-mono">
-                          Emit: <span className="text-[#E58A2B] font-bold">{blocState.toUpperCase()}</span>
+                          Emit: <span className="text-[#DDA15E] font-bold">{blocState.toUpperCase()}</span>
                         </p>
                       </div>
 
                       <button
                         onClick={triggerBlocAction}
                         disabled={blocState === "loading"}
-                        className="w-full py-3 px-4 rounded-xl bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono text-xs font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
+                        className="w-full py-3 px-4 rounded-xl bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
                       >
                         {blocState === "loading" ? (
                           <>
@@ -276,7 +276,7 @@ ClipRRect(
                         dragConstraints={{ left: -60, right: 60, top: -60, bottom: 60 }}
                         dragElastic={0.2}
                         dragTransition={{ bounceStiffness: 300, bounceDamping: 15 }}
-                        className="p-5 rounded-2xl bg-[#E58A2B] text-black font-bold text-xs shadow-2xl cursor-grab active:cursor-grabbing border border-amber-300 flex flex-col items-center gap-2"
+                        className="p-5 rounded-2xl bg-[#DDA15E] text-black font-bold text-xs shadow-2xl cursor-grab active:cursor-grabbing border border-amber-300 flex flex-col items-center gap-2"
                       >
                         <Move className="w-5 h-5 animate-bounce" />
                         <span>{t("playground.springPhysics")}</span>
@@ -300,7 +300,7 @@ ClipRRect(
                             scale: [1, 1.15, 1],
                           }}
                           transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                          className="absolute w-32 h-32 rounded-full border-2 border-dashed border-[#E58A2B]/40"
+                          className="absolute w-32 h-32 rounded-full border-2 border-dashed border-[#DDA15E]/40"
                         />
                         <motion.div
                           animate={{
@@ -331,7 +331,7 @@ ClipRRect(
                           onClick={() => setIsOnline(!isOnline)}
                           className={`px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1.5 transition-colors ${
                             isOnline
-                              ? "bg-[#E58A2B]/20 text-[#E58A2B] border border-[#E58A2B]/30"
+                              ? "bg-[#DDA15E]/20 text-[#DDA15E] border border-[#DDA15E]/30"
                               : "bg-rose-500/20 text-rose-400 border border-rose-500/30"
                           }`}
                         >
@@ -348,7 +348,7 @@ ClipRRect(
                         {syncQueue.map((item, idx) => (
                           <div key={idx} className="flex items-center justify-between text-gray-300 text-[10px]">
                             <span>{item}</span>
-                            <span className={isOnline ? "text-[#E58A2B] font-semibold" : "text-amber-400 font-semibold"}>
+                            <span className={isOnline ? "text-[#DDA15E] font-semibold" : "text-amber-400 font-semibold"}>
                               {isOnline ? t("playground.synced") : t("playground.cached")}
                             </span>
                           </div>
@@ -399,7 +399,7 @@ ClipRRect(
                           max="360"
                           value={accentHue}
                           onChange={(e) => setAccentHue(Number(e.target.value))}
-                          className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#E58A2B]"
+                          className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#DDA15E]"
                         />
                       </div>
                     </motion.div>
@@ -423,12 +423,12 @@ ClipRRect(
                 exit={{ opacity: 0, height: 0 }}
                 className="w-full max-w-[380px] bg-[#0C0D12] border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
               >
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#15171E] border-b border-white/10 text-xs font-mono text-gray-400">
-                  <span className="text-[#E58A2B] font-bold flex items-center gap-1.5">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#10171D] border-b border-white/10 text-xs font-mono text-gray-400">
+                  <span className="text-[#DDA15E] font-bold flex items-center gap-1.5">
                     <Code2 className="w-3.5 h-3.5" />
                     <span>{activeTab}_engine.dart</span>
                   </span>
-                  <span className="text-[10px] text-[#E58A2B] font-bold">Dart 3.x</span>
+                  <span className="text-[10px] text-[#DDA15E] font-bold">Dart 3.x</span>
                 </div>
                 <pre className="p-4 font-mono text-[11px] text-amber-100/90 leading-relaxed overflow-x-auto whitespace-pre">
                   <code>{dartCodeMap[activeTab]}</code>

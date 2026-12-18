@@ -8,15 +8,18 @@ export interface ExperienceDateConfig {
 }
 
 /**
- * Calculates human-readable duration for a single role (e.g., "4 mos", "1 yr 2 mos", "2 yrs").
+ * Calculates human-readable duration for a single role in English or Arabic.
  */
-export function calculateRoleDuration(startDateStr: string, endDateStr?: string): string {
+export function calculateRoleDuration(
+  startDateStr: string,
+  endDateStr?: string,
+  locale: "en" | "ar" = "en"
+): string {
   const start = new Date(startDateStr);
   const end = endDateStr ? new Date(endDateStr) : new Date();
 
   if (isNaN(start.getTime())) return "";
 
-  // Calculate year and month difference
   let years = end.getFullYear() - start.getFullYear();
   let months = end.getMonth() - start.getMonth() + 1; // inclusive of start month
 
@@ -32,6 +35,18 @@ export function calculateRoleDuration(startDateStr: string, endDateStr?: string)
 
   const parts: string[] = [];
 
+  if (locale === "ar") {
+    if (years > 0) {
+      parts.push(years === 1 ? "سنة" : years === 2 ? "سنتان" : `${years} سنوات`);
+    }
+    if (months > 0) {
+      parts.push(
+        months === 1 ? "شهر" : months === 2 ? "شهران" : months <= 10 ? `${months} شهور` : `${months} شهراً`
+      );
+    }
+    return parts.join(" و ") || "شهر";
+  }
+
   if (years > 0) {
     parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
   }
@@ -44,12 +59,16 @@ export function calculateRoleDuration(startDateStr: string, endDateStr?: string)
 }
 
 /**
- * Calculates cumulative total engineering experience across all roles in years relative to new Date().
+ * Calculates cumulative total engineering experience across all roles relative to new Date().
  */
-export function calculateTotalExperienceYears(experiences: ExperienceDateConfig[]): string {
-  if (!experiences || experiences.length === 0) return "1+ Years";
+export function calculateTotalExperienceYears(
+  experiences: ExperienceDateConfig[],
+  locale: "en" | "ar" = "en"
+): string {
+  if (!experiences || experiences.length === 0) {
+    return locale === "ar" ? "+1 سنة" : "1+ Years";
+  }
 
-  // Find earliest start date
   let earliestStart: Date | null = null;
 
   experiences.forEach((exp) => {
@@ -61,7 +80,9 @@ export function calculateTotalExperienceYears(experiences: ExperienceDateConfig[
     }
   });
 
-  if (!earliestStart) return "1+ Years";
+  if (!earliestStart) {
+    return locale === "ar" ? "+1 سنة" : "1+ Years";
+  }
 
   const now = new Date();
   let totalYears = now.getFullYear() - (earliestStart as Date).getFullYear();
@@ -72,5 +93,8 @@ export function calculateTotalExperienceYears(experiences: ExperienceDateConfig[
   }
 
   const exactYears = Math.max(1, totalYears);
+  if (locale === "ar") {
+    return exactYears === 1 ? "+1 سنة" : `+${exactYears} سنوات`;
+  }
   return `${exactYears}+ Years`;
 }

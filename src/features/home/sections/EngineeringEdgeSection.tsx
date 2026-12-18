@@ -45,19 +45,19 @@ function CodeSnippetPanel({
         showMobileCode ? "flex" : "hidden lg:flex"
       }`}
     >
-      <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#15171E] border-b border-white/10 font-mono text-xs text-gray-400">
+      <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#10171D] border-b border-white/10 font-mono text-xs text-gray-400">
         <div className="flex items-center gap-2">
           {isPerformance ? (
-            <Zap className="w-4 h-4 text-[#E58A2B]" />
+            <Zap className="w-4 h-4 text-[#DDA15E]" />
           ) : (
-            <Code2 className="w-4 h-4 text-[#E58A2B]" />
+            <Code2 className="w-4 h-4 text-[#DDA15E]" />
           )}
           <span className="text-white font-bold">{filename}</span>
         </div>
 
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#E58A2B] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
         >
           {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
           <span>{copied ? "Copied!" : "Copy Code"}</span>
@@ -267,7 +267,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
       {/* Header + Primary Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12">
         <div className="max-w-3xl space-y-2 sm:space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold">
             <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
             <span className="text-white/20">|</span>
             <span>{t("engineering.badge")}</span>
@@ -281,7 +281,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
         </div>
 
         {/* 2-Tab Mode Switcher */}
-        <div className="inline-flex p-1.5 rounded-full bg-[#15171E] border border-white/10 self-start lg:self-auto shrink-0">
+        <div className="inline-flex p-1.5 rounded-full bg-[#10171D] border border-white/10 self-start lg:self-auto shrink-0">
           <button
             onClick={() => {
               setActiveMode("architecture");
@@ -289,7 +289,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             }}
             className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer ${
               activeMode === "architecture"
-                ? "bg-[#E58A2B] text-black shadow-lg shadow-[#E58A2B]/25"
+                ? "bg-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/25"
                 : "text-gray-300 hover:text-white"
             }`}
           >
@@ -303,7 +303,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             }}
             className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer ${
               activeMode === "performance"
-                ? "bg-[#E58A2B] text-black shadow-lg shadow-[#E58A2B]/25"
+                ? "bg-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/25"
                 : "text-gray-300 hover:text-white"
             }`}
           >
@@ -334,12 +334,12 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                     onClick={() => setActiveLayer(layer.id as typeof activeLayer)}
                     className={`relative p-3 sm:p-5 rounded-xl sm:rounded-2xl border text-center sm:text-left sm:rtl:text-right transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? "bg-[#15171E] border-[#E58A2B] shadow-xl scale-[1.01]"
+                        ? "bg-[#10171D] border-[#DDA15E] shadow-xl scale-[1.01]"
                         : "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row items-center justify-between mb-1 sm:mb-2">
-                      <div className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/5 text-[#E58A2B]">
+                      <div className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/5 text-[#DDA15E]">
                         <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <span className="font-mono text-[9px] sm:text-[10px] text-[#94A3B8] font-bold uppercase tracking-widest hidden sm:inline">
@@ -358,10 +358,10 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             </div>
 
             {/* Active Layer Details + Code */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-[#15171E]/90 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 backdrop-blur-xl shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-[#10171D]/90 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 backdrop-blur-xl shadow-2xl">
               <div className="lg:col-span-4 space-y-4 sm:space-y-5 flex flex-col justify-between">
                 <div className="space-y-2.5">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 border border-white/10 text-[#E58A2B]">
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/5 border border-white/10 text-[#DDA15E]">
                     {currentLayer.name}
                   </span>
                   <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
@@ -375,7 +375,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                   </span>
                   {currentLayer.highlights.map((h, i) => (
                     <div key={i} className="flex items-start gap-2.5 text-xs text-gray-300 font-mono">
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#E58A2B]" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#DDA15E]" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -383,7 +383,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
 
                 <button
                   onClick={toggleMobileCode}
-                  className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#E58A2B]"
+                  className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
                 >
                   <div className="flex items-center gap-2">
                     <Code2 className="w-4 h-4" />
@@ -420,7 +420,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                     onClick={() => setActiveBenchmark(idx)}
                     className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border text-left rtl:text-right transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                       isSelected
-                        ? "bg-[#15171E] border-[#E58A2B] shadow-xl scale-[1.01]"
+                        ? "bg-[#10171D] border-[#DDA15E] shadow-xl scale-[1.01]"
                         : "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]"
                     }`}
                   >
@@ -428,7 +428,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                       <div className="flex items-center justify-between">
                         <div
                           className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl ${
-                            isSelected ? "bg-[#E58A2B]/20 text-[#E58A2B]" : "bg-white/5 text-gray-400"
+                            isSelected ? "bg-[#DDA15E]/20 text-[#DDA15E]" : "bg-white/5 text-gray-400"
                           }`}
                         >
                           <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -443,7 +443,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                     </div>
 
                     <div className="mt-2 sm:mt-3 pt-2 border-t border-white/10">
-                      <span className="font-mono text-xs sm:text-sm font-extrabold text-[#E58A2B]">
+                      <span className="font-mono text-xs sm:text-sm font-extrabold text-[#DDA15E]">
                         {item.metric}
                       </span>
                     </div>
@@ -453,11 +453,11 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             </div>
 
             {/* Active Benchmark Details + Code */}
-            <div className="bg-[#15171E] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl">
+            <div className="bg-[#10171D] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
                 <div className="lg:col-span-4 space-y-4 sm:space-y-5">
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                       {currentBenchmark.badge}
                     </span>
 
@@ -465,7 +465,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                       <button
                         onClick={() => setViewState("after")}
                         className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
-                          viewState === "after" ? "bg-[#E58A2B] text-black shadow-md" : "text-gray-400 hover:text-white"
+                          viewState === "after" ? "bg-[#DDA15E] text-black shadow-md" : "text-gray-400 hover:text-white"
                         }`}
                       >
                         After
@@ -488,8 +488,8 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                     <p className="text-xs sm:text-sm text-[#94A3B8] font-mono">{currentBenchmark.subtitle}</p>
                   </div>
 
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0C0E] border border-[#E58A2B]/40 space-y-1">
-                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#E58A2B]">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[#090D10] border border-[#DDA15E]/40 space-y-1">
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#DDA15E]">
                       {currentBenchmark.metric}
                     </div>
                     <p className="text-xs text-gray-300 font-light">{currentBenchmark.comparison}</p>
@@ -504,9 +504,9 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                         <p className="text-gray-300 leading-relaxed">{currentBenchmark.problem}</p>
                       </div>
                     ) : (
-                      <div className="p-3.5 sm:p-4 rounded-xl bg-[#E58A2B]/10 border border-[#E58A2B]/30 space-y-1">
-                        <span className="text-[#E58A2B] font-mono text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#E58A2B]" />{" "}
+                      <div className="p-3.5 sm:p-4 rounded-xl bg-[#DDA15E]/10 border border-[#DDA15E]/30 space-y-1">
+                        <span className="text-[#DDA15E] font-mono text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#DDA15E]" />{" "}
                           {t("performanceMatrix.optimizationAfter")}
                         </span>
                         <p className="text-gray-200 leading-relaxed">{currentBenchmark.solution}</p>
@@ -516,7 +516,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
 
                   <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
                     {currentBenchmark.stats.map((stat, i) => (
-                      <div key={i} className="p-2.5 sm:p-3 rounded-xl bg-[#0B0C0E] border border-white/5 text-center space-y-0.5">
+                      <div key={i} className="p-2.5 sm:p-3 rounded-xl bg-[#090D10] border border-white/5 text-center space-y-0.5">
                         <div className="font-mono text-[11px] sm:text-xs font-extrabold text-white">{stat.value}</div>
                         <div className="text-[9px] sm:text-[10px] text-gray-400 font-mono">{stat.label}</div>
                       </div>
@@ -525,7 +525,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
 
                   <button
                     onClick={toggleMobileCode}
-                    className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#E58A2B]"
+                    className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
                   >
                     <div className="flex items-center gap-2">
                       <Code2 className="w-4 h-4" />

@@ -28,6 +28,9 @@ export interface ProjectModel {
 
 export interface SkillCategoryModel {
   title: string;
+  titleAr?: string;
+  summary?: string;
+  summaryAr?: string;
   iconName: string;
   skills: string[];
 }
@@ -46,11 +49,15 @@ export interface CertificateModel {
 
 export interface ExperienceItem {
   title: string;
+  titleAr?: string;
   company: string;
+  companyAr?: string;
   date: string;
+  dateAr?: string;
   startDate: string;
   endDate?: string;
   descriptionPoints: string[];
+  descriptionPointsAr?: string[];
 }
 
 export const personalInfo = {
@@ -112,67 +119,112 @@ export const education = {
 export const experiences: ExperienceItem[] = [
   {
     title: "Co-Founder & Technical Lead",
+    titleAr: "شريك مؤسس وقائد تقني",
     company: "Mot7km (متحكم) — Multi-Tenant F&B SaaS",
+    companyAr: "Mot7km (متحكم) — منصة SaaS متعددة الفروع للمطاعم",
     date: "May 2026 – Present",
+    dateAr: "مايو 2026 – حتى الآن",
     startDate: "2026-05-01",
     descriptionPoints: [
       "Guiding product and technical architecture across PostgreSQL data flows, ASP.NET Core / NestJS API contracts, Next.js owner dashboards, and client apps.",
       "Designing and building the offline-resilient Flutter Desktop POS and role-based Mobile Ops apps with bilingual (Cairo / Inter) RTL/LTR UX.",
       "Implemented branch-level tenant isolation, 4-tier RBAC (Owner, Manager, Cashier, Worker), JWT/Refresh token handling, and live SignalR floor sync.",
     ],
+    descriptionPointsAr: [
+      "قيادة التوجه المنتج والمعماري عبر تدفقات بيانات PostgreSQL وعقود APIs في ASP.NET Core / NestJS ولوحات تحكم Next.js وتطبيقات العملاء.",
+      "تصميم وبناء نظام كاشير سطح المكتب (Flutter Desktop POS) وتطبيقات التشغيل للموبايل بمرونة العمل بدون إنترنت وواجهات عربية/إنجليزية (RTL/LTR).",
+      "تنفيذ عزل البيانات على مستوى الفروع، وصلاحيات من 4 مستويات (Owner, Manager, Cashier, Worker)، وتوثيق JWT/Refresh، ومزامنة فورية عبر SignalR.",
+    ],
   },
   {
     title: "Team Lead & Sole Owner (Mobile App & AI System)",
+    titleAr: "قائد الفريق والمسؤول الوحيد (تطبيق الموبايل ونظام AI)",
     company: "StudySync · Suez Canal University",
+    companyAr: "StudySync · جامعة قناة السويس",
     date: "2025 – Present",
+    dateAr: "2025 – حتى الآن",
     startDate: "2025-10-01",
     descriptionPoints: [
       "Leading engineering alignment across Web, Landing Portal, and Backend teams while enforcing clean API contracts and unified release standards.",
       "Sole owner of the offline-first Flutter multi-role app (Student, Instructor, Admin) built with BLoC/Cubit, GetIt, Either<Failure, T>, QR attendance, and an on-device academic bylaw & clash engine.",
       "Sole owner of the bilingual Python RAG system (ChromaDB ONNX + BM25) with page citations, SSE streaming, auto-generated quizzes, and a 3-branch GitHub Actions CI/CD pipeline.",
     ],
+    descriptionPointsAr: [
+      "قيادة التكامل الهندسي بين فرق الويب وبوابة الهبوط والباك إند مع توحيد عقود الـ API ومعايير الإطلاق.",
+      "بناء وتطوير تطبيق Flutter كامل متعدد الأدوار (طالب، دكتور، إدارة) بدون إنترنت بـ BLoC/Cubit و GetIt و QR للحضور ومحرك محلي للوائح وتعارضات الجداول.",
+      "بناء نظام Python RAG ثنائي اللغة (ChromaDB ONNX + BM25) مع توثيق الصفحات وبث SSE وتوليد الاختبارات، وخط نشر CI/CD من 3 فروع عبر GitHub Actions.",
+    ],
   },
   {
     title: "Creator & Maintainer",
+    titleAr: "المؤسس والمطور الرئيسي",
     company: "Noorak (نُورَك) · Open Source",
+    companyAr: "Noorak (نُورَك) · مشروع مفتوح المصدر",
     date: "2025 – Present",
+    dateAr: "2025 – حتى الآن",
     startDate: "2025-09-01",
     descriptionPoints: [
       "Built an ad-free, zero-tracker Islamic worship sanctuary combining native OS lockscreen Adhan reliability (adhan2, AlarmManager.setAlarmClock) and an offline Qibla compass.",
       "Engineered a complete offline worship suite with a 114-Surah Uthmani Mushaf, sequential DailyWirdCubit, synchronized Azkar, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
       "Paired with a Next.js 16 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
     ],
+    descriptionPointsAr: [
+      "تطوير تطبيق إسلامي مفتوح المصدر خالٍ من الإعلانات والتتبع يجمع بين موثوقية الأذان على شاشة القفل (AlarmManager) وبوصلة قبلة تعمل بدون إنترنت.",
+      "هندسة بيئة عبادة متكاملة تضم مصحفاً عثمانياً من 114 سورة، والورد اليومي، والأذكار، وفهرسة 16,674 حديثاً محلياً عبر SQLite Drift + FTS5.",
+      "ربط التطبيق ببوابة ويب Next.js 16 + Supabase تدعم توجيه ملفات APK حسب معمارية المعالج والتحقق بـ SHA-256 وملف llms.txt.",
+    ],
   },
   {
     title: "Mobile Development Track Organizer (Volunteer)",
+    titleAr: "منظم مسار تطوير الموبايل (تطوع)",
     company: "GDG – Suez Canal University (Remote)",
+    companyAr: "GDG – جامعة قناة السويس (عن بُعد)",
     date: "Apr 2026 – Present",
+    dateAr: "أبريل 2026 – حتى الآن",
     startDate: "2026-04-01",
     descriptionPoints: [
       "Supported participants in Flutter development, state management, API integration, and responsive UI — reviewing assignments and providing technical feedback.",
       "Collaborated with the core team to organize workshops and hands-on sessions, contributing to track planning and content preparation.",
     ],
+    descriptionPointsAr: [
+      "إرشاد المشاركين في تطوير Flutter وإدارة الحالة وربط الـ APIs والواجهات المتجاوبة مع مراجعة التاسكات وتقديم التوجيه التقني.",
+      "التعاون مع الفريق الأساسي في تخطيط المحتوى وتنظيم ورش العمل والجلسات التطبيقية للمسار.",
+    ],
   },
   {
     title: "Flutter Developer Intern",
+    titleAr: "متدرب تطوير Flutter",
     company: "Com Fab – Egypt (Remote)",
+    companyAr: "Com Fab – مصر (عن بُعد)",
     date: "Nov 2025 – Jan 2026",
+    dateAr: "نوفمبر 2025 – يناير 2026",
     startDate: "2025-11-01",
     endDate: "2026-01-31",
     descriptionPoints: [
       "Structured a multi-module Flutter application (e-commerce, chat, donation, support systems) with scalable architecture and UI/UX design.",
       "Contributed to MVP planning, feature prioritization, and future enhancements (notifications, localization).",
     ],
+    descriptionPointsAr: [
+      "هيكلة تطبيق Flutter متعدد الوحدات (تجارة إلكترونية، محادثات، تبرعات، دعم فني) بمعمارية قابلة للتوسع وتجربة مستخدم متناسقة.",
+      "المساهمة في تخطيط الـ MVP وترتيب أولويات المزايا وتطوير الإشعارات والتعريب.",
+    ],
   },
   {
     title: "Flutter Developer Trainee",
+    titleAr: "متدرب تطوير تطبيقات Flutter",
     company: "Creativa Innovation Hub – Ismailia (On-site)",
+    companyAr: "مركز إبداع مصر الرقمية (Creativa) – الإسماعيلية",
     date: "Jul 2025",
+    dateAr: "يوليو 2025",
     startDate: "2025-07-01",
     endDate: "2025-07-31",
     descriptionPoints: [
       "Built cross-platform Flutter applications applying OOP, reusable widgets, and responsive UI principles.",
       "Participated in hands-on projects simulating real-world development workflows.",
+    ],
+    descriptionPointsAr: [
+      "بناء تطبيقات Flutter متعددة المنصات بتطبيق مبادئ OOP وإعادة استخدام المكونات وتصميم واجهات متجاوبة.",
+      "المشاركة في مشاريع عملية تحاكي بيئات العمل وسير التطوير الحقيقي.",
     ],
   },
 ];
@@ -453,6 +505,9 @@ export const projects: ProjectModel[] = [
 export const skillCategories: SkillCategoryModel[] = [
   {
     title: "Cross-Platform & UI Engineering",
+    titleAr: "تطوير المنصات المتعددة وهندسة الواجهات",
+    summary: "60 FPS production Flutter apps for Android, iOS, and Windows Desktop alongside Next.js 16 portals.",
+    summaryAr: "تطبيقات Flutter إنتاجية بسرعة 60 إطار للموبايل وسطح المكتب، مع بوابات ويب بـ Next.js 16.",
     iconName: "Smartphone",
     skills: [
       "Flutter (Mobile & Desktop POS)",
@@ -466,7 +521,10 @@ export const skillCategories: SkillCategoryModel[] = [
     ],
   },
   {
-    title: "Data, Offline-First & Real-Time",
+    title: "Offline-First, Data & Real-Time",
+    titleAr: "التخزين المحلي بدون إنترنت والمزامنة الفورية",
+    summary: "Resilient local-first persistence paired with multi-tenant relational databases and live sync.",
+    summaryAr: "بيانات موثوقة بدون إنترنت مع قواعد بيانات متعددة الفروع ومزامنة حية فورية.",
     iconName: "Database",
     skills: [
       "Drift SQLite + FTS5",
@@ -479,7 +537,10 @@ export const skillCategories: SkillCategoryModel[] = [
     ],
   },
   {
-    title: "Backend, AI & Systems",
+    title: "Backend APIs & Hybrid AI Systems",
+    titleAr: "الأنظمة الخلفية والذكاء الاصطناعي الهجين",
+    summary: "Clean API contracts, 4-tier RBAC security, and CPU-friendly Python RAG retrieval pipelines.",
+    summaryAr: "عقود APIs نظيفة، صلاحيات RBAC متعددة المستويات، وأنظمة Python RAG خفيفة وسريعة.",
     iconName: "Server",
     skills: [
       "Python RAG (ChromaDB ONNX)",
@@ -491,7 +552,10 @@ export const skillCategories: SkillCategoryModel[] = [
     ],
   },
   {
-    title: "Workflow, CI/CD & Quality",
+    title: "Workflow, CI/CD & Technical Leadership",
+    titleAr: "منهجية العمل والأتمتة والقيادة التقنية",
+    summary: "Spec-driven delivery from Figma systems to automated GitHub Actions builds and team alignment.",
+    summaryAr: "تسليم مبني على المواصفات من أنظمة Figma إلى خطوط نشر GitHub Actions وقيادة الفرق.",
     iconName: "ShieldCheck",
     skills: [
       "Agentic AI-Native Engineering",
@@ -499,18 +563,8 @@ export const skillCategories: SkillCategoryModel[] = [
       "GitHub Actions CI/CD",
       "Split-ABI & AAB Pipelines",
       "Unit & Widget Testing",
-      "SOLID & Clean Code",
-    ],
-  },
-  {
-    title: "UI/UX & Product Leadership",
-    iconName: "Palette",
-    skills: [
       "Figma Design Systems",
-      "Cross-Team Technical Leadership",
-      "API Contract Definition",
-      "Wireframing & Prototyping",
-      "GDG Mobile Track Mentorship",
+      "Cross-Team Tech Leadership",
     ],
   },
 ];

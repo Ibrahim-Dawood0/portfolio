@@ -9,7 +9,7 @@ function DiamondDivider() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E58A2B] shrink-0"
+      className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DDA15E] shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
@@ -54,7 +54,7 @@ export const ImpactMetricsSection = () => {
     <section
       id="impact"
       aria-label={t("marquee.ariaLabel")}
-      className="marquee-wrapper relative w-full bg-[#15171E]/95 border-t border-white/10 border-b-2 border-b-[#E58A2B] py-4 sm:py-5 overflow-hidden select-none"
+      className="marquee-wrapper relative w-full bg-[#10171D]/95 border-t border-white/10 border-b-2 border-b-[#DDA15E] py-4 sm:py-5 overflow-hidden select-none"
     >
       <div className="marquee-mask w-full overflow-hidden dir-ltr" dir="ltr">
         <div className="marquee-track">

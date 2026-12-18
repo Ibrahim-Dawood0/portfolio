@@ -48,14 +48,14 @@ export const ProjectDetailClient = ({
         <div className="flex items-center justify-between border-b border-white/10 pb-6">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] font-mono text-xs font-semibold transition-all group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] font-mono text-xs font-semibold transition-all group"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#E58A2B] rtl:rotate-180" />
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#DDA15E] rtl:rotate-180" />
             <span>{t("projectDetail.backToAll")}</span>
           </Link>
 
-          <div className="flex items-center gap-3 font-mono text-xs text-[#E58A2B]">
-            <span className="px-3 py-1 rounded-full bg-[#E58A2B]/15 border border-[#E58A2B]/30 font-bold uppercase">
+          <div className="flex items-center gap-3 font-mono text-xs text-[#DDA15E]">
+            <span className="px-3 py-1 rounded-full bg-[#DDA15E]/15 border border-[#DDA15E]/30 font-bold uppercase">
               {project.category}
             </span>
             <span className="text-gray-400 font-bold">
@@ -68,7 +68,7 @@ export const ProjectDetailClient = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Title & Headline (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E58A2B]/10 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span>{t("projectDetail.productionBadge")}</span>
             </div>
@@ -87,7 +87,7 @@ export const ProjectDetailClient = ({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono font-bold text-sm shadow-xl shadow-[#E58A2B]/20 transition-all"
+                  className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono font-bold text-sm shadow-xl shadow-[#DDA15E]/20 transition-all"
                 >
                   <span>Live Website</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -99,8 +99,8 @@ export const ProjectDetailClient = ({
                 rel="noopener noreferrer"
                 className={`flex items-center gap-2 px-7 py-3.5 rounded-full font-mono font-bold text-sm transition-all ${
                   project.liveUrl
-                    ? "bg-[#15171E] border border-white/15 hover:border-[#E58A2B] text-white"
-                    : "bg-[#E58A2B] hover:bg-[#F5A642] text-black shadow-xl shadow-[#E58A2B]/20"
+                    ? "bg-[#10171D] border border-white/15 hover:border-[#DDA15E] text-white"
+                    : "bg-[#DDA15E] hover:bg-[#E9B97E] text-black shadow-xl shadow-[#DDA15E]/20"
                 }`}
               >
                 <Github className="w-4 h-4" />
@@ -110,8 +110,8 @@ export const ProjectDetailClient = ({
           </div>
 
           {/* Right Column: Metadata Matrix Card (5 cols) */}
-          <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">
-            <h3 className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em] font-bold border-b border-white/10 pb-4">
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6">
+            <h3 className="font-mono text-xs text-[#DDA15E] uppercase tracking-[0.2em] font-bold border-b border-white/10 pb-4">
               {t("projectDetail.caseSpecs")}
             </h3>
 
@@ -122,7 +122,7 @@ export const ProjectDetailClient = ({
               </div>
               <div className="flex justify-between items-center py-2 border-b border-white/5">
                 <span className="text-gray-400 uppercase">{t("projectDetail.archLabel")}</span>
-                <span className="font-bold text-[#E58A2B]">{t("projectDetail.archValue")}</span>
+                <span className="font-bold text-[#DDA15E]">{t("projectDetail.archValue")}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-white/5">
                 <span className="text-gray-400 uppercase">{t("projectDetail.stateLabel")}</span>
@@ -134,7 +134,7 @@ export const ProjectDetailClient = ({
               </div>
               <div className="flex justify-between items-center py-2">
                 <span className="text-gray-400 uppercase">{t("projectDetail.qualityLabel")}</span>
-                <span className="font-bold text-[#E58A2B]">{t("projectDetail.qualityValue")}</span>
+                <span className="font-bold text-[#DDA15E]">{t("projectDetail.qualityValue")}</span>
               </div>
             </div>
           </div>
@@ -142,7 +142,7 @@ export const ProjectDetailClient = ({
 
         {/* High-Fidelity Mockup or Architectural Blueprint Showcase */}
         {mediaSrc ? (
-          <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-[#0B0C10] border border-white/10 shadow-2xl group">
+          <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-[#090D10] border border-white/10 shadow-2xl group">
             <Image
               src={mediaSrc}
               alt={project.name}
@@ -151,12 +151,12 @@ export const ProjectDetailClient = ({
               className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#15171E] via-transparent to-transparent opacity-60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10171D] via-transparent to-transparent opacity-60" />
           </div>
         ) : (
-          <div className="p-8 sm:p-12 rounded-3xl bg-[radial-gradient(circle_at_top_right,rgba(229,138,43,0.14),transparent_55%),#15171E] border border-white/10 shadow-2xl space-y-6">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[radial-gradient(circle_at_top_right,rgba(221, 161, 94,0.14),transparent_55%),#10171D] border border-white/10 shadow-2xl space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E58A2B]">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#DDA15E]">
                 {project.roleBadge || project.category}
               </span>
               {project.statusBadge && (
@@ -169,13 +169,13 @@ export const ProjectDetailClient = ({
               {project.architectureFlow.map((node, i) => (
                 <div
                   key={node}
-                  className="p-4 rounded-2xl bg-[#0B0C0E] border border-white/10 flex items-center gap-3"
+                  className="p-4 rounded-2xl bg-[#090D10] border border-white/10 flex items-center gap-3"
                 >
-                  <div className="p-2 rounded-xl bg-[#E58A2B]/15 text-[#E58A2B] font-mono text-xs font-bold">
+                  <div className="p-2 rounded-xl bg-[#DDA15E]/15 text-[#DDA15E] font-mono text-xs font-bold">
                     0{i + 1}
                   </div>
                   <span className="font-mono text-xs text-white font-semibold flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#E58A2B] shrink-0" />
+                    <Layers className="w-3.5 h-3.5 text-[#DDA15E] shrink-0" />
                     <span>{node}</span>
                   </span>
                 </div>
@@ -185,9 +185,9 @@ export const ProjectDetailClient = ({
         )}
 
         {/* Bento Grid Section 01: Product Strategy & Overview */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em] font-bold">
+            <span className="font-mono text-xs text-[#DDA15E] uppercase tracking-[0.2em] font-bold">
               {t("projectDetail.scopeLabel")}
             </span>
           </div>
@@ -199,7 +199,7 @@ export const ProjectDetailClient = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {project.descriptionPoints.map((pt, i) => (
               <div key={i} className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-2">
-                <div className="flex items-center gap-2 text-[#E58A2B] font-mono text-xs font-bold">
+                <div className="flex items-center gap-2 text-[#DDA15E] font-mono text-xs font-bold">
                   <span>{t("projectDetail.keyObjective")}{i + 1}</span>
                 </div>
                 <p className="text-gray-300 text-sm font-light leading-relaxed">{pt}</p>
@@ -209,9 +209,9 @@ export const ProjectDetailClient = ({
         </div>
 
         {/* Bento Grid Section 02: Core Application Features */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em] font-bold">
+            <span className="font-mono text-xs text-[#DDA15E] uppercase tracking-[0.2em] font-bold">
               {t("projectDetail.featuresLabel")}
             </span>
           </div>
@@ -224,12 +224,12 @@ export const ProjectDetailClient = ({
             {project.features.map((feat, i) => (
               <div
                 key={i}
-                className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-[#E58A2B]/40 transition-all space-y-3 group"
+                className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-[#DDA15E]/40 transition-all space-y-3 group"
               >
-                <div className="p-2.5 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] w-fit group-hover:scale-110 transition-transform">
+                <div className="p-2.5 rounded-xl bg-[#DDA15E]/10 text-[#DDA15E] w-fit group-hover:scale-110 transition-transform">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <h4 className="font-display text-base font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+                <h4 className="font-display text-base font-bold text-white group-hover:text-[#DDA15E] transition-colors">
                   {feat}
                 </h4>
               </div>
@@ -238,9 +238,9 @@ export const ProjectDetailClient = ({
         </div>
 
         {/* Bento Grid Section 03: Technology Stack */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em] font-bold">
+            <span className="font-mono text-xs text-[#DDA15E] uppercase tracking-[0.2em] font-bold">
               {t("projectDetail.stackLabel")}
             </span>
           </div>
@@ -252,7 +252,7 @@ export const ProjectDetailClient = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs">
             {/* Mobile Stack */}
             <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-              <div className="flex items-center gap-2 text-[#E58A2B] font-bold">
+              <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Smartphone className="w-4 h-4" />
                 <span>{t("projectDetail.mobileStack")}</span>
               </div>
@@ -267,7 +267,7 @@ export const ProjectDetailClient = ({
 
             {/* Backend Stack */}
             <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-              <div className="flex items-center gap-2 text-[#E58A2B] font-bold">
+              <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Server className="w-4 h-4" />
                 <span>{t("projectDetail.backendStack")}</span>
               </div>
@@ -282,7 +282,7 @@ export const ProjectDetailClient = ({
 
             {/* Tools & DB Stack */}
             <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-3">
-              <div className="flex items-center gap-2 text-[#E58A2B] font-bold">
+              <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Database className="w-4 h-4" />
                 <span>{t("projectDetail.databaseStack")}</span>
               </div>
@@ -299,7 +299,7 @@ export const ProjectDetailClient = ({
 
         {/* Bento Grid Section 04: Resolved Architecture Challenges */}
         {project.challenges.length > 0 && (
-          <div className="p-8 sm:p-10 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6">
+          <div className="p-8 sm:p-10 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs text-amber-400 uppercase tracking-[0.2em] font-bold">
                 {t("projectDetail.challengesLabel")}
@@ -329,16 +329,16 @@ export const ProjectDetailClient = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
           <Link
             href={`/project/${prevProject.id}`}
-            className="p-6 rounded-2xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/50 transition-all group flex items-center gap-4"
+            className="p-6 rounded-2xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 transition-all group flex items-center gap-4"
           >
-            <div className="p-3 rounded-full bg-white/5 text-gray-400 group-hover:text-[#E58A2B] group-hover:scale-110 transition-transform">
+            <div className="p-3 rounded-full bg-white/5 text-gray-400 group-hover:text-[#DDA15E] group-hover:scale-110 transition-transform">
               <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
             </div>
             <div>
               <span className="font-mono text-[10px] text-gray-500 uppercase tracking-wider block">
                 {t("projectDetail.previousCase")}
               </span>
-              <span className="font-display text-lg font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+              <span className="font-display text-lg font-bold text-white group-hover:text-[#DDA15E] transition-colors">
                 {prevProject.name}
               </span>
             </div>
@@ -346,17 +346,17 @@ export const ProjectDetailClient = ({
 
           <Link
             href={`/project/${nextProject.id}`}
-            className="p-6 rounded-2xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/50 transition-all group flex items-center justify-between gap-4 text-right rtl:text-left"
+            className="p-6 rounded-2xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 transition-all group flex items-center justify-between gap-4 text-right rtl:text-left"
           >
             <div className="flex-1">
               <span className="font-mono text-[10px] text-gray-500 uppercase tracking-wider block">
                 {t("projectDetail.nextCase")}
               </span>
-              <span className="font-display text-lg font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+              <span className="font-display text-lg font-bold text-white group-hover:text-[#DDA15E] transition-colors">
                 {nextProject.name}
               </span>
             </div>
-            <div className="p-3 rounded-full bg-white/5 text-gray-400 group-hover:text-[#E58A2B] group-hover:scale-110 transition-transform">
+            <div className="p-3 rounded-full bg-white/5 text-gray-400 group-hover:text-[#DDA15E] group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5 rtl:rotate-180" />
             </div>
           </Link>

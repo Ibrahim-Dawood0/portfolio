@@ -7,14 +7,13 @@ import { DeveloperTerminalModal } from "@/components/shared/DeveloperTerminalMod
 import { AboutSection } from "@/features/about/sections/AboutSection";
 import { ExperienceSection } from "@/features/about/sections/ExperienceSection";
 import { SkillsSection } from "@/features/about/sections/SkillsSection";
-import { ToolsSetupSection } from "@/features/stack/sections/ToolsSetupSection";
 import { CertificatesSection } from "@/features/recognition/sections/CertificatesSection";
 import { Footer } from "@/components/shared/Footer";
 
 export const metadata = {
   title: "About, Stack & Credentials · Ibrahim Nasser",
   description:
-    "Software Engineer & Flutter Developer specializing in Clean Architecture, BLoC state management, SOLID principles, and verified credentials.",
+    "Co-Founder & Technical Lead specializing in Clean Architecture, Flutter Mobile & Desktop POS, Python RAG, and verified credentials.",
 };
 
 export default function AboutPage() {
@@ -27,7 +26,6 @@ export default function AboutPage() {
         <AboutSection />
         <ExperienceSection />
         <SkillsSection />
-        <ToolsSetupSection />
         <CertificatesSection />
       </main>
       <DeveloperTerminalModal />

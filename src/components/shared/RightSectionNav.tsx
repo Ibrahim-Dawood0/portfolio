@@ -35,7 +35,6 @@ export const RightSectionNav = () => {
         { id: "about", label: t("rightNav.bioMatrix") },
         { id: "experience", label: t("rightNav.timeline") },
         { id: "skills", label: t("rightNav.capabilities") },
-        { id: "stack", label: t("rightNav.stack") },
         { id: "certificates", label: t("rightNav.credentials") },
         { id: "contact", label: t("rightNav.contact") },
       ];
@@ -100,7 +99,7 @@ export const RightSectionNav = () => {
   return (
     <nav
       aria-label="Floating section navigation"
-      className="fixed top-1/2 -translate-y-1/2 right-6 z-40 hidden xl:flex flex-col gap-3.5 items-end pointer-events-auto dir-ltr"
+      className="fixed top-1/2 -translate-y-1/2 right-5 2xl:right-10 z-40 hidden xl:flex flex-col gap-3.5 items-end pointer-events-auto dir-ltr"
       dir="ltr"
     >
       {sections.map((sec) => {
@@ -115,7 +114,7 @@ export const RightSectionNav = () => {
             <span
               className={`whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 ${
                 isActive
-                  ? "text-[#E58A2B] opacity-100 translate-x-0"
+                  ? "text-[#DDA15E] opacity-100 translate-x-0"
                   : "text-[#94A3B8] opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0"
               }`}
             >
@@ -125,7 +124,7 @@ export const RightSectionNav = () => {
             <span
               className={`w-6 h-[2px] rounded-full transition-transform duration-300 origin-right ${
                 isActive
-                  ? "bg-[#E58A2B] scale-x-100"
+                  ? "bg-[#DDA15E] scale-x-100"
                   : "bg-white/30 scale-x-50 group-hover:scale-x-100 group-hover:bg-white/70"
               }`}
             />

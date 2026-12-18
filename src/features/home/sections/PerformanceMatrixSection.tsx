@@ -122,7 +122,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
     <section id="performance" className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
       {/* Section Header */}
       <div className="max-w-3xl space-y-2 sm:space-y-3 mb-8 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold">
           <span className="text-[#94A3B8] font-mono font-bold">// 06</span>
           <span className="text-white/20">|</span>
           <span>{t("performanceMatrix.badge")}</span>
@@ -147,13 +147,13 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
               onClick={() => setActiveBenchmark(idx)}
               className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border text-left rtl:text-right transition-all duration-300 flex flex-col justify-between ${
                 isSelected
-                  ? "bg-[#15171E] border-[#E58A2B] shadow-xl scale-[1.01]"
+                  ? "bg-[#10171D] border-[#DDA15E] shadow-xl scale-[1.01]"
                   : "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]"
               }`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl ${isSelected ? "bg-[#E58A2B]/20 text-[#E58A2B]" : "bg-white/5 text-gray-400"}`}>
+                  <div className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl ${isSelected ? "bg-[#DDA15E]/20 text-[#DDA15E]" : "bg-white/5 text-gray-400"}`}>
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <span className="font-mono text-[9px] text-[#94A3B8] font-bold uppercase tracking-wider hidden sm:inline">
@@ -164,7 +164,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
               </div>
 
               <div className="mt-2 sm:mt-3 pt-2 border-t border-white/10 flex items-center justify-between">
-                <span className="font-mono text-xs sm:text-sm font-extrabold text-[#E58A2B]">{item.metric}</span>
+                <span className="font-mono text-xs sm:text-sm font-extrabold text-[#DDA15E]">{item.metric}</span>
               </div>
             </button>
           );
@@ -172,12 +172,12 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
       </div>
 
       {/* Active Benchmark Deep-Dive Panel */}
-      <div className="bg-[#15171E] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div className="bg-[#10171D] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
           {/* Left Column: Problem & Solution Breakdown (4 cols on lg) */}
           <div className="lg:col-span-4 space-y-4 sm:space-y-5">
             <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                 {current.badge}
               </span>
 
@@ -186,7 +186,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                 <button
                   onClick={() => setViewState("after")}
                   className={`px-3 py-1 rounded-full font-bold transition-all ${
-                    viewState === "after" ? "bg-[#E58A2B] text-black shadow-md" : "text-gray-400 hover:text-white"
+                    viewState === "after" ? "bg-[#DDA15E] text-black shadow-md" : "text-gray-400 hover:text-white"
                   }`}
                 >
                   After
@@ -208,8 +208,8 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             </div>
 
             {/* Metric Highlight Box */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0C0E] border border-[#E58A2B]/40 space-y-1">
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#E58A2B]">{current.metric}</div>
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#090D10] border border-[#DDA15E]/40 space-y-1">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#DDA15E]">{current.metric}</div>
               <p className="text-xs text-gray-300 font-light">{current.comparison}</p>
             </div>
 
@@ -228,10 +228,10 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
                 <motion.div
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-3.5 sm:p-4 rounded-xl bg-[#E58A2B]/10 border border-[#E58A2B]/30 space-y-1"
+                  className="p-3.5 sm:p-4 rounded-xl bg-[#DDA15E]/10 border border-[#DDA15E]/30 space-y-1"
                 >
-                  <span className="text-[#E58A2B] font-mono text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#E58A2B]" /> {t("performanceMatrix.optimizationAfter")}
+                  <span className="text-[#DDA15E] font-mono text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#DDA15E]" /> {t("performanceMatrix.optimizationAfter")}
                   </span>
                   <p className="text-gray-200 leading-relaxed">{current.solution}</p>
                 </motion.div>
@@ -241,7 +241,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             {/* Stats Row */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2">
               {current.stats.map((stat, i) => (
-                <div key={i} className="p-2.5 sm:p-3 rounded-xl bg-[#0B0C0E] border border-white/5 text-center space-y-0.5">
+                <div key={i} className="p-2.5 sm:p-3 rounded-xl bg-[#090D10] border border-white/5 text-center space-y-0.5">
                   <div className="font-mono text-[11px] sm:text-xs font-extrabold text-white">{stat.value}</div>
                   <div className="text-[9px] sm:text-[10px] text-gray-400 font-mono">{stat.label}</div>
                 </div>
@@ -251,7 +251,7 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
             {/* Mobile Code Snippet Toggle */}
             <button
               onClick={() => setShowMobileCode(!showMobileCode)}
-              className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#E58A2B]"
+              className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
             >
               <div className="flex items-center gap-2">
                 <Code2 className="w-4 h-4" />
@@ -263,16 +263,16 @@ WidgetsBinding.instance.addPostFrameCallback((_) {
 
           {/* Right Column: DevTools Dart Code Snippet (8 cols) */}
           <div className={`lg:col-span-8 bg-[#0C0D12] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-inner flex-col ${showMobileCode ? "flex" : "hidden lg:flex"}`}>
-            <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#15171E] border-b border-white/10 font-mono text-xs text-gray-400">
+            <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#10171D] border-b border-white/10 font-mono text-xs text-gray-400">
               <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#E58A2B]" />
+                <Zap className="w-4 h-4 text-[#DDA15E]" />
                 <span className="text-white font-bold">{current.id}_optimization.dart</span>
               </div>
 
               {/* 1-Tap Copy Code Button */}
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#E58A2B] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? "Copied!" : "Copy Code"}</span>

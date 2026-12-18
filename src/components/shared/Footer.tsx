@@ -58,27 +58,27 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
   return (
     <footer
       id={hideContactCard ? undefined : "contact"}
-      className="relative z-10 border-t border-white/10 bg-[#0B0C0E] text-gray-300 pt-14 sm:pt-20 pb-10 px-4 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative z-10 border-t border-white/10 bg-[#090D10] text-gray-300 pt-14 sm:pt-20 pb-10 overflow-hidden"
     >
       {/* Subtle Bottom-Right Warm Amber Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[220px] bg-[#E58A2B]/8 blur-[130px] rounded-full"
+        className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[220px] bg-[#DDA15E]/8 blur-[130px] rounded-full"
       />
 
-      <div className="max-w-7xl mx-auto space-y-14 sm:space-y-16 relative z-10">
+      <div className="shell-container space-y-14 sm:space-y-16 relative z-10">
         {/* Editorial Conversion CTA Band */}
         {!hideContactCard && (
           <div className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E58A2B]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]" aria-hidden="true" />
                 <span>{t("footer.available")}</span>
               </div>
 
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">
                 {t("footer.headline")}{" "}
-                <span className="italic font-semibold text-[#E58A2B] rtl:not-italic">
+                <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
                   {t("footer.headlineAccent")}
                 </span>
               </h2>
@@ -92,7 +92,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-[#E58A2B]/20 group"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-[#DDA15E]/20 group"
                 >
                   <span>{t("footer.startProject")}</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
@@ -102,9 +102,9 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#15171E] border border-white/15 hover:border-[#E58A2B] text-white font-mono text-xs sm:text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#10171D] border border-white/15 hover:border-[#DDA15E] text-white font-mono text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  <Whatsapp className="w-4 h-4 text-[#E58A2B]" />
+                  <Whatsapp className="w-4 h-4 text-[#DDA15E]" />
                   <span>{t("footer.whatsappCta")}</span>
                 </a>
               </div>
@@ -113,12 +113,12 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#15171E]/80 border border-white/10 hover:border-[#E58A2B]/50 font-mono text-xs text-gray-300 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#10171D]/80 border border-white/10 hover:border-[#DDA15E]/50 font-mono text-xs text-gray-300 hover:text-white transition-colors cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <Copy className="w-3.5 h-3.5 text-[#DDA15E]" />
                 )}
                 <span>{copied ? t("footer.emailCopied") : personalInfo.email}</span>
               </button>
@@ -136,7 +136,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               className="dir-ltr inline-flex items-center font-display text-2xl sm:text-3xl font-bold tracking-tight text-white group"
             >
               <span>Ibrahim</span>
-              <span className="text-[#E58A2B] group-hover:translate-x-0.5 transition-transform">.Nasser</span>
+              <span className="text-[#DDA15E] group-hover:translate-x-0.5 transition-transform">.Nasser</span>
             </Link>
 
             <p className="text-gray-400 text-sm font-light leading-relaxed max-w-sm">
@@ -145,7 +145,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-gray-400 pt-1">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#E58A2B]" />
+                <MapPin className="w-3.5 h-3.5 text-[#DDA15E]" />
                 <span>{t("hero.location")}</span>
               </span>
               <span className="text-white/20">·</span>
@@ -160,7 +160,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Pages Column (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#E58A2B] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
               {t("footer.navigation")}
             </p>
             <ul className="space-y-2.5 text-sm font-mono">
@@ -194,7 +194,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Flagship Work Column (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#E58A2B] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
               {t("footer.caseStudies")}
             </p>
             <ul className="space-y-2.5 text-sm font-mono">
@@ -223,7 +223,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Direct Channels Column (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#E58A2B] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
               {t("footer.connectLabel")}
             </p>
             <ul className="space-y-2.5 text-sm font-mono">
@@ -234,7 +234,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
                 >
-                  <Github className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <Github className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>GitHub</span>
                 </a>
               </li>
@@ -245,7 +245,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <Linkedin className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>LinkedIn</span>
                 </a>
               </li>
@@ -256,7 +256,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#E58A2B]" />
+                  <Download className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>{t("footer.cvPdf")}</span>
                 </a>
               </li>
@@ -273,10 +273,10 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] text-gray-300 hover:text-[#E58A2B] transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-all active:scale-95 cursor-pointer"
           >
             <span>{t("footer.backToTop")}</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#E58A2B]" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#DDA15E]" />
           </button>
         </div>
       </div>

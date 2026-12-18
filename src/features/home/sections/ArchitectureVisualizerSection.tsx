@@ -17,8 +17,8 @@ export const ArchitectureVisualizerSection = () => {
       name: t("architectureVisualizer.layer1Name"),
       subtitle: t("architectureVisualizer.layer1Subtitle"),
       icon: Cpu,
-      borderColor: "border-[#E58A2B]",
-      textColor: "text-[#E58A2B]",
+      borderColor: "border-[#DDA15E]",
+      textColor: "text-[#DDA15E]",
       summary: t("architectureVisualizer.layer1Summary"),
       code: `// Presentation: Reactive BLoC State Builder
 BlocBuilder<AuthBloc, AuthState>(
@@ -40,8 +40,8 @@ BlocBuilder<AuthBloc, AuthState>(
       name: t("architectureVisualizer.layer2Name"),
       subtitle: t("architectureVisualizer.layer2Subtitle"),
       icon: ShieldCheck,
-      borderColor: "border-[#E58A2B]",
-      textColor: "text-[#E58A2B]",
+      borderColor: "border-[#DDA15E]",
+      textColor: "text-[#DDA15E]",
       summary: t("architectureVisualizer.layer2Summary"),
       code: `// Domain: Pure Business Use Case
 class GetUserProfileUseCase implements UseCase<UserEntity, String> {
@@ -64,8 +64,8 @@ class GetUserProfileUseCase implements UseCase<UserEntity, String> {
       name: t("architectureVisualizer.layer3Name"),
       subtitle: t("architectureVisualizer.layer3Subtitle"),
       icon: Database,
-      borderColor: "border-[#E58A2B]/60",
-      textColor: "text-[#E58A2B]",
+      borderColor: "border-[#DDA15E]/60",
+      textColor: "text-[#DDA15E]",
       summary: t("architectureVisualizer.layer3Summary"),
       code: `// Data: Repository Implementation with Offline Cache Strategy
 class UserRepositoryImpl implements IUserRepository {
@@ -102,7 +102,7 @@ class UserRepositoryImpl implements IUserRepository {
   return (
     <section id="architecture" className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]">
       <div className="max-w-3xl space-y-2 sm:space-y-3 mb-8 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold">
           <span className="text-[#94A3B8] font-mono font-bold">// 04</span>
           <span className="text-white/20">|</span>
           <span>{t("architectureVisualizer.badge")}</span>
@@ -127,7 +127,7 @@ class UserRepositoryImpl implements IUserRepository {
               onClick={() => setActiveLayer(layer.id as typeof activeLayer)}
               className={`relative p-3 sm:p-5 rounded-xl sm:rounded-2xl border text-center sm:text-left sm:rtl:text-right transition-all duration-300 ${
                 isSelected
-                  ? `bg-[#15171E] ${layer.borderColor} shadow-xl scale-[1.01]`
+                  ? `bg-[#10171D] ${layer.borderColor} shadow-xl scale-[1.01]`
                   : "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]"
               }`}
             >
@@ -154,7 +154,7 @@ class UserRepositoryImpl implements IUserRepository {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -15 }}
           transition={{ duration: 0.3 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-[#15171E]/90 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 backdrop-blur-xl shadow-2xl"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-[#10171D]/90 border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-7 backdrop-blur-xl shadow-2xl"
         >
           {/* Left Column: Architectural Specs (4 cols on lg) */}
           <div className="lg:col-span-4 space-y-4 sm:space-y-5 flex flex-col justify-between">
@@ -185,7 +185,7 @@ class UserRepositoryImpl implements IUserRepository {
             {/* Mobile Code Snippet Toggle */}
             <button
               onClick={() => setShowMobileCode(!showMobileCode)}
-              className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#E58A2B]"
+              className="lg:hidden flex items-center justify-between w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#DDA15E]"
             >
               <div className="flex items-center gap-2">
                 <Code2 className="w-4 h-4" />
@@ -197,16 +197,16 @@ class UserRepositoryImpl implements IUserRepository {
 
           {/* Right Column: Code Snippet Viewer (8 cols) */}
           <div className={`lg:col-span-8 bg-[#0C0D12] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-inner flex-col ${showMobileCode ? "flex" : "hidden lg:flex"}`}>
-            <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#15171E] border-b border-white/10 font-mono text-xs text-gray-400">
+            <div className="flex items-center justify-between px-4 py-2.5 sm:py-3 bg-[#10171D] border-b border-white/10 font-mono text-xs text-gray-400">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#E58A2B]" />
+                <Code2 className="w-4 h-4 text-[#DDA15E]" />
                 <span className="text-white font-bold">{current.id}_impl.dart</span>
               </div>
 
               {/* 1-Tap Copy Code Button */}
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#E58A2B] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-[#DDA15E] hover:text-black transition-colors text-gray-300 font-mono text-[10px] font-bold"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? "Copied!" : "Copy Code"}</span>

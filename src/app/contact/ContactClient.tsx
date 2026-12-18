@@ -77,7 +77,7 @@ export function ContactClient() {
       particleCount: 90,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ["#E58A2B", "#F5A642", "#FFFFFF"],
+      colors: ["#DDA15E", "#E9B97E", "#FFFFFF"],
     });
 
     setTimeout(() => {
@@ -96,7 +96,7 @@ export function ContactClient() {
         {/* Primary Contact & Project Inquiry Section */}
         <section id="contact-form" className="space-y-12">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{t("contact.badge")}</span>
             </div>
@@ -118,8 +118,8 @@ export function ContactClient() {
               transition={{ duration: 0.4 }}
               className="lg:col-span-5 space-y-5"
             >
-              <div className="p-5 rounded-2xl bg-[#15171E] border border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E58A2B]">
+              <div className="p-5 rounded-2xl bg-[#10171D] border border-white/10 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#DDA15E]">
                   <Clock className="w-4 h-4" />
                   <span>{t("contactPage.responseBadge")}</span>
                 </div>
@@ -133,48 +133,48 @@ export function ContactClient() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-5 rounded-2xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 transition-all text-white group shadow-lg"
+                className="flex items-center justify-between p-5 rounded-2xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 transition-all text-white group shadow-lg"
               >
                 <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] group-hover:scale-110 transition-transform">
+                  <div className="p-3 rounded-xl bg-[#DDA15E]/10 text-[#DDA15E] group-hover:scale-110 transition-transform">
                     <Whatsapp className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#E58A2B] uppercase tracking-wider block font-bold">
+                    <span className="text-[10px] font-mono text-[#DDA15E] uppercase tracking-wider block font-bold">
                       {t("contact.whatsappCardLabel")}
                     </span>
-                    <span className="font-bold text-sm sm:text-base group-hover:text-[#E58A2B] transition-colors dir-ltr inline-block" dir="ltr">
+                    <span className="font-bold text-sm sm:text-base group-hover:text-[#DDA15E] transition-colors dir-ltr inline-block" dir="ltr">
                       {personalInfo.phone}
                     </span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#E58A2B] transition-colors" />
+                <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#DDA15E] transition-colors" />
               </a>
 
               {/* Email Card */}
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center justify-between p-5 rounded-2xl bg-[#15171E] border border-white/10 hover:border-[#E58A2B]/60 transition-all text-white group shadow-lg"
+                className="flex items-center justify-between p-5 rounded-2xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 transition-all text-white group shadow-lg"
               >
                 <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-xl bg-[#E58A2B]/10 text-[#E58A2B] group-hover:scale-110 transition-transform">
+                  <div className="p-3 rounded-xl bg-[#DDA15E]/10 text-[#DDA15E] group-hover:scale-110 transition-transform">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#E58A2B] uppercase tracking-wider block font-bold">
+                    <span className="text-[10px] font-mono text-[#DDA15E] uppercase tracking-wider block font-bold">
                       {t("contact.emailCardLabel")}
                     </span>
-                    <span className="font-bold text-sm sm:text-base group-hover:text-[#E58A2B] transition-colors">
+                    <span className="font-bold text-sm sm:text-base group-hover:text-[#DDA15E] transition-colors">
                       {personalInfo.email}
                     </span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#E58A2B] transition-colors" />
+                <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#DDA15E] transition-colors" />
               </a>
 
               {/* Location Card */}
-              <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#15171E] border border-white/10 text-white shadow-lg">
-                <div className="p-3 rounded-xl bg-white/5 text-[#E58A2B]">
+              <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#10171D] border border-white/10 text-white shadow-lg">
+                <div className="p-3 rounded-xl bg-white/5 text-[#DDA15E]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -191,7 +191,7 @@ export function ContactClient() {
                   href={personalInfo.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] hover:text-[#E58A2B] text-gray-300 font-mono text-xs font-semibold transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>
@@ -201,7 +201,7 @@ export function ContactClient() {
                   href={personalInfo.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#15171E] border border-white/10 hover:border-[#E58A2B] hover:text-[#E58A2B] text-gray-300 font-mono text-xs font-semibold transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -211,7 +211,7 @@ export function ContactClient() {
                   href={personalInfo.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/30 hover:bg-[#E58A2B] hover:text-black text-[#E58A2B] font-mono text-xs font-bold transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/30 hover:bg-[#DDA15E] hover:text-black text-[#DDA15E] font-mono text-xs font-bold transition-all"
                 >
                   <Download className="w-4 h-4" />
                   <span>{t("hero.downloadResume")}</span>
@@ -224,7 +224,7 @@ export function ContactClient() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
-              className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#15171E] border border-white/10 shadow-2xl space-y-6"
+              className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#10171D] border border-white/10 shadow-2xl space-y-6"
             >
               <h2 className="font-display text-2xl font-bold text-white">
                 {t("contact.formTitle")}
@@ -232,7 +232,7 @@ export function ContactClient() {
 
               {submitted ? (
                 <div className="py-14 text-center space-y-3">
-                  <CheckCircle className="w-16 h-16 text-[#E58A2B] mx-auto animate-bounce" />
+                  <CheckCircle className="w-16 h-16 text-[#DDA15E] mx-auto animate-bounce" />
                   <h3 className="font-display text-2xl font-bold text-white">
                     {t("contact.successTitle")}
                   </h3>
@@ -255,8 +255,8 @@ export function ContactClient() {
                           onClick={() => setSelectedScope(scope.id)}
                           className={`px-3.5 py-2 rounded-full font-mono text-xs transition-all cursor-pointer ${
                             selectedScope === scope.id
-                              ? "bg-[#E58A2B] text-black font-bold shadow-md shadow-[#E58A2B]/20"
-                              : "bg-[#0B0C0E] border border-white/10 text-gray-300 hover:border-[#E58A2B]/50"
+                              ? "bg-[#DDA15E] text-black font-bold shadow-md shadow-[#DDA15E]/20"
+                              : "bg-[#090D10] border border-white/10 text-gray-300 hover:border-[#DDA15E]/50"
                           }`}
                         >
                           {scope.label}
@@ -279,7 +279,7 @@ export function ContactClient() {
                           className={`px-3.5 py-2 rounded-full font-mono text-xs transition-all cursor-pointer ${
                             selectedEngagement === eng.id
                               ? "bg-white text-black font-bold"
-                              : "bg-[#0B0C0E] border border-white/10 text-gray-300 hover:border-white/30"
+                              : "bg-[#090D10] border border-white/10 text-gray-300 hover:border-white/30"
                           }`}
                         >
                           {eng.label}
@@ -299,7 +299,7 @@ export function ContactClient() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder={t("contact.namePlaceholder")}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10 focus:border-[#E58A2B] focus:outline-none text-white text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#090D10] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors"
                       />
                     </div>
 
@@ -313,7 +313,7 @@ export function ContactClient() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder={t("contact.emailPlaceholder")}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10 focus:border-[#E58A2B] focus:outline-none text-white text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#090D10] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors"
                       />
                     </div>
                   </div>
@@ -328,13 +328,13 @@ export function ContactClient() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={t("contact.messagePlaceholder")}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10 focus:border-[#E58A2B] focus:outline-none text-white text-sm transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#090D10] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-bold text-sm shadow-lg shadow-[#E58A2B]/20 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-bold text-sm shadow-lg shadow-[#DDA15E]/20 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>{t("contact.sendButton")}</span>
@@ -348,7 +348,7 @@ export function ContactClient() {
         {/* Client Engagement FAQ Section */}
         <section id="faq" className="pt-12 border-t border-white/[0.06] space-y-8">
           <div className="max-w-2xl space-y-2">
-            <p className="font-mono text-xs text-[#E58A2B] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs text-[#DDA15E] uppercase tracking-[0.2em]">
               {t("contactPage.faqBadge")}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -362,7 +362,7 @@ export function ContactClient() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-[#15171E] border border-white/10 overflow-hidden transition-colors hover:border-[#E58A2B]/40"
+                  className="rounded-2xl bg-[#10171D] border border-white/10 overflow-hidden transition-colors hover:border-[#DDA15E]/40"
                 >
                   <button
                     type="button"
@@ -374,7 +374,7 @@ export function ContactClient() {
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#E58A2B] shrink-0 transition-transform duration-300 ${
+                      className={`w-4 h-4 text-[#DDA15E] shrink-0 transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />

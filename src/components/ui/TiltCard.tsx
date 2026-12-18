@@ -85,7 +85,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = "" }) 
       <div
         className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-30"
         style={{
-          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(229, 138, 43, 0.2), transparent 80%)`,
+          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(221, 161, 94, 0.2), transparent 80%)`,
         }}
       />
 

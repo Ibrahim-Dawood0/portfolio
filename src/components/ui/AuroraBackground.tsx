@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { BREAKPOINTS } from "@/core/responsive/breakpoints";
 
 interface DustParticle {
   x: number;
@@ -31,7 +32,7 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
 
     const isTouchDevice =
       typeof window !== "undefined" &&
-      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < BREAKPOINTS.md);
 
     const handleVisibilityChange = () => {
       isTabActive = !document.hidden;
@@ -56,9 +57,15 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
 
     const initParticles = () => {
       particles.length = 0;
-      const isMobile = window.innerWidth < 768;
-      // Drastically reduce particle count on mobile for smooth 60fps rendering
-      const divider = isMobile ? 35000 : 10000;
+      const w = window.innerWidth;
+      const divider =
+        w < BREAKPOINTS.md
+          ? 36000 // Mobile: minimal particle count for 60fps battery efficiency
+          : w < BREAKPOINTS.lg
+          ? 20000 // Tablet: balanced ambient density
+          : w >= BREAKPOINTS.xxl
+          ? 12500 // XXL Wide monitors
+          : 10000; // Standard Laptop/Desktop
       const count = Math.floor((canvas.width * canvas.height) / divider);
 
       for (let i = 0; i < count; i++) {
@@ -97,8 +104,8 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 1. Dark Charcoal Base (#0B0C0E)
-      ctx.fillStyle = "#0B0C0E";
+      // 1. Deep Obsidian Petrol Base (#090D10)
+      ctx.fillStyle = "#090D10";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // 2. Interactive Mouse Torch Spotlight (Desktop only)
@@ -114,9 +121,9 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
           currentMouseY,
           350
         );
-        mouseGlow.addColorStop(0, "rgba(229, 138, 43, 0.10)");
-        mouseGlow.addColorStop(0.5, "rgba(180, 95, 20, 0.03)");
-        mouseGlow.addColorStop(1, "rgba(11, 12, 14, 0)");
+        mouseGlow.addColorStop(0, "rgba(221, 161, 94, 0.10)");
+        mouseGlow.addColorStop(0.5, "rgba(42, 111, 125, 0.04)");
+        mouseGlow.addColorStop(1, "rgba(9, 13, 16, 0)");
 
         ctx.fillStyle = mouseGlow;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -165,28 +172,28 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0B0C0E] text-[#F3F4F6] overflow-x-clip font-sans grain-overlay">
+    <div className="relative min-h-screen w-full bg-[#090D10] text-[#F3F5F6] overflow-x-clip font-sans grain-overlay">
       {/* Canvas for interactive dust specks & mouse spotlight */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-0"
       />
 
-      {/* Top-Right Ambient Warm Gold Radial Glow */}
+      {/* Top-Right Ambient Champagne Gold Radial Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed right-[8%] top-[15%] z-0 h-[65vh] w-[65vh] rounded-full opacity-25 blur-[120px]"
         style={{
-          background: "radial-gradient(circle, #E58A2B 0%, transparent 65%)",
+          background: "radial-gradient(circle, #DDA15E 0%, transparent 65%)",
         }}
       />
 
-      {/* Bottom-Left Subtle Ambient Glow */}
+      {/* Bottom-Left Deep Petrol Teal Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-[5%] bottom-[10%] z-0 h-[50vh] w-[50vh] rounded-full opacity-15 blur-[120px]"
+        className="pointer-events-none fixed left-[5%] bottom-[10%] z-0 h-[55vh] w-[55vh] rounded-full opacity-20 blur-[120px]"
         style={{
-          background: "radial-gradient(circle, #1E2D50 0%, transparent 65%)",
+          background: "radial-gradient(circle, #2A6F7D 0%, transparent 65%)",
         }}
       />
 

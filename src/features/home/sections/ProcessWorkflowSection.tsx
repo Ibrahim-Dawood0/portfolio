@@ -74,8 +74,8 @@ function TimelineStepCard({
         aria-hidden="true"
         className={`absolute start-0 top-6 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all duration-300 z-10 ${
           isActive
-            ? "bg-[#E58A2B] border-[#F5A642] text-black scale-110 shadow-[0_0_24px_rgba(229,138,43,0.55)]"
-            : "bg-[#15171E] border-white/20 text-gray-300 group-hover:border-[#E58A2B]/60"
+            ? "bg-[#DDA15E] border-[#E9B97E] text-black scale-110 shadow-[0_0_24px_rgba(221, 161, 94,0.55)]"
+            : "bg-[#10171D] border-white/20 text-gray-300 group-hover:border-[#DDA15E]/60"
         }`}
       >
         <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -85,27 +85,27 @@ function TimelineStepCard({
       <div
         className={`rounded-3xl p-6 sm:p-8 border transition-all duration-300 space-y-4 ${
           isActive
-            ? "bg-[#15171E] border-[#E58A2B]/60 shadow-2xl shadow-[#E58A2B]/10"
-            : "bg-[#15171E]/55 border-white/10 hover:border-white/25"
+            ? "bg-[#10171D] border-[#DDA15E]/60 shadow-2xl shadow-[#DDA15E]/10"
+            : "bg-[#10171D]/55 border-white/10 hover:border-white/25"
         }`}
       >
         {/* Top Meta Row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="font-bold text-[#E58A2B] uppercase tracking-widest">
+            <span className="font-bold text-[#DDA15E] uppercase tracking-widest">
               {t("common.step")} {item.step}
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0C0E] border border-white/10 font-mono text-[11px] font-semibold text-gray-300">
-            <Clock className="w-3.5 h-3.5 text-[#E58A2B]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10] border border-white/10 font-mono text-[11px] font-semibold text-gray-300">
+            <Clock className="w-3.5 h-3.5 text-[#DDA15E]" />
             <span>{item.duration}</span>
           </span>
         </div>
 
         {/* Title & Description */}
         <div className="space-y-2">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#E58A2B] transition-colors">
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#DDA15E] transition-colors">
             {item.title}
           </h3>
           <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
@@ -120,7 +120,7 @@ function TimelineStepCard({
               key={i}
               className="flex items-start gap-2 text-xs sm:text-sm text-gray-300 font-light"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#E58A2B] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#DDA15E] shrink-0 mt-0.5" />
               <span>{cp}</span>
             </li>
           ))}
@@ -129,7 +129,7 @@ function TimelineStepCard({
         {/* Concrete Deliverable Pill */}
         <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
           <span className="text-gray-400">{t("workflow.outputPrefix")}</span>
-          <span className="px-3 py-1 rounded-full bg-[#E58A2B]/15 border border-[#E58A2B]/30 text-[#E58A2B] font-bold">
+          <span className="px-3 py-1 rounded-full bg-[#DDA15E]/15 border border-[#DDA15E]/30 text-[#DDA15E] font-bold">
             {item.deliverable}
           </span>
         </div>
@@ -212,13 +212,13 @@ export const ProcessWorkflowSection = () => {
   return (
     <section
       id="process"
-      className="py-14 sm:py-20 md:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+      className="section-spacing shell-container border-b border-white/[0.06]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Sticky Left/Start Editorial Summary & Live Scroll Progress */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E58A2B]/10 border border-[#E58A2B]/20 text-[#E58A2B] text-xs font-mono font-semibold uppercase tracking-[0.2em]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase tracking-[0.2em]">
               <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
               <span className="text-white/20">|</span>
               <span>{t("workflow.badge")}</span>
@@ -234,13 +234,13 @@ export const ProcessWorkflowSection = () => {
           </div>
 
           {/* Live Scroll Progress & Active Deliverable Card */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-[#15171E] border border-white/10 space-y-5 shadow-2xl">
+          <div className="p-5 sm:p-6 rounded-3xl bg-[#10171D] border border-white/10 space-y-5 shadow-2xl">
             <div className="space-y-2">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-gray-400 uppercase tracking-wider">
                   {t("workflow.progressLabel")}
                 </span>
-                <span className="text-[#E58A2B] font-bold">
+                <span className="text-[#DDA15E] font-bold">
                   {current.step} / 0{steps.length}
                 </span>
               </div>
@@ -249,7 +249,7 @@ export const ProcessWorkflowSection = () => {
               <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                 <motion.div
                   style={{ scaleX: smoothProgress }}
-                  className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-[#E58A2B] to-[#F5A642]"
+                  className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-[#DDA15E] to-[#E9B97E]"
                 />
               </div>
             </div>
@@ -263,8 +263,8 @@ export const ProcessWorkflowSection = () => {
                   onClick={() => handleJumpToStep(idx)}
                   className={`py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                     activeStep === idx
-                      ? "bg-[#E58A2B] text-black shadow-md shadow-[#E58A2B]/25"
-                      : "bg-[#0B0C0E] border border-white/10 text-gray-400 hover:text-white"
+                      ? "bg-[#DDA15E] text-black shadow-md shadow-[#DDA15E]/25"
+                      : "bg-[#090D10] border border-white/10 text-gray-400 hover:text-white"
                   }`}
                 >
                   {s.step}
@@ -273,9 +273,9 @@ export const ProcessWorkflowSection = () => {
             </div>
 
             {/* Active Phase Deliverable Summary */}
-            <div className="p-4 rounded-2xl bg-[#0B0C0E] border border-[#E58A2B]/30 space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#090D10] border border-[#DDA15E]/30 space-y-1.5">
               <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="text-[#E58A2B] font-bold uppercase tracking-wider">
+                <span className="text-[#DDA15E] font-bold uppercase tracking-wider">
                   {current.title}
                 </span>
                 <span className="text-gray-400">{current.duration}</span>
@@ -287,7 +287,7 @@ export const ProcessWorkflowSection = () => {
 
             <Link
               href="/contact"
-              className="w-full py-3 rounded-full bg-[#E58A2B] hover:bg-[#F5A642] text-black font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#E58A2B]/20 group"
+              className="w-full py-3 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#DDA15E]/20 group"
             >
               <span>{t("workflow.startPhaseCta")}</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
@@ -307,7 +307,7 @@ export const ProcessWorkflowSection = () => {
           <motion.div
             aria-hidden="true"
             style={{ scaleY: smoothProgress }}
-            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] origin-top bg-gradient-to-b from-[#E58A2B] via-[#F5A642] to-[#E58A2B] rounded-full shadow-[0_0_12px_rgba(229,138,43,0.6)]"
+            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] origin-top bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#DDA15E] rounded-full shadow-[0_0_12px_rgba(221, 161, 94,0.6)]"
           />
 
           {steps.map((item, idx) => (

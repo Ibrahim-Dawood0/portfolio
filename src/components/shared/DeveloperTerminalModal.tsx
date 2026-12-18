@@ -15,10 +15,10 @@ export const DeveloperTerminalModal = () => {
       cmd: "welcome",
       output: (
         <div className="space-y-1 text-gray-300">
-          <p className="text-[#E58A2B] font-bold">
+          <p className="text-[#DDA15E] font-bold">
             {t("terminal.welcomeTitle")}
           </p>
-          <p>{t("terminal.welcomeHint")} <span className="text-[#E58A2B] font-bold">{t("terminal.helpCmd")}</span> {t("terminal.toListCmds")}</p>
+          <p>{t("terminal.welcomeHint")} <span className="text-[#DDA15E] font-bold">{t("terminal.helpCmd")}</span> {t("terminal.toListCmds")}</p>
         </div>
       ),
     },
@@ -54,13 +54,13 @@ export const DeveloperTerminalModal = () => {
       case "help":
         response = (
           <div className="space-y-1 text-xs font-mono">
-            <p className="text-[#E58A2B] font-bold">{t("terminal.availableCmds")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdProjects")}</span> {t("terminal.cmdProjectsDesc")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdSkills")}</span> {t("terminal.cmdSkillsDesc")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdBio")}</span> {t("terminal.cmdBioDesc")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdContact")}</span> {t("terminal.cmdContactDesc")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdClear")}</span> {t("terminal.cmdClearDesc")}</p>
-            <p><span className="text-[#E58A2B] font-bold">{t("terminal.cmdExit")}</span> {t("terminal.cmdExitDesc")}</p>
+            <p className="text-[#DDA15E] font-bold">{t("terminal.availableCmds")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdProjects")}</span> {t("terminal.cmdProjectsDesc")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdSkills")}</span> {t("terminal.cmdSkillsDesc")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdBio")}</span> {t("terminal.cmdBioDesc")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdContact")}</span> {t("terminal.cmdContactDesc")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdClear")}</span> {t("terminal.cmdClearDesc")}</p>
+            <p><span className="text-[#DDA15E] font-bold">{t("terminal.cmdExit")}</span> {t("terminal.cmdExitDesc")}</p>
           </div>
         );
         break;
@@ -68,7 +68,7 @@ export const DeveloperTerminalModal = () => {
       case "projects":
         response = (
           <div className="space-y-1 text-xs font-mono">
-            <p className="text-[#E58A2B] font-bold">{t("terminal.shippedProjects")} ({projects.length}):</p>
+            <p className="text-[#DDA15E] font-bold">{t("terminal.shippedProjects")} ({projects.length}):</p>
             {projects.map((p, i) => (
               <p key={p.id} className="text-gray-300">
                 [{i + 1}] <span className="text-white font-bold">{p.name}</span> ({p.category}) — {p.skillsUsed.join(", ")}
@@ -81,10 +81,10 @@ export const DeveloperTerminalModal = () => {
       case "skills":
         response = (
           <div className="space-y-2 text-xs font-mono">
-            <p className="text-[#E58A2B] font-bold">{t("terminal.engineeringStack")}</p>
+            <p className="text-[#DDA15E] font-bold">{t("terminal.engineeringStack")}</p>
             {skillCategories.map((c) => (
               <p key={c.title} className="text-gray-300">
-                <span className="text-[#E58A2B] font-bold">{c.title}:</span> {c.skills.join(", ")}
+                <span className="text-[#DDA15E] font-bold">{c.title}:</span> {c.skills.join(", ")}
               </p>
             ))}
           </div>
@@ -102,8 +102,8 @@ export const DeveloperTerminalModal = () => {
       case "contact":
         response = (
           <div className="space-y-1 text-xs font-mono text-gray-300">
-            <p>{t("terminal.emailLabel")} <a href={`mailto:${personalInfo.email}`} className="text-[#E58A2B] hover:underline">{personalInfo.email}</a></p>
-            <p>{t("terminal.phoneLabel")} <span className="text-[#E58A2B]">{personalInfo.phone}</span></p>
+            <p>{t("terminal.emailLabel")} <a href={`mailto:${personalInfo.email}`} className="text-[#DDA15E] hover:underline">{personalInfo.email}</a></p>
+            <p>{t("terminal.phoneLabel")} <span className="text-[#DDA15E]">{personalInfo.phone}</span></p>
             <p>{t("terminal.locationLabel")} <span className="text-white">{personalInfo.location}</span></p>
           </div>
         );
@@ -141,15 +141,15 @@ export const DeveloperTerminalModal = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-[#0C0D12] border border-[#E58A2B]/40 rounded-2xl shadow-2xl overflow-hidden text-white flex flex-col h-[85vh] sm:h-[480px]"
+              className="relative w-full max-w-2xl bg-[#0C0D12] border border-[#DDA15E]/40 rounded-2xl shadow-2xl overflow-hidden text-white flex flex-col h-[85vh] sm:h-[480px]"
             >
               {/* Header Bar */}
-              <div className="flex items-center justify-between px-4 py-3 bg-[#15171E] border-b border-white/10">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#10171D] border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1.5">
                     <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
                     <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-[#E58A2B]/80 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-[#DDA15E]/80 inline-block" />
                   </div>
                   <span className="font-mono text-xs text-gray-400 ml-2 rtl:ml-0 rtl:mr-2">
                     ibrahim@portfolio:~
@@ -169,7 +169,7 @@ export const DeveloperTerminalModal = () => {
                 {history.map((item, idx) => (
                   <div key={idx} className="space-y-1">
                     {item.cmd !== "welcome" && (
-                      <div className="flex items-center gap-2 text-[#E58A2B]">
+                      <div className="flex items-center gap-2 text-[#DDA15E]">
                         <span>ibrahim@portfolio:~$</span>
                         <span className="text-white font-bold">{item.cmd}</span>
                       </div>
@@ -183,9 +183,9 @@ export const DeveloperTerminalModal = () => {
               {/* Terminal Input Form */}
               <form
                 onSubmit={handleCommand}
-                className="p-3 bg-[#15171E] border-t border-white/10 flex items-center gap-2 font-mono text-xs"
+                className="p-3 bg-[#10171D] border-t border-white/10 flex items-center gap-2 font-mono text-xs"
               >
-                <span className="text-[#E58A2B] font-bold">ibrahim@portfolio:~$</span>
+                <span className="text-[#DDA15E] font-bold">ibrahim@portfolio:~$</span>
                 <input
                   type="text"
                   value={input}
@@ -194,7 +194,7 @@ export const DeveloperTerminalModal = () => {
                   className="flex-1 bg-transparent border-none outline-none text-white font-mono placeholder:text-gray-500"
                   autoFocus
                 />
-                <button type="submit" className="text-gray-400 hover:text-[#E58A2B]">
+                <button type="submit" className="text-gray-400 hover:text-[#DDA15E]">
                   <CornerDownLeft className="w-4 h-4 rtl:rotate-180" />
                 </button>
               </form>

@@ -26,20 +26,20 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 18 }}
             transition={{ duration: 0.22 }}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#15171E] border border-[#E58A2B]/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl space-y-6"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#10171D] border border-[#DDA15E]/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl space-y-6"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 end-4 p-2 rounded-full bg-white/10 hover:bg-[#E58A2B] hover:text-black text-gray-300 transition-colors cursor-pointer"
+              className="absolute top-4 end-4 p-2 rounded-full bg-white/10 hover:bg-[#DDA15E] hover:text-black text-gray-300 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-2 pe-10">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="px-3 py-1 rounded-full bg-[#E58A2B]/20 text-[#E58A2B] font-bold uppercase">
+                <span className="px-3 py-1 rounded-full bg-[#DDA15E]/20 text-[#DDA15E] font-bold uppercase">
                   {project.category}
                 </span>
                 {project.roleBadge && (
@@ -56,16 +56,16 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
 
             {/* Core Features */}
             <div>
-              <p className="text-xs font-mono font-bold text-[#E58A2B] uppercase tracking-wider mb-3 flex items-center gap-2">
+              <p className="text-xs font-mono font-bold text-[#DDA15E] uppercase tracking-wider mb-3 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" /> {t("featuredProjects.coreFeatures")}
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
                 {project.features.map((feat, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2 bg-[#0B0C0E] p-3 rounded-xl border border-white/10 font-light"
+                    className="flex items-start gap-2 bg-[#090D10] p-3 rounded-xl border border-white/10 font-light"
                   >
-                    <span className="text-[#E58A2B] font-bold">•</span>
+                    <span className="text-[#DDA15E] font-bold">•</span>
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -74,7 +74,7 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
 
             {/* Tech Stack */}
             <div>
-              <p className="text-xs font-mono font-bold text-[#E58A2B] uppercase tracking-wider mb-3 flex items-center gap-2">
+              <p className="text-xs font-mono font-bold text-[#DDA15E] uppercase tracking-wider mb-3 flex items-center gap-2">
                 <Layers className="w-4 h-4" /> {t("featuredProjects.technologiesUsed")}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -94,16 +94,16 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
             {/* Engineering Challenges */}
             {project.challenges.length > 0 && (
               <div>
-                <p className="text-xs font-mono font-bold text-[#E58A2B] uppercase tracking-wider mb-3 flex items-center gap-2">
+                <p className="text-xs font-mono font-bold text-[#DDA15E] uppercase tracking-wider mb-3 flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4" /> {t("featuredProjects.engineeringSolutions")}
                 </p>
                 <div className="space-y-3">
                   {project.challenges.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-[#0B0C0E] border border-white/10 space-y-1 text-xs sm:text-sm"
+                      className="p-4 rounded-xl bg-[#090D10] border border-white/10 space-y-1 text-xs sm:text-sm"
                     >
-                      <p className="text-[#E58A2B] font-semibold">
+                      <p className="text-[#DDA15E] font-semibold">
                         {t("common.challenge")} {item.challenge}
                       </p>
                       <p className="text-gray-300 font-light">
@@ -120,7 +120,7 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
               <Link
                 href={`/project/${project.id}`}
                 onClick={onClose}
-                className="font-mono text-xs font-bold text-[#E58A2B] hover:underline"
+                className="font-mono text-xs font-bold text-[#DDA15E] hover:underline"
               >
                 {t("featuredProjects.dedicatedCase")}
               </Link>
@@ -131,17 +131,17 @@ export const ProjectQuickModal = ({ project, onClose }: ProjectQuickModalProps) 
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 hover:border-[#E58A2B] text-white font-mono text-xs font-semibold transition-colors"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 hover:border-[#DDA15E] text-white font-mono text-xs font-semibold transition-colors"
                   >
                     <span>{t("services.openLiveLink")}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#E58A2B]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#DDA15E]" />
                   </a>
                 )}
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E58A2B] text-black font-bold text-xs sm:text-sm hover:bg-[#F5A642] transition-colors"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDA15E] text-black font-bold text-xs sm:text-sm hover:bg-[#E9B97E] transition-colors"
                 >
                   <Github className="w-4 h-4" />
                   <span>{t("featuredProjects.viewRepo")}</span>
