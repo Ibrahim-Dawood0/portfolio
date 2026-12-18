@@ -5,7 +5,9 @@ import Link from "next/link";
 import {
   AnimatePresence,
   m,
+  MotionValue,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -22,9 +24,49 @@ import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import {
   EditorialHeadingReveal,
   EditorialRuleReveal,
+  LUXURY_EASE,
   VisualStageReveal,
 } from "@/components/motion/SectionChoreography";
 import { FolderProjectCard } from "./FolderProjectCard";
+
+const HYSTERESIS = 0.04;
+
+function makeDirectionalSlideVariants(distance: number) {
+  return {
+    enter: (custom: { dir: number; reduced: boolean }) =>
+      custom.reduced
+        ? { opacity: 0 }
+        : { opacity: 0, y: custom.dir >= 0 ? distance : -distance },
+    center: { opacity: 1, y: 0 },
+    exit: (custom: { dir: number; reduced: boolean }) =>
+      custom.reduced
+        ? { opacity: 0 }
+        : { opacity: 0, y: custom.dir >= 0 ? -distance : distance },
+  };
+}
+
+const ghostLabelVariants = makeDirectionalSlideVariants(7);
+const counterRollVariants = makeDirectionalSlideVariants(10);
+
+function SegmentFill({
+  progress,
+  start,
+  end,
+}: {
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+}) {
+  const scaleX = useTransform(progress, [start, end], [0, 1], { clamp: true });
+  return (
+    <span className="h-[3px] flex-1 rounded-full bg-white/10 overflow-hidden">
+      <m.span
+        style={{ scaleX }}
+        className="block h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+      />
+    </span>
+  );
+}
 
 /**
  * Scroll-Driven Selected Projects Showcase (`#projects`):
@@ -38,7 +80,9 @@ export const FeaturedProjectsSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
   const useRunway = useStickyRunwayEnabled();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [[activeIndex, direction], setCardState] = useState<[number, number]>([0, 1]);
+  const motionCustom = { dir: direction, reduced: prefersReducedMotion };
   const [activeProject, setActiveProject] = useState<ProjectModel | null>(null);
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
 
@@ -56,18 +100,31 @@ export const FeaturedProjectsSection = () => {
     offset: ["start start", "end end"],
   });
 
-  const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const segStart = activeIndex / Math.max(1, total);
+  const segEnd = (activeIndex + 1) / Math.max(1, total);
+  const mediaParallaxY = useTransform(
+    scrollYProgress,
+    [segStart, segEnd],
+    prefersReducedMotion || !useRunway ? [0, 0] : [10, -10]
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!useRunway) return;
-    const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
+    if (!useRunway || total <= 1) return;
+    const scaled = latest * total;
+    let nextIdx = activeIndex;
+    if (scaled >= activeIndex + 1 + HYSTERESIS) {
+      nextIdx = Math.min(total - 1, Math.floor(scaled));
+    } else if (scaled < activeIndex - HYSTERESIS) {
+      nextIdx = Math.max(0, Math.floor(scaled));
+    }
     if (nextIdx !== activeIndex) {
-      setActiveIndex(nextIdx);
+      setCardState([nextIdx, nextIdx > activeIndex ? 1 : -1]);
     }
   });
 
-  const selectProjectAt = (idx: number) => {
-    setActiveIndex(idx);
+  const selectProjectAt = (idx: number, explicitDir?: number) => {
+    const nextDir = explicitDir ?? (idx >= activeIndex ? 1 : -1);
+    setCardState([idx, nextDir]);
     const track = scrollTrackRef.current;
     if (useRunway && track) {
       const rect = track.getBoundingClientRect();
@@ -84,11 +141,11 @@ export const FeaturedProjectsSection = () => {
   };
 
   const handlePrev = () => {
-    selectProjectAt((activeIndex - 1 + total) % total);
+    selectProjectAt((activeIndex - 1 + total) % total, -1);
   };
 
   const handleNext = () => {
-    selectProjectAt((activeIndex + 1) % total);
+    selectProjectAt((activeIndex + 1) % total, 1);
   };
 
   const handleSkipToNextSection = () => {
@@ -187,17 +244,28 @@ export const FeaturedProjectsSection = () => {
               {total > 2 && (
                 <button
                   type="button"
-                  onClick={() => selectProjectAt((activeIndex + 2) % total)}
+                  onClick={() => selectProjectAt((activeIndex + 2) % total, 1)}
                   aria-label={`Open ${getShortTitle(nextTwo)}`}
-                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-16 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.08] hover:border-[#DDA15E]/40 px-5 pt-2 flex items-start justify-start cursor-pointer z-0"
+                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-16 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.08] hover:border-[#DDA15E]/40 px-5 pt-2 flex items-start justify-start cursor-pointer z-0 overflow-hidden transition-colors"
                 >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white truncate">
-                    <span dir="ltr" className="text-[#DDA15E] font-bold">
-                      0{((activeIndex + 2) % total) + 1}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="truncate">{getShortTitle(nextTwo)}</span>
-                  </span>
+                  <AnimatePresence mode="wait" initial={false} custom={motionCustom}>
+                    <m.span
+                      key={nextTwo.id}
+                      custom={motionCustom}
+                      variants={ghostLabelVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{ duration: prefersReducedMotion ? 0.1 : 0.2, ease: LUXURY_EASE }}
+                      className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white truncate"
+                    >
+                      <span dir="ltr" className="text-[#DDA15E] font-bold">
+                        0{((activeIndex + 2) % total) + 1}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">{getShortTitle(nextTwo)}</span>
+                    </m.span>
+                  </AnimatePresence>
                 </button>
               )}
 
@@ -207,25 +275,38 @@ export const FeaturedProjectsSection = () => {
                   type="button"
                   onClick={handleNext}
                   aria-label={`Open ${getShortTitle(nextOne)}`}
-                  className="group absolute top-7 sm:top-8 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/25 hover:border-[#DDA15E]/55 px-5 pt-2 flex items-start justify-start cursor-pointer z-[5]"
+                  className="group absolute top-7 sm:top-8 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/25 hover:border-[#DDA15E]/55 px-5 pt-2 flex items-start justify-start cursor-pointer z-[5] overflow-hidden transition-colors"
                 >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-200 group-hover:text-white truncate">
-                    <span dir="ltr" className="text-[#DDA15E] font-bold">
-                      0{((activeIndex + 1) % total) + 1}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="truncate">{getShortTitle(nextOne)}</span>
-                  </span>
+                  <AnimatePresence mode="wait" initial={false} custom={motionCustom}>
+                    <m.span
+                      key={nextOne.id}
+                      custom={motionCustom}
+                      variants={ghostLabelVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{ duration: prefersReducedMotion ? 0.1 : 0.2, ease: LUXURY_EASE }}
+                      className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-200 group-hover:text-white truncate"
+                    >
+                      <span dir="ltr" className="text-[#DDA15E] font-bold">
+                        0{((activeIndex + 1) % total) + 1}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">{getShortTitle(nextOne)}</span>
+                    </m.span>
+                  </AnimatePresence>
                 </button>
               )}
 
               {/* Active Front Folder Card */}
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false} custom={{ dir: direction, reduced: prefersReducedMotion }}>
                 <FolderProjectCard
                   key={current.id}
                   project={current}
                   index={activeIndex}
                   isAr={isAr}
+                  direction={direction}
+                  mediaParallaxY={mediaParallaxY}
                   labels={cardLabels}
                   onQuickView={setActiveProject}
                 />
@@ -236,12 +317,42 @@ export const FeaturedProjectsSection = () => {
             {/* Bottom Stepper, Scroll Progress Cue & Skip Action */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
               {useRunway ? (
-                <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
-                  <div className="w-16 h-[2px] rounded-full bg-white/10 overflow-hidden">
-                    <m.div
-                      style={{ scaleX: progressScale }}
-                      className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
-                    />
+                <div className="hidden lg:flex items-center gap-3 font-mono text-[10.5px] text-[#98A8B3]">
+                  <div
+                    dir="ltr"
+                    className="inline-flex items-center gap-1 tabular-nums text-[#E9B97E] font-bold"
+                  >
+                    <span className="relative inline-flex h-4 overflow-hidden align-middle">
+                      <AnimatePresence mode="wait" initial={false} custom={motionCustom}>
+                        <m.span
+                          key={activeIndex}
+                          custom={motionCustom}
+                          variants={counterRollVariants}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={{
+                            duration: prefersReducedMotion ? 0.12 : 0.22,
+                            ease: LUXURY_EASE,
+                          }}
+                          className="inline-block"
+                        >
+                          0{activeIndex + 1}
+                        </m.span>
+                      </AnimatePresence>
+                    </span>
+                    <span className="text-gray-400">/</span>
+                    <span className="text-gray-300">0{total}</span>
+                  </div>
+                  <div className="flex items-center gap-1 w-24" aria-hidden="true">
+                    {selectedProjects.map((proj, idx) => (
+                      <SegmentFill
+                        key={proj.id}
+                        progress={scrollYProgress}
+                        start={idx / total}
+                        end={(idx + 1) / total}
+                      />
+                    ))}
                   </div>
                   <span>{t("featuredProjects.scrollHint")}</span>
                 </div>

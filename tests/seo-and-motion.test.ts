@@ -208,4 +208,24 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(cursor, /TEXT_INPUT_SELECTOR/);
     assert.match(cursor, /data-cursor-label/);
   });
+
+  it("upgrades Home Work section with directional deck transitions, hysteresis, segmented scroll rail, and media parallax", () => {
+    const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
+    const folderCard = readSrc("src/features/home/sections/FolderProjectCard.tsx");
+
+    assert.doesNotMatch(featured, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    assert.doesNotMatch(folderCard, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+
+    assert.match(featured, /HYSTERESIS\s*=\s*0\.04/);
+    assert.match(featured, /mediaParallaxY/);
+    assert.match(featured, /SegmentFill/);
+    assert.match(featured, /ghostLabelVariants/);
+    assert.match(featured, /counterRollVariants/);
+    assert.match(featured, /useReducedMotion/);
+
+    assert.match(folderCard, /folderDeckVariants/);
+    assert.match(folderCard, /interiorMotionProps/);
+    assert.match(folderCard, /mediaParallaxY/);
+    assert.match(folderCard, /useReducedMotion/);
+  });
 });

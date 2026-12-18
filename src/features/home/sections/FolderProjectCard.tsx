@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { m } from "framer-motion";
+import { m, MotionValue, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Calendar,
@@ -29,24 +29,82 @@ const PLATFORM_META: Record<
   web: { icon: Globe, label: "Web", labelAr: "ويب" },
 };
 
+const folderDeckVariants = {
+  enter: (custom: { dir: number; reduced: boolean }) =>
+    custom.reduced
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          y: custom.dir >= 0 ? 44 : -36,
+          scale: 0.965,
+        },
+  center: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+  },
+  exit: (custom: { dir: number; reduced: boolean }) =>
+    custom.reduced
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          y: custom.dir >= 0 ? -26 : 34,
+          scale: 0.96,
+        },
+};
+
+function interiorMotionProps(slot: number, reduced: boolean) {
+  if (reduced) {
+    return {
+      initial: { opacity: 0 },
+      animate: { opacity: 1 },
+      transition: { duration: 0.14 },
+    };
+  }
+  return {
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: 0.34,
+      delay: 0.045 * slot + 0.03,
+      ease: LUXURY_EASE,
+    },
+  };
+}
+
 /** Clean visual frame: real screenshot when available, or uncluttered dark product showcase. */
 function FolderVisualFrame({
   project,
   isAr,
+  mediaParallaxY,
+  reducedMotion,
 }: {
   project: ProjectModel;
   isAr: boolean;
+  mediaParallaxY?: MotionValue<number>;
+  reducedMotion: boolean;
 }) {
+  const parallaxStyle =
+    reducedMotion || !mediaParallaxY ? undefined : { y: mediaParallaxY };
+
   if (project.imageUrl) {
     return (
       <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#060A0D] shadow-2xl group/media">
-        <Image
-          src={project.imageUrl}
-          alt={project.name}
-          fill
-          sizes="(max-width: 1024px) 92vw, 44vw"
-          className="object-cover object-top transition-transform duration-700 group-hover/media:scale-[1.03]"
-        />
+        <m.div
+          style={parallaxStyle}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0.4, scale: 1.06 }}
+          animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+          transition={{ duration: reducedMotion ? 0.15 : 0.48, ease: LUXURY_EASE }}
+          className="relative w-full h-[calc(100%+24px)] -top-3"
+        >
+          <Image
+            src={project.imageUrl}
+            alt={project.name}
+            fill
+            sizes="(max-width: 1024px) 92vw, 44vw"
+            className="object-cover object-top transition-transform duration-700 group-hover/media:scale-[1.03]"
+          />
+        </m.div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090D10]/55 via-transparent to-transparent"
@@ -95,7 +153,13 @@ function FolderVisualFrame({
       />
 
       {/* Minimal Floating Product Window Mockup */}
-      <div className="relative z-10 flex-1 rounded-xl border border-[#DDA15E]/20 bg-[#0A1015]/95 p-4 flex flex-col justify-between shadow-inner">
+      <m.div
+        style={parallaxStyle}
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+        animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: reducedMotion ? 0.15 : 0.42, ease: LUXURY_EASE }}
+        className="relative z-10 flex-1 rounded-xl border border-[#DDA15E]/20 bg-[#0A1015]/95 p-4 flex flex-col justify-between shadow-inner"
+      >
         <div className="flex items-center justify-between gap-2" dir="ltr">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="w-2 h-2 rounded-full bg-white/15" />
@@ -131,7 +195,7 @@ function FolderVisualFrame({
             {project.timeline || "2025 – 2026"}
           </span>
         </div>
-      </div>
+      </m.div>
     </div>
   );
 }
@@ -140,6 +204,8 @@ interface FolderProjectCardProps {
   project: ProjectModel;
   index: number;
   isAr: boolean;
+  direction?: number;
+  mediaParallaxY?: MotionValue<number>;
   labels: {
     viewCaseStudy: string;
     quickPreview: string;
@@ -156,9 +222,12 @@ export const FolderProjectCard = ({
   project,
   index,
   isAr,
+  direction = 1,
+  mediaParallaxY,
   labels,
   onQuickView,
 }: FolderProjectCardProps) => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const displayName = isAr ? project.nameAr ?? project.name : project.name;
   const displayDesc = isAr
     ? project.heroDescriptionAr ?? project.heroDescription
@@ -167,14 +236,20 @@ export const FolderProjectCard = ({
     ? project.timelineAr ?? project.timeline
     : project.timeline;
   const platforms = project.platforms ?? ["mobile"];
+  const motionCustom = { dir: direction, reduced: prefersReducedMotion };
 
   return (
     <m.div
       key={project.id}
-      initial={{ opacity: 0, y: 12, scale: 0.99 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -10, scale: 0.99 }}
-      transition={{ duration: 0.28, ease: LUXURY_EASE }}
+      custom={motionCustom}
+      variants={folderDeckVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{
+        duration: prefersReducedMotion ? 0.14 : 0.36,
+        ease: LUXURY_EASE,
+      }}
       className="relative z-10 drop-shadow-[0_26px_65px_rgba(0,0,0,0.88)]"
     >
       {/* Stepped Architectural Folder Tab + Platform Summary Opposite It */}
@@ -206,7 +281,10 @@ export const FolderProjectCard = ({
         {/* Start Column (6 Cols): Crisp Metadata, Title, 2-Line Summary, Tech & Gold CTA */}
         <div className="md:col-span-6 space-y-4">
           {/* Index Chip + Role + Brand Geometric Mark */}
-          <div className="flex items-center justify-between gap-2">
+          <m.div
+            {...interiorMotionProps(0, prefersReducedMotion)}
+            className="flex items-center justify-between gap-2"
+          >
             <div className="inline-flex items-center gap-2.5 font-mono text-xs text-[#98A8B3]">
               <span
                 dir="ltr"
@@ -220,10 +298,13 @@ export const FolderProjectCard = ({
             <span aria-hidden="true" className="text-[#DDA15E]/80 text-sm select-none">
               ✦
             </span>
-          </div>
+          </m.div>
 
           {/* Project Title & 2-Line Outcome Summary */}
-          <div className="space-y-2">
+          <m.div
+            {...interiorMotionProps(1, prefersReducedMotion)}
+            className="space-y-2"
+          >
             <h3 className="font-display text-2xl sm:text-[1.75rem] xl:text-[2rem] font-bold text-white leading-[1.2] tracking-tight">
               <Link
                 href={`/project/${project.id}`}
@@ -236,10 +317,14 @@ export const FolderProjectCard = ({
             <p className="text-xs sm:text-sm 2xl:text-[15px] text-gray-300 font-light leading-relaxed line-clamp-2 max-w-lg">
               {displayDesc}
             </p>
-          </div>
+          </m.div>
 
           {/* Clean Tech Stack Pills (LTR Locked for BiDi Purity) */}
-          <div dir="ltr" className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <m.div
+            dir="ltr"
+            {...interiorMotionProps(2, prefersReducedMotion)}
+            className="flex flex-wrap items-center gap-1.5 pt-0.5"
+          >
             {project.skillsUsed.slice(0, 5).map((skill) => (
               <span
                 key={skill}
@@ -248,10 +333,13 @@ export const FolderProjectCard = ({
                 {skill}
               </span>
             ))}
-          </div>
+          </m.div>
 
           {/* Primary Gold Capsule CTA + Subtle Secondary Actions */}
-          <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+          <m.div
+            {...interiorMotionProps(3, prefersReducedMotion)}
+            className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4"
+          >
             <Link
               href={`/project/${project.id}`}
               className="inline-flex items-center gap-2.5 min-h-[44px] ps-4 pe-1.5 py-1.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-all shadow-lg shadow-[#DDA15E]/15 group"
@@ -282,12 +370,17 @@ export const FolderProjectCard = ({
                 <ExternalLink className="w-3 h-3 text-[#DDA15E] rtl:-scale-x-100" />
               </a>
             )}
-          </div>
+          </m.div>
         </div>
 
         {/* End Column (6 Cols): Clean Visual Presentation */}
         <div className="md:col-span-6">
-          <FolderVisualFrame project={project} isAr={isAr} />
+          <FolderVisualFrame
+            project={project}
+            isAr={isAr}
+            mediaParallaxY={mediaParallaxY}
+            reducedMotion={prefersReducedMotion}
+          />
         </div>
       </article>
     </m.div>
