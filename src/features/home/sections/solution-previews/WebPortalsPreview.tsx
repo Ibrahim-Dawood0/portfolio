@@ -25,10 +25,10 @@ export const WebPortalsPreview = () => {
   return (
     <div className="relative select-none">
       {/* Titanium Dark Browser Window Bezel */}
-      <div className="rounded-2xl p-[1.5px] bg-gradient-to-b from-white/20 via-white/[0.08] to-[#2A6F7D]/35 shadow-[0_28px_75px_rgba(0,0,0,0.86)]">
+      <div className="rounded-2xl p-[1px] bg-gradient-to-b from-white/20 via-white/[0.08] to-[#2A6F7D]/35 shadow-xl shadow-black/50">
         <div className="rounded-[15px] bg-[#070B0E] overflow-hidden">
           {/* Top Arc / Safari Browser Chrome */}
-          <div className="px-3.5 py-2.5 bg-[#0C1217] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-3.5 py-2 bg-[#0C1217] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5" dir="ltr">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/75" />
@@ -79,7 +79,7 @@ export const WebPortalsPreview = () => {
 
           {/* Browser Viewport */}
           {viewMode === "portal" ? (
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060A0D]">
+            <div className="relative aspect-[16/8.8] min-[2000px]:aspect-[16/10] w-full overflow-hidden bg-[#060A0D]">
               <Image
                 src="/assets/projectImages/noorak-web.jpg"
                 alt="Noorak Official Bilingual Web Portal — Next.js 16 & Supabase"
@@ -176,19 +176,19 @@ export const WebPortalsPreview = () => {
       {/* Compact Core Web Vitals & GEO Telemetry Strip */}
       <div
         dir="ltr"
-        className="mt-2.5 inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#0D151B]/95 border border-white/12 font-mono text-[10px] shadow-lg"
+        className="mt-2 inline-flex flex-wrap items-center gap-2.5 px-3 py-1 rounded-full bg-[#0D151B]/95 border border-white/12 font-mono text-[10px] shadow-md"
       >
         <span className="inline-flex items-center gap-1 text-emerald-400 font-bold">
           <Gauge className="w-3.5 h-3.5" />
-          <span>99 Lighthouse</span>
+          <span>99 Speed Score</span>
         </span>
         <span className="text-white/20">·</span>
         <span className="inline-flex items-center gap-1 text-gray-200">
           <Search className="w-3 h-3 text-[#DDA15E]" />
-          <span>SEO + llms.txt</span>
+          <span>Google SEO Ready</span>
         </span>
         <span className="text-white/20">·</span>
-        <span className="text-[#E9B97E] font-semibold">Next.js 16 SSG</span>
+        <span className="text-[#E9B97E] font-semibold">Next.js</span>
       </div>
     </div>
   );

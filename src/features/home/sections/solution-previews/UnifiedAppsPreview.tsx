@@ -9,10 +9,8 @@ import { NoorakPhoneMockup } from "../noorak-mockups/NoorakPhoneMockup";
 type DeviceStageMode = "duo" | "mobile" | "desktop";
 
 /**
- * Frameless Multi-Device Hardware Stage (Desktop Workstation + Overlapping Titanium Phone)
- * showcasing 1 shared Clean Architecture Flutter codebase shipping iOS, Android & Desktop.
- * Mockup mode switcher tabbar is reserved exclusively for Ultra-Wide (`2xl:`) displays
- * so standard laptops & 1080p screens keep 100% of both devices cleanly inside the sticky viewport.
+ * Compact Multi-Device Hardware Stage (Desktop + Phone) calibrated so 100% of both
+ * devices remain completely unclipped inside standard 1080p laptop sticky viewports.
  */
 export const UnifiedAppsPreview = () => {
   const { locale } = useTranslation();
@@ -38,8 +36,8 @@ export const UnifiedAppsPreview = () => {
   ];
 
   return (
-    <div className="relative space-y-2.5 min-[2000px]:space-y-3.5 select-none">
-      {/* Ultra-Wide Only (>= 2000px) Studio Switcher & Platform Ribbon */}
+    <div className="relative space-y-2 min-[2000px]:space-y-3 select-none">
+      {/* Ultra-Wide Only (>= 2000px) Studio Switcher Ribbon */}
       <div className="hidden min-[2000px]:flex flex-wrap items-center justify-between gap-2.5">
         <div
           dir="ltr"
@@ -77,32 +75,22 @@ export const UnifiedAppsPreview = () => {
       {/* Hardware Composition Stage */}
       {mode === "duo" && (
         <div className="relative">
-          {/* Mobile (< sm): Centered interactive phone bezel */}
-          <div className="sm:hidden py-1">
-            <NoorakPhoneMockup />
-          </div>
-
-          {/* Tablet, 1080p & Ultra-Wide (sm+): Flush Desktop + Foreground Floating Phone (zero bottom clipping) */}
-          <div className="hidden sm:block relative">
-            <div className="w-full pe-14 xl:pe-16 min-[2000px]:pe-24">
-              <NoorakDesktopMockup />
-            </div>
-
-            <div className="absolute bottom-0 end-0 z-20 w-[256px] xl:w-[264px] origin-bottom-right rtl:origin-bottom-left scale-[0.54] xl:scale-[0.58] min-[2000px]:scale-[0.72] drop-shadow-[0_24px_48px_rgba(0,0,0,0.94)] transition-transform duration-300 hover:scale-[0.57] xl:hover:scale-[0.61] min-[2000px]:hover:scale-[0.75]">
+          {/* Mobile (< sm): Compact scaled phone preview */}
+          <div className="sm:hidden h-[360px] flex justify-center overflow-hidden">
+            <div className="origin-top scale-[0.72]">
               <NoorakPhoneMockup />
             </div>
           </div>
 
-          {/* Compact Bottom Telemetry Strip */}
-          <div
-            dir="ltr"
-            className="hidden sm:inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full bg-[#0D141A]/95 border border-[#2A6F7D]/45 font-mono text-[10px] text-gray-300 shadow-lg"
-          >
-            <span className="text-[#DDA15E] font-bold">1 Codebase</span>
-            <span className="text-white/20">·</span>
-            <span>iOS · Android · Desktop</span>
-            <span className="text-white/20">·</span>
-            <span className="text-emerald-400">60 FPS Offline-First</span>
+          {/* Laptop, 1080p & 2K (sm+): Proportionally scaled Desktop + Overlapping Phone */}
+          <div className="hidden sm:block relative h-[270px] xl:h-[300px] min-[2000px]:h-[395px] w-full">
+            <div className="w-[116%] xl:w-[112%] origin-top-left rtl:origin-top-right scale-[0.72] xl:scale-[0.78] min-[2000px]:w-[88%] min-[2000px]:scale-[0.95]">
+              <NoorakDesktopMockup />
+            </div>
+
+            <div className="absolute bottom-0 end-0 z-20 w-[264px] origin-bottom-right rtl:origin-bottom-left scale-[0.46] xl:scale-[0.51] min-[2000px]:scale-[0.68] drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)] transition-transform duration-300 hover:scale-[0.50] xl:hover:scale-[0.54] min-[2000px]:hover:scale-[0.71]">
+              <NoorakPhoneMockup />
+            </div>
           </div>
         </div>
       )}

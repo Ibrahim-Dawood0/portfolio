@@ -2,23 +2,23 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import {
-  motion,
-  useInView,
-  useScroll,
-  useSpring,
-} from "framer-motion";
-import {
-  SearchCheck,
-  FileCode,
-  Workflow,
-  Rocket,
-  CheckCircle2,
+  ArrowDown,
   ArrowUpRight,
+  CheckCircle2,
   Clock,
+  FileCode,
+  Rocket,
+  SearchCheck,
+  Workflow,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import { useViewport } from "@/core/responsive/useViewport";
+import {
+  EditorialHeadingReveal,
+  LUXURY_EASE,
+} from "@/components/motion/SectionChoreography";
 
 interface WorkflowStepData {
   step: string;
@@ -26,138 +26,197 @@ interface WorkflowStepData {
   description: string;
   duration: string;
   deliverable: string;
-  checkpoints: string[];
+  activities: string[];
   icon: React.ElementType;
 }
 
-interface TimelineStepCardProps {
+interface HorizontalSlabCardProps {
   item: WorkflowStepData;
   index: number;
-  isActive: boolean;
-  onBecomeActive: (index: number) => void;
-  setStepRef: (index: number, el: HTMLElement | null) => void;
+  isRevealed: boolean;
+  isCurrent: boolean;
+  isAr: boolean;
+  outputPrefix: string;
+  onSelect: () => void;
 }
 
-/** Individual scroll-tracked phase node along the vertical timeline beam. */
-function TimelineStepCard({
+/**
+ * Chamfered Architectural Spec Slab connected beneath the horizontal beam & diamond node.
+ * Remains invisible until scroll unlocks its sequence (`isRevealed`), then animates smoothly in.
+ */
+function HorizontalSlabCard({
   item,
-  index,
-  isActive,
-  onBecomeActive,
-  setStepRef,
-}: TimelineStepCardProps) {
-  const { t } = useTranslation();
-  const localRef = useRef<HTMLElement | null>(null);
-  const inView = useInView(localRef, { margin: "-36% 0px -44% 0px" });
+  isRevealed,
+  isCurrent,
+  isAr,
+  outputPrefix,
+  onSelect,
+}: HorizontalSlabCardProps) {
   const Icon = item.icon;
-
-  useEffect(() => {
-    if (inView) {
-      onBecomeActive(index);
-    }
-  }, [inView, index, onBecomeActive]);
+  const chamferClip = isAr
+    ? "polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px)"
+    : "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)";
 
   return (
-    <motion.article
-      ref={(el) => {
-        localRef.current = el;
-        setStepRef(index, el);
-      }}
-      initial={{ opacity: 0, x: 16 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.4, delay: 0.05 }}
-      onClick={() => onBecomeActive(index)}
-      className="relative ps-12 sm:ps-16 cursor-pointer group"
+    <motion.div
+      initial={false}
+      animate={
+        isRevealed
+          ? { opacity: 1, y: 0, scale: 1 }
+          : { opacity: 0, y: 28, scale: 0.95 }
+      }
+      transition={{ duration: 0.45, ease: LUXURY_EASE }}
+      onClick={onSelect}
+      className={`relative w-[84vw] sm:w-[370px] xl:w-[360px] 2xl:w-[395px] shrink-0 pt-7 snap-start cursor-pointer ${
+        isRevealed ? "pointer-events-auto" : "pointer-events-none"
+      }`}
     >
-      {/* Glowing Node Mounted Directly on the Vertical Scroll Beam */}
+      {/* Top Vertical Drop Stem + Glowing Diamond Node on the Connecting Line */}
       <div
         aria-hidden="true"
-        className={`absolute start-0 top-6 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all duration-300 z-10 ${
-          isActive
-            ? "bg-[#DDA15E] border-[#E9B97E] text-black scale-110 shadow-[0_0_24px_rgba(221, 161, 94,0.55)]"
-            : "bg-[#10171D] border-white/20 text-gray-300 group-hover:border-[#DDA15E]/60"
-        }`}
+        className="absolute top-0 start-7 flex flex-col items-center z-20"
       >
-        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+        <div
+          className={`w-4 h-4 rotate-45 border flex items-center justify-center transition-all duration-300 ${
+            isCurrent
+              ? "bg-[#DDA15E] border-[#E9B97E] shadow-[0_0_14px_rgba(221,161,94,0.8)] scale-110"
+              : isRevealed
+              ? "bg-[#090D10] border-[#DDA15E]"
+              : "bg-[#090D10] border-white/15"
+          }`}
+        >
+          <span
+            className={`w-1.5 h-1.5 ${
+              isCurrent
+                ? "bg-[#090D10]"
+                : isRevealed
+                ? "bg-[#DDA15E]"
+                : "bg-white/25"
+            }`}
+          />
+        </div>
+        <span
+          className={`w-[1.5px] h-5 transition-colors duration-300 ${
+            isRevealed ? "bg-[#DDA15E]/60" : "bg-white/10"
+          }`}
+        />
       </div>
 
-      {/* Phase Card */}
+      {/* Double-Bevel Chamfered Card Container (Preserves Crisp 45deg Diagonal Border) */}
       <div
-        className={`rounded-3xl p-6 sm:p-8 border transition-all duration-300 space-y-4 ${
-          isActive
-            ? "bg-[#10171D] border-[#DDA15E]/60 shadow-2xl shadow-[#DDA15E]/10"
-            : "bg-[#10171D]/55 border-white/10 hover:border-white/25"
+        style={{ clipPath: chamferClip }}
+        className={`relative p-[1px] transition-all duration-300 h-full ${
+          isCurrent
+            ? "bg-gradient-to-br from-[#DDA15E]/65 via-[#2A6F7D]/40 to-white/15 shadow-xl shadow-black/50"
+            : "bg-gradient-to-br from-white/15 via-white/[0.07] to-white/[0.04] hover:from-[#DDA15E]/40"
         }`}
       >
-        {/* Top Meta Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="font-bold text-[#DDA15E] uppercase tracking-widest">
-              {t("common.step")} {item.step}
-            </span>
+        <article
+          style={{ clipPath: chamferClip }}
+          className="relative h-full bg-[#10171D]/95 p-5 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden"
+        >
+          {/* Top Accent Spec Rule */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 start-0 h-[2px] w-2/5 transition-opacity duration-300 ${
+              isCurrent ? "opacity-100" : "opacity-45"
+            }`}
+            style={{
+              background:
+                "linear-gradient(90deg, #DDA15E 0%, #2A6F7D 75%, transparent 100%)",
+            }}
+          />
+
+          {/* Ghosted Oversized Step Numeral */}
+          <span
+            aria-hidden="true"
+            dir="ltr"
+            className="pointer-events-none select-none absolute bottom-12 end-4 font-display text-6xl font-bold leading-none text-[#DDA15E]/[0.055]"
+          >
+            {item.step}
+          </span>
+
+          <div className="relative z-10 space-y-3.5">
+            {/* Step Icon + Title Row + Subtle Duration Badge Opposite Title */}
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <div
+                  className={`mt-0.5 p-1.5 rounded-lg border shrink-0 transition-colors ${
+                    isCurrent
+                      ? "bg-[#DDA15E]/15 border-[#DDA15E]/40 text-[#DDA15E]"
+                      : "bg-[#090D10] border-white/10 text-[#98A8B3]"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </div>
+                <h3 className="font-display text-lg sm:text-[1.18rem] font-bold text-white leading-snug">
+                  <span dir="ltr" className="font-mono text-[#DDA15E] me-1.5 tabular-nums">
+                    {item.step}.
+                  </span>
+                  <span>{item.title}</span>
+                </h3>
+              </div>
+
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-[#DDA15E]/25 font-mono text-[10.5px] font-medium text-[#E9B97E]/90 shrink-0">
+                <Clock className="w-3 h-3 text-[#DDA15E]/80 shrink-0" />
+                <span>{item.duration}</span>
+              </span>
+            </div>
+
+            {/* What Happens */}
+            <p className="text-xs sm:text-[13.5px] text-gray-300 font-light leading-relaxed">
+              {item.description}
+            </p>
+
+            {/* Key Activities (3 Concise Points) */}
+            <ul className="space-y-1.5 pt-0.5">
+              {item.activities.map((act, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-2 text-xs text-gray-200 font-light leading-relaxed"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#DDA15E] shrink-0 mt-0.5" />
+                  <span>{act}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10] border border-white/10 font-mono text-[11px] font-semibold text-gray-300">
-            <Clock className="w-3.5 h-3.5 text-[#DDA15E]" />
-            <span>{item.duration}</span>
-          </span>
-        </div>
-
-        {/* Title & Description */}
-        <div className="space-y-2">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#DDA15E] transition-colors">
-            {item.title}
-          </h3>
-          <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
-            {item.description}
-          </p>
-        </div>
-
-        {/* Checkpoints */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          {item.checkpoints.map((cp, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-2 text-xs sm:text-sm text-gray-300 font-light"
-            >
-              <CheckCircle2 className="w-4 h-4 text-[#DDA15E] shrink-0 mt-0.5" />
-              <span>{cp}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* Concrete Deliverable Pill */}
-        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-          <span className="text-gray-400">{t("workflow.outputPrefix")}</span>
-          <span className="px-3 py-1 rounded-full bg-[#DDA15E]/15 border border-[#DDA15E]/30 text-[#DDA15E] font-bold">
-            {item.deliverable}
-          </span>
-        </div>
+          {/* Concrete Deliverable Bar */}
+          <div className="relative z-10 pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+            <span className="text-[#98A8B3]">{outputPrefix}</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#DDA15E]/12 border border-[#DDA15E]/30 text-[#E9B97E] font-semibold">
+              {item.deliverable}
+            </span>
+          </div>
+        </article>
       </div>
-    </motion.article>
+    </motion.div>
   );
 }
 
 /**
- * Scroll-driven "How I Work" section featuring a sticky summary/progress rail
- * alongside a vertical timeline beam animated directly by scroll progress.
+ * Scroll-Locked Horizontal "How I Work" Pipeline (`#process`):
+ * - Pins the viewport (`lg:h-[260vh] -> lg:sticky lg:top-16`) until all 4 connected phases
+ *   have progressively animated into view (`01` -> `02` -> `03` -> `04`) along a continuous
+ *   horizontal connecting beam.
+ * - Mobile/Tablet (`< lg`) switches smoothly to an un-trapped swipe strip with sequential view.
  */
 export const ProcessWorkflowSection = () => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const isAr = locale === "ar";
+  const { width, isHydrated } = useViewport();
+  const isDesktop = isHydrated && width >= 1024;
   const [activeStep, setActiveStep] = useState(0);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
-  const stepRefs = useRef<Array<HTMLElement | null>>([]);
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 70%", "end 60%"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
+  const runwayRef = useRef<HTMLDivElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const rawTrackX = useMotionValue(0);
+  const smoothTrackX = useSpring(rawTrackX, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.5,
   });
 
   const steps: WorkflowStepData[] = [
@@ -167,7 +226,7 @@ export const ProcessWorkflowSection = () => {
       description: t("workflow.step1Desc"),
       duration: t("workflow.step1Duration"),
       deliverable: t("workflow.step1Deliverable"),
-      checkpoints: [t("workflow.step1C1"), t("workflow.step1C2")],
+      activities: [t("workflow.step1C1"), t("workflow.step1C2"), t("workflow.step1C3")],
       icon: SearchCheck,
     },
     {
@@ -176,7 +235,7 @@ export const ProcessWorkflowSection = () => {
       description: t("workflow.step2Desc"),
       duration: t("workflow.step2Duration"),
       deliverable: t("workflow.step2Deliverable"),
-      checkpoints: [t("workflow.step2C1"), t("workflow.step2C2")],
+      activities: [t("workflow.step2C1"), t("workflow.step2C2"), t("workflow.step2C3")],
       icon: FileCode,
     },
     {
@@ -185,7 +244,7 @@ export const ProcessWorkflowSection = () => {
       description: t("workflow.step3Desc"),
       duration: t("workflow.step3Duration"),
       deliverable: t("workflow.step3Deliverable"),
-      checkpoints: [t("workflow.step3C1"), t("workflow.step3C2")],
+      activities: [t("workflow.step3C1"), t("workflow.step3C2"), t("workflow.step3C3")],
       icon: Workflow,
     },
     {
@@ -194,137 +253,219 @@ export const ProcessWorkflowSection = () => {
       description: t("workflow.step4Desc"),
       duration: t("workflow.step4Duration"),
       deliverable: t("workflow.step4Deliverable"),
-      checkpoints: [t("workflow.step4C1"), t("workflow.step4C2")],
+      activities: [t("workflow.step4C1"), t("workflow.step4C2"), t("workflow.step4C3")],
       icon: Rocket,
     },
   ];
 
-  const current = steps[activeStep];
+  // Sync smooth horizontal track offset purely via MotionValue (zero setState-in-effect)
+  useEffect(() => {
+    const syncTrackOffset = () => {
+      if (!isDesktop || !viewportRef.current || !trackRef.current) {
+        rawTrackX.set(0);
+        return;
+      }
+      const overflow = Math.max(
+        0,
+        trackRef.current.scrollWidth - viewportRef.current.clientWidth
+      );
+      const shiftRatios = [0, 0.26, 0.64, 1];
+      const shiftAmount = shiftRatios[activeStep] * overflow;
+      rawTrackX.set(isAr ? shiftAmount : -shiftAmount);
+    };
+
+    syncTrackOffset();
+    window.addEventListener("resize", syncTrackOffset, { passive: true });
+    return () => window.removeEventListener("resize", syncTrackOffset);
+  }, [activeStep, isAr, isDesktop, rawTrackX]);
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Unlock phases sequentially across [0 -> 0.80], holding [0.80 -> 1.00] before releasing downward
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (!isDesktop) return;
+    const step =
+      latest >= 0.62 ? 3 : latest >= 0.4 ? 2 : latest >= 0.18 ? 1 : 0;
+    if (step !== activeStep) {
+      setActiveStep(step);
+    }
+  });
 
   const handleJumpToStep = (idx: number) => {
     setActiveStep(idx);
-    const el = stepRefs.current[idx];
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 120;
+    if (isDesktop && runwayRef.current) {
+      const rect = runwayRef.current.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const scrollable = runwayRef.current.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        const stops = [0.06, 0.28, 0.5, 0.74];
+        window.scrollTo({
+          top: top + stops[idx] * scrollable,
+          behavior: "smooth",
+        });
+      }
+    } else if (!isDesktop && viewportRef.current) {
+      const cardRatio = idx / (steps.length - 1);
+      const maxMobileScroll =
+        viewportRef.current.scrollWidth - viewportRef.current.clientWidth;
+      viewportRef.current.scrollTo({
+        left: isAr ? -cardRatio * maxMobileScroll : cardRatio * maxMobileScroll,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const handleSkipToReviews = () => {
+    const target = document.getElementById("testimonials");
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
+  // Connecting beam grows smoothly to reach each unlocked phase node
+  const beamProgress = (activeStep + 0.35) / steps.length;
+
   return (
     <section
       id="process"
-      className="section-spacing shell-container"
+      className="relative bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Sticky Left/Start Editorial Summary & Live Scroll Progress */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase tracking-[0.2em]">
-              <span className="text-[#94A3B8] font-mono font-bold">{"// 03"}</span>
-              <span className="text-white/20">|</span>
-              <span>{t("workflow.badge")}</span>
-            </div>
+      {/* Desktop Sticky Pinned Runway holding viewport until 01 -> 04 complete */}
+      <div
+        ref={runwayRef}
+        className="relative py-12 sm:py-16 lg:py-0 lg:h-[260vh]"
+      >
+        <div className="lg:sticky lg:top-16 lg:min-h-[calc(100svh-4rem)] flex flex-col justify-center">
+          <div className="shell-container">
+            {/* Editorial Section Header + Disclaimer + Phase Jumpers & Skip Button */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
+              <div className="max-w-2xl space-y-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                  <span className="text-[#98A8B3] font-mono font-bold">{"// 03"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("workflow.badge")}</span>
+                </div>
 
-            <EditorialHeadingReveal>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight text-balance">
-                {t("workflow.title")}
-              </h2>
-            </EditorialHeadingReveal>
+                <EditorialHeadingReveal>
+                  <h2 className="font-display text-3xl sm:text-4xl xl:text-[2.65rem] 2xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
+                    {t("workflow.title")}{" "}
+                    <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
+                      {t("workflow.titleAccent")}
+                    </span>
+                  </h2>
+                </EditorialHeadingReveal>
 
-            <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
-              {t("workflow.subtitle")}
-            </p>
-          </div>
-
-          {/* Live Scroll Progress & Active Deliverable Card */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-[#10171D] border border-white/10 space-y-5 shadow-2xl">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs">
-                <span className="text-gray-400 uppercase tracking-wider">
-                  {t("workflow.progressLabel")}
-                </span>
-                <span className="text-[#DDA15E] font-bold">
-                  {current.step} / 0{steps.length}
-                </span>
+                <p className="text-xs sm:text-sm text-gray-300 opacity-70 font-light leading-relaxed max-w-xl">
+                  {t("workflow.disclaimer")}
+                </p>
               </div>
 
-              {/* Scroll-Driven Horizontal Progress Bar */}
-              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <motion.div
-                  style={{ scaleX: smoothProgress }}
-                  className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-[#DDA15E] to-[#E9B97E]"
-                />
-              </div>
-            </div>
-
-            {/* Interactive Stepper Pills */}
-            <div className="grid grid-cols-4 gap-2">
-              {steps.map((s, idx) => (
-                <button
-                  key={s.step}
-                  type="button"
-                  onClick={() => handleJumpToStep(idx)}
-                  className={`py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
-                    activeStep === idx
-                      ? "bg-[#DDA15E] text-black shadow-md shadow-[#DDA15E]/25"
-                      : "bg-[#090D10] border border-white/10 text-gray-400 hover:text-white"
-                  }`}
+              {/* Phase Jump Controls + Primary Discovery CTA */}
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <div
+                  dir="ltr"
+                  className="inline-flex items-center gap-1 p-1 rounded-full bg-[#090D10] border border-white/10"
                 >
-                  {s.step}
-                </button>
-              ))}
-            </div>
+                  {steps.map((s, idx) => {
+                    const isUnlocked = !isDesktop || idx <= activeStep;
+                    const isCurrent = idx === activeStep;
+                    return (
+                      <button
+                        key={s.step}
+                        type="button"
+                        onClick={() => handleJumpToStep(idx)}
+                        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
+                          isCurrent
+                            ? "bg-[#152129] text-[#E9B97E] border border-[#DDA15E]/50"
+                            : isUnlocked
+                            ? "text-gray-200 hover:text-white border border-transparent"
+                            : "text-gray-500 hover:text-gray-300 border border-transparent"
+                        }`}
+                      >
+                        {s.step}
+                      </button>
+                    );
+                  })}
+                </div>
 
-            {/* Active Phase Deliverable Summary */}
-            <div className="p-4 rounded-2xl bg-[#090D10] border border-[#DDA15E]/30 space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[10px]">
-                <span className="text-[#DDA15E] font-bold uppercase tracking-wider">
-                  {current.title}
-                </span>
-                <span className="text-gray-400">{current.duration}</span>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-colors shadow-lg shadow-[#DDA15E]/15 group"
+                >
+                  <span>{t("workflow.startPhaseCta")}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                </Link>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-white">
-                {t("workflow.outputPrefix")} {current.deliverable}
-              </p>
             </div>
 
-            <Link
-              href="/contact"
-              className="w-full py-3 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#DDA15E]/20 group"
+            {/* HORIZONTAL CONNECTED TRACK */}
+            <div
+              ref={viewportRef}
+              className="relative overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none no-scrollbar pb-2"
             >
-              <span>{t("workflow.startPhaseCta")}</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-            </Link>
+              <motion.div
+                ref={trackRef}
+                style={{ x: smoothTrackX }}
+                className="relative flex items-stretch gap-5 sm:gap-6 w-max pe-4"
+              >
+                {/* Static Unlit Horizon Rail Across All Cards */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[7px] inset-x-0 h-[1.5px] bg-white/[0.08]"
+                />
+
+                {/* Active Lit Champagne Gold -> Petrol Teal Connecting Beam */}
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ scaleX: isDesktop ? beamProgress : 1 }}
+                  transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                  className="pointer-events-none absolute top-[7px] inset-x-0 h-[2px] origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] via-[#DDA15E] to-[#E9B97E] shadow-[0_0_12px_rgba(221,161,94,0.45)]"
+                />
+
+                {steps.map((item, idx) => (
+                  <HorizontalSlabCard
+                    key={item.step}
+                    item={item}
+                    index={idx}
+                    isRevealed={!isDesktop || idx <= activeStep}
+                    isCurrent={idx === activeStep}
+                    isAr={isAr}
+                    outputPrefix={t("workflow.outputPrefix")}
+                    onSelect={() => handleJumpToStep(idx)}
+                  />
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Bottom Progress Status & Skip-to-Reviews Control */}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <span className="font-mono text-[11px] text-[#98A8B3]">
+                {t("workflow.scrollCue")}
+              </span>
+
+              <div className="flex items-center gap-4">
+                <span
+                  dir="ltr"
+                  className="font-mono text-xs font-bold text-[#DDA15E] tabular-nums"
+                >
+                  0{activeStep + 1} / 0{steps.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={handleSkipToReviews}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10] hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/45 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                >
+                  <span>{t("workflow.skipToReviews")}</span>
+                  <ArrowDown className="w-3 h-3 text-[#DDA15E]" />
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-
-        {/* Right/End Scroll-Driven Vertical Timeline */}
-        <div ref={timelineRef} className="lg:col-span-7 relative space-y-8">
-          {/* Static Background Track Line */}
-          <div
-            aria-hidden="true"
-            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] bg-white/10 rounded-full"
-          />
-
-          {/* Scroll-Driven Glowing Gold Beam */}
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleY: smoothProgress }}
-            className="absolute start-[17px] sm:start-[21px] top-8 bottom-8 w-[2px] origin-top bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#DDA15E] rounded-full shadow-[0_0_12px_rgba(221, 161, 94,0.6)]"
-          />
-
-          {steps.map((item, idx) => (
-            <TimelineStepCard
-              key={item.step}
-              item={item}
-              index={idx}
-              isActive={activeStep === idx}
-              onBecomeActive={setActiveStep}
-              setStepRef={(i, el) => {
-                stepRefs.current[i] = el;
-              }}
-            />
-          ))}
         </div>
       </div>
     </section>

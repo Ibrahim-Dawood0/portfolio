@@ -6,7 +6,6 @@ import {
   Lock,
   RefreshCw,
   ShieldCheck,
-  Terminal,
   Zap,
 } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
@@ -56,12 +55,12 @@ export const BackendSyncPreview = () => {
   return (
     <div className="relative select-none">
       {/* Workstation Metallic Dark Window Chassis */}
-      <div className="rounded-2xl p-[1.5px] bg-gradient-to-b from-white/20 via-white/[0.08] to-[#2A6F7D]/40 shadow-[0_28px_75px_rgba(0,0,0,0.88)]">
+      <div className="rounded-2xl p-[1px] bg-gradient-to-b from-white/20 via-white/[0.08] to-[#2A6F7D]/40 shadow-xl shadow-black/50">
         <div className="rounded-[15px] bg-[#060A0D] overflow-hidden">
           {/* Workstation Window Titlebar */}
           <div
             dir="ltr"
-            className="px-3.5 py-2.5 bg-[#0B1116] border-b border-white/10 flex items-center justify-between gap-2"
+            className="px-3.5 py-2 bg-[#0B1116] border-b border-white/10 flex items-center justify-between gap-2"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -69,19 +68,18 @@ export const BackendSyncPreview = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/75" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/75" />
               </div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-gray-300 truncate">
-                <Terminal className="w-3 h-3 text-[#DDA15E] shrink-0" />
-                <span className="truncate">mot7km-sync-hub — .NET Core · NestJS</span>
+              <span className="font-mono text-[10.5px] text-gray-300 truncate">
+                {isAr ? "تحديثات الفروع اللحظية" : "Multi-Branch Live Sync"}
               </span>
             </div>
 
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-300 font-bold shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>WS 22ms</span>
+              <span>Live · 22ms</span>
             </span>
           </div>
 
-          <div className="p-4 sm:p-5 space-y-4">
+          <div className="p-3.5 sm:p-4 space-y-3">
             {/* RBAC Role Switcher + Broadcast Trigger */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#0C1217] border border-white/10">
@@ -126,7 +124,7 @@ export const BackendSyncPreview = () => {
                   <Zap className="w-3 h-3 text-[#DDA15E]" />
                 </div>
                 <div className="text-[11px] font-bold text-white truncate">POS & Mobile</div>
-                <div className="text-[9.5px] text-gray-400 truncate">SQLite Queue</div>
+                <div className="text-[9.5px] text-gray-400 truncate">Offline Ready</div>
               </div>
 
               <div
@@ -135,11 +133,11 @@ export const BackendSyncPreview = () => {
                 }`}
               >
                 <div className="flex items-center justify-between text-[9.5px] text-gray-400">
-                  <span>02 · API</span>
+                  <span>02 · CLOUD</span>
                   <Lock className="w-3 h-3 text-emerald-400" />
                 </div>
-                <div className="text-[11px] font-bold text-white truncate">.NET & NestJS</div>
-                <div className="text-[9.5px] text-emerald-400 truncate">JWT + RBAC</div>
+                <div className="text-[11px] font-bold text-white truncate">Private Server</div>
+                <div className="text-[9.5px] text-emerald-400 truncate">4 Role Levels</div>
               </div>
 
               <div
@@ -148,11 +146,11 @@ export const BackendSyncPreview = () => {
                 }`}
               >
                 <div className="flex items-center justify-between text-[9.5px] text-gray-400">
-                  <span>03 · CORE</span>
+                  <span>03 · SCREENS</span>
                   <Database className="w-3 h-3 text-[#DDA15E]" />
                 </div>
-                <div className="text-[11px] font-bold text-white truncate">PostgreSQL</div>
-                <div className="text-[9.5px] text-[#E9B97E] truncate">SignalR Hub</div>
+                <div className="text-[11px] font-bold text-white truncate">All Branches</div>
+                <div className="text-[9.5px] text-[#E9B97E] truncate">Instant Sync</div>
               </div>
             </div>
 
@@ -168,16 +166,16 @@ export const BackendSyncPreview = () => {
               <div dir="ltr" className="space-y-1 text-[10px] leading-relaxed">
                 <div className="flex items-center justify-between text-gray-400">
                   <span className="truncate">
-                    <span className="text-[#2A6F7D]">[GUARD]</span> scope=
-                    <span className="text-gray-200">{roleMeta[role].tenantTag}</span> · jwt_verified=true
+                    <span className="text-[#2A6F7D]">[ACCESS]</span> role=
+                    <span className="text-gray-200">{roleMeta[role].tenantTag}</span> · verified
                   </span>
-                  <span className="text-emerald-400 font-bold shrink-0">ALLOW</span>
+                  <span className="text-emerald-400 font-bold shrink-0">ACTIVE</span>
                 </div>
                 <div className="flex items-center justify-between text-gray-300">
                   <span className="truncate">
-                    <span className="text-[#DDA15E]">[HUB]</span> OrderDelta#{eventSeq} → broadcast to floor &amp; kitchen
+                    <span className="text-[#DDA15E]">[SYNC]</span> Order #{eventSeq} → updated kitchen &amp; owner views
                   </span>
-                  <span className="text-emerald-400 font-bold shrink-0">200 OK</span>
+                  <span className="text-emerald-400 font-bold shrink-0">SYNCED</span>
                 </div>
               </div>
             </div>

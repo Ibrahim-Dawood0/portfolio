@@ -1,30 +1,34 @@
 "use client";
 
-import React from "react";
-import { ArrowDown, Globe, Layers, Server, Sparkles } from "lucide-react";
-import { useTranslation } from "@/context/LanguageContext";
+import React, { useRef, useState } from "react";
 import {
-  SolutionChapterData,
-  SolutionKind,
-} from "@/features/home/sections/SolutionStagePreview";
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "@/context/LanguageContext";
+import { useViewport } from "@/core/responsive/useViewport";
+import { SolutionChapterData } from "@/features/home/sections/SolutionStagePreview";
 import { SolutionEditorialChapter } from "@/features/home/sections/SolutionEditorialChapter";
 import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 
-const NAV_ICONS: Record<SolutionKind, React.ElementType> = {
-  apps: Layers,
-  web: Globe,
-  backend: Server,
-  ai: Sparkles,
-};
-
 /**
- * Alternating Right ⇄ Left Sticky Editorial Scrollytelling section (`#capabilities`).
- * Each solution pins a frameless Header + Hardware/System Mockup on one side while the
- * opposite side scrolls through 01 Tech Stack -> 02 Engineering Standards -> 03 Live Proof.
+ * Scroll-Driven Alternating Solutions Showcase (`#capabilities`):
+ * - Zero tabbar clutter: Desktop (`lg+`) pins 1 crisp viewport (`lg:h-[250vh]`) and flips
+ *   between all 4 architectural chapters (`01` -> `02` -> `03` -> `04`) on scroll,
+ *   alternating Start ⇄ End automatically (`01`/`03` vs `02`/`04`).
+ * - Includes clean Prev/Next + minimal dot indicators + direct Jump CTA (`#projects`).
  */
 export const ServicesCapabilitiesSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
+  const { width, isHydrated } = useViewport();
+  const isDesktop = isHydrated && width >= 1024;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollTrackRef = useRef<HTMLDivElement | null>(null);
 
   const chapters: SolutionChapterData[] = [
     {
@@ -39,15 +43,13 @@ export const ServicesCapabilitiesSection = () => {
       techGroups: [
         {
           label: isAr ? "الواجهات والأنظمة" : "UI & OS Targets",
-          items: ["Flutter 3.x", "Dart", "iOS", "Android", "Windows & macOS"],
+          items: ["Flutter", "iOS", "Android", "Windows & macOS"],
         },
         {
-          label: isAr ? "المعمارية والحالة" : "Architecture & State",
-          items: ["Clean Architecture", "BLoC / Cubit", "GetIt DI", "Either<Failure, T>"],
-        },
-        {
-          label: isAr ? "التخزين المحلي والإطلاق" : "Offline & CI/CD",
-          items: ["Drift SQLite + FTS5", "Dart Isolates", "GitHub Actions CI/CD"],
+          label: isAr ? "المزايا الأساسية" : "Core Features",
+          items: isAr
+            ? ["عمل بدون إنترنت", "تصميم عربي/إنجليزي", "تحديثات سريعة"]
+            : ["Offline-First", "Arabic RTL / LTR", "Fast Updates"],
         },
       ],
       standards: [
@@ -80,16 +82,14 @@ export const ServicesCapabilitiesSection = () => {
       techIntro: t("services.s2TechIntro"),
       techGroups: [
         {
-          label: isAr ? "إطار العمل والنواة" : "Framework & Core",
-          items: ["Next.js 16 (App Router)", "React 19", "TypeScript"],
+          label: isAr ? "التقنيات والمنصة" : "Platform & Stack",
+          items: ["Next.js", "Supabase", "SEO & Google Speed"],
         },
         {
-          label: isAr ? "التصميم والتجاوب" : "Design & Fluid UI",
-          items: ["Tailwind CSS v4", "Framer Motion", "Adaptive SM–2K Tokens"],
-        },
-        {
-          label: isAr ? "تصدّر البحث والبنية" : "Search & Delivery",
-          items: ["Static SSG / Edge", "JSON-LD + llms.txt", "Supabase", "RTL / LTR Parity"],
+          label: isAr ? "التجربة والتحويل" : "UX & Admin",
+          items: isAr
+            ? ["لوحة تحكم سهلة", "عربي وإنجليزي RTL/LTR"]
+            : ["Owner Admin Panel", "Bilingual AR / EN"],
         },
       ],
       standards: [
@@ -105,9 +105,11 @@ export const ServicesCapabilitiesSection = () => {
           liveUrl: "https://noorak.vercel.app/",
         },
         {
-          projectId: "mot7km",
-          name: t("services.s2P2Name"),
-          note: t("services.s2P2Note"),
+          projectId: "client-portfolio-admin",
+          name: isAr
+            ? "بورتفوليو شخصي + لوحة تحكم Supabase"
+            : "Personal Portfolio & Supabase Admin CMS",
+          note: "",
         },
       ],
     },
@@ -122,16 +124,14 @@ export const ServicesCapabilitiesSection = () => {
       techIntro: t("services.s3TechIntro"),
       techGroups: [
         {
-          label: isAr ? "أطر الخدمات الخلفية" : "API Runtimes",
-          items: ["ASP.NET Core (C#)", "NestJS (TypeScript)", "OpenAPI / REST"],
+          label: isAr ? "الخوادم وقواعد البيانات" : "Cloud & Data",
+          items: [".NET Core", "NestJS", "PostgreSQL", "Supabase"],
         },
         {
-          label: isAr ? "المزامنة اللحظية والأمان" : "Real-Time & Security",
-          items: ["SignalR WebSockets", "4-Tier RBAC", "JWT Refresh Rotation"],
-        },
-        {
-          label: isAr ? "قواعد البيانات" : "Data Persistence",
-          items: ["PostgreSQL (Multi-Tenant)", "SQL Server", "Supabase"],
+          label: isAr ? "الربط والأمان" : "Sync & Security",
+          items: isAr
+            ? ["مزامنة لحظية SignalR", "صلاحيات الفروع RBAC"]
+            : ["Real-Time Sync", "Branch Permissions"],
         },
       ],
       standards: [
@@ -163,16 +163,14 @@ export const ServicesCapabilitiesSection = () => {
       techIntro: t("services.s4TechIntro"),
       techGroups: [
         {
-          label: isAr ? "محرك الاسترجاع الهجين" : "Hybrid Retrieval",
-          items: ["Python RAG", "ChromaDB (ONNX)", "BM25 Lexical Search"],
+          label: isAr ? "قدرات المساعد الذكي" : "Smart Capabilities",
+          items: ["Python AI", "PDF & Docs Search", "Page Citations"],
         },
         {
-          label: isAr ? "معالجة وتوثيق الملفات" : "Document Grounding",
-          items: ["PDF · PPTX · Markdown", "Page Citations", "Auto-Quiz Engine"],
-        },
-        {
-          label: isAr ? "البث والتشغيل" : "Streaming & Runtime",
-          items: ["SSE Token Streaming", "CPU-Optimized ONNX", "Bilingual AR / EN"],
+          label: isAr ? "تجربة المستخدم" : "Experience",
+          items: isAr
+            ? ["ردود فورية", "عربي وإنجليزي", "سيرفر اقتصادي"]
+            : ["Instant Streaming", "Bilingual AR / EN", "Low Server Cost"],
         },
       ],
       standards: [
@@ -190,10 +188,58 @@ export const ServicesCapabilitiesSection = () => {
     },
   ];
 
+  const total = chapters.length;
+  const activeChapter = chapters[activeIndex] ?? chapters[0];
+
+  const { scrollYProgress } = useScroll({
+    target: scrollTrackRef,
+    offset: ["start start", "end end"],
+  });
+
+  const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (!isDesktop) return;
+    const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
+    if (nextIdx !== activeIndex) {
+      setActiveIndex(nextIdx);
+    }
+  });
+
+  const selectChapterAt = (idx: number) => {
+    setActiveIndex(idx);
+    const track = scrollTrackRef.current;
+    if (isDesktop && track) {
+      const rect = track.getBoundingClientRect();
+      const trackTop = rect.top + window.scrollY;
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        const targetRatio = (idx + 0.14) / total;
+        window.scrollTo({
+          top: trackTop + targetRatio * scrollable,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
+  const handlePrev = () => {
+    selectChapterAt((activeIndex - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    selectChapterAt((activeIndex + 1) % total);
+  };
+
+  const handleSkipToProjects = () => {
+    const target = document.getElementById("projects");
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   const sharedLabels = {
-    beat1Short: t("services.beat1Short"),
-    beat2Short: t("services.beat2Short"),
-    beat3Short: t("services.beat3Short"),
     beat1Label: t("services.beat1Label"),
     beat2Label: t("services.beat2Label"),
     beat3Label: t("services.beat3Label"),
@@ -202,89 +248,128 @@ export const ServicesCapabilitiesSection = () => {
     discussSolution: t("services.discussSolution"),
   };
 
-  const scrollToAnchor = (anchorId: string) => {
-    const el = document.getElementById(anchorId);
-    if (el) {
-      const yOffset = -88;
-      const top = el.getBoundingClientRect().top + window.scrollY + yOffset;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="capabilities"
-      className="relative section-spacing"
+      className="relative bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      <div className="shell-container">
-        {/* Editorial Section Header + Quick 4-Chapter Anchor Rail */}
-        <div className="pb-10 sm:pb-12 border-b border-white/[0.08] space-y-7">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3.5 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                <span className="text-[#98A8B3] font-mono font-bold">{"// 01"}</span>
-                <span className="text-white/20">|</span>
-                <span>{t("services.badge")}</span>
+      {/* Desktop Sticky Scroll Runway flipping 01 -> 04 smoothly without clipping */}
+      <div
+        ref={scrollTrackRef}
+        className="relative py-10 sm:py-12 lg:py-0 lg:h-[215vh]"
+      >
+        <div className="lg:sticky lg:top-14 lg:h-[calc(100svh-3.5rem)] lg:py-4 flex flex-col justify-center">
+          <div className="shell-container">
+            {/* Minimalist Editorial Section Header (Zero Tabbar Clutter) */}
+            <div className="pb-3.5 sm:pb-4 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+              <div className="space-y-1.5 max-w-3xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-[11px] font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                  <span className="text-[#98A8B3] font-mono font-bold">{"// 01"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("services.badge")}</span>
+                </div>
+
+                <EditorialHeadingReveal>
+                  <h2 className="font-display text-2xl sm:text-3xl xl:text-[2.2rem] min-[2000px]:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
+                    {t("services.title")}{" "}
+                    <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
+                      {t("services.titleAccent")}
+                    </span>
+                  </h2>
+                </EditorialHeadingReveal>
               </div>
 
-              <EditorialHeadingReveal>
-                <h2 className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
-                  {t("services.title")}{" "}
-                  <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
-                    {t("services.titleAccent")}
-                  </span>
-                </h2>
-              </EditorialHeadingReveal>
-
-              <p className="text-sm sm:text-base 2xl:text-lg text-gray-300 font-light leading-relaxed">
-                {t("services.subtitle")}
-              </p>
-            </div>
-
-            <a
-              href="#projects"
-              className="self-start lg:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#10171D]/80 text-gray-300 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors shrink-0"
-            >
-              <span>{t("services.exploreCaseStudies")}</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* 4-Chapter Quick Jump Strip */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {chapters.map((ch) => {
-              const Icon = NAV_ICONS[ch.id];
-              return (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => scrollToAnchor(ch.anchorId)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[38px] rounded-full bg-[#10171D]/70 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/45 font-mono text-xs text-gray-300 hover:text-white whitespace-nowrap shrink-0 transition-all cursor-pointer group"
-                >
+              <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto shrink-0">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous solution"
+                    className="p-2 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
+                  </button>
                   <span
                     dir="ltr"
-                    className="text-[11px] font-bold text-[#DDA15E] tabular-nums"
+                    className="font-mono text-xs text-[#98A8B3] px-1 tabular-nums"
                   >
-                    {ch.step}
+                    {activeChapter.step} / 0{total}
                   </span>
-                  <Icon className="w-3.5 h-3.5 text-[#98A8B3] group-hover:text-[#DDA15E] transition-colors shrink-0" />
-                  <span>{ch.tabLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next solution"
+                    className="p-2 rounded-full bg-[#090D10] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                  </button>
+                </div>
 
-        {/* 4 Alternating Right ⇄ Left Sticky Editorial Chapters */}
-        <div>
-          {chapters.map((chapter, idx) => (
-            <SolutionEditorialChapter
-              key={chapter.id}
-              chapter={chapter}
-              isReversed={idx % 2 === 1}
-              labels={sharedLabels}
-            />
-          ))}
+                <button
+                  type="button"
+                  onClick={handleSkipToProjects}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/10 hover:border-[#DDA15E]/45 bg-[#090D10] text-gray-300 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <span>{t("services.exploreCaseStudies")}</span>
+                  <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
+                </button>
+              </div>
+            </div>
+
+            {/* Single Crisp Alternating Solution View (`isReversed` swaps Mockup side on 02 / 04) */}
+            <AnimatePresence mode="wait">
+              <SolutionEditorialChapter
+                key={activeChapter.id}
+                chapter={activeChapter}
+                isReversed={activeIndex % 2 === 1}
+                labels={sharedLabels}
+              />
+            </AnimatePresence>
+
+            {/* Bottom Scroll Progress Hairline & Minimal Dots */}
+            <div className="mt-4 pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4">
+              <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
+                <div className="w-16 h-[2px] rounded-full bg-white/10 overflow-hidden">
+                  <motion.div
+                    style={{ scaleX: progressScale }}
+                    className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+                  />
+                </div>
+                <span>
+                  {isAr ? "مرّر للتبديل بين الحلول" : "Scroll to flip solutions"}
+                </span>
+              </div>
+
+              <div
+                className="flex items-center gap-2 mx-auto lg:mx-0"
+                role="tablist"
+                aria-label="Solution slides"
+              >
+                {chapters.map((ch, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-label={ch.title}
+                      onClick={() => selectChapterAt(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        isSelected
+                          ? "w-7 bg-[#DDA15E]"
+                          : "w-1.5 bg-white/20 hover:bg-white/45"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <span className="font-mono text-[11px] text-[#E9B97E] hidden sm:inline">
+                {activeChapter.step} · {activeChapter.tabLabel}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

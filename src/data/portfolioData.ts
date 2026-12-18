@@ -3,14 +3,21 @@ export interface ChallengeSolution {
   solution: string;
 }
 
+export type PlatformDiscipline = "mobile" | "desktop" | "web";
+
 export interface ProjectModel {
   id: string;
   name: string;
+  nameAr?: string;
   category: "Mobile" | "Desktop" | "Other";
+  platforms?: PlatformDiscipline[];
+  timeline?: string;
+  timelineAr?: string;
   isFeatured?: boolean;
   roleBadge?: string;
   statusBadge?: string;
   heroDescription: string;
+  heroDescriptionAr?: string;
   githubUrl: string;
   liveUrl?: string;
   imageUrl?: string;
@@ -291,68 +298,82 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: ProjectModel[] = [
   {
-    id: "mot7km",
-    name: "Mot7km (متحكم) — Multi-Tenant F&B SaaS",
-    category: "Desktop",
+    id: "noorak",
+    name: "Noorak (نُورَك) — Offline Worship Sanctuary",
+    nameAr: "نُورَك (Noorak) — تطبيق وبوابة عبادة بدون إنترنت",
+    category: "Mobile",
+    platforms: ["mobile", "desktop", "web"],
+    timeline: "Sep 2025 – Present",
+    timelineAr: "سبتمبر 2025 – حتى الآن",
     isFeatured: true,
-    roleBadge: "Co-Founder & Technical Lead",
-    statusBadge: "Proprietary (Active)",
+    roleBadge: "Creator & Maintainer",
+    statusBadge: "Open Source · 0 Trackers",
     heroDescription:
-      "End-to-end restaurant and café ecosystem uniting an owner web dashboard, customer QR menus, offline-resilient Flutter Desktop POS, and live SignalR floor operations.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0",
+      "Open-source, ad-free Islamic companion pairing offline Flutter + Drift FTS5 architecture with a Next.js 16 & Supabase release portal.",
+    heroDescriptionAr:
+      "رفيق إسلامي مفتوح المصدر بدون إعلانات يجمع تطبيق Flutter وبحث 16,674 حديثاً بـ Drift FTS5 مع بوابة Next.js 16 وقاعدة Supabase.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0/islamic_app",
+    liveUrl: "https://noorak.vercel.app/",
+    imageUrl: "/assets/projectImages/noorak-web.jpg",
+    mockupUrl: "/assets/projectImages/noorak-web.jpg",
     skillsUsed: [
-      "Flutter Desktop POS",
-      "ASP.NET Core",
-      "NestJS",
-      "SignalR",
-      "PostgreSQL",
-      "Next.js",
+      "Flutter",
+      "Supabase",
+      "Next.js 16",
+      "Drift SQLite + FTS5",
+      "Clean Architecture",
     ],
     descriptionPoints: [
-      "Guiding product and technical direction across PostgreSQL data flows, ASP.NET Core / NestJS API contracts, Next.js owner dashboards, and client applications.",
-      "Designing and building the offline-resilient Flutter Desktop POS and role-based Mobile Ops apps with bilingual (Cairo / Inter) RTL/LTR UX from day one.",
-      "Architected multi-branch tenant isolation, 4-tier RBAC (Owner, Manager, Cashier, Worker), JWT/Refresh token rotation, and real-time SignalR floor synchronization.",
+      "Built an open-source, 100% free, zero-tracker Islamic companion featuring a 14-day rolling astronomical Adhan engine (adhan2, AlarmManager.setAlarmClock, isolated MediaPlayback foreground service).",
+      "Engineered a complete offline worship suite: 114-Surah Uthmani Mushaf in Amiri calligraphy, sequential DailyWirdCubit, synchronized Azkar, offline Qibla compass, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
+      "Paired with a bilingual Next.js 16 + Tailwind v4 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
     ],
     features: [
-      "Offline-Resilient Flutter Desktop POS & Mobile Ops",
-      "Multi-Branch Tenant Isolation & 4-Tier RBAC",
-      "Live Floor & Kitchen Sync via SignalR",
-      "Customer QR Menus & Owner Next.js Dashboard",
-      "Bilingual RTL/LTR Design System (Cairo / Inter)",
+      "Native Lockscreen Adhan Engine (AlarmManager + Foreground Service)",
+      "16,674 Hadiths Indexed Offline via Drift SQLite + FTS5",
+      "114-Surah Uthmani Mushaf & Sequential DailyWirdCubit",
+      "Next.js 16 + Supabase Portal with CPU ABI APK Routing",
+      "SHA-256 Release Verification & SEO/GEO (llms.txt)",
     ],
-    techMobile: ["Flutter (Mobile & Desktop POS)", "Dart", "BLoC / Cubit", "get_it"],
-    techBackend: ["ASP.NET Core", "NestJS", "SignalR", "PostgreSQL", "Next.js"],
-    techTools: ["Clean Architecture", "JWT / Refresh Auth", "GitHub Workflows"],
+    techMobile: ["Flutter (Android & iOS)", "Clean Architecture", "Drift SQLite + FTS5", "adhan2"],
+    techBackend: ["Next.js 16", "Tailwind v4", "Supabase", "Open Islamic APIs"],
+    techTools: ["AlarmManager", "GitHub Releases", "SHA-256 Checksums"],
     architectureFlow: [
-      "Desktop POS & Mobile Ops",
-      "SignalR Live Hub",
-      "ASP.NET / NestJS APIs",
-      "PostgreSQL Multi-Tenant",
+      "Flutter UI & DailyWirdCubit",
+      "Drift SQLite + FTS5",
+      "Native Alarm Foreground Service",
+      "Next.js 16 & Supabase Portal",
     ],
     challenges: [
       {
         challenge:
-          "Keeping multi-branch POS terminals synchronized during unstable restaurant Wi-Fi without blocking cashier checkout.",
+          "Ensuring Adhan alarms fire reliably across strict Android OEM battery optimizations without trackers or background bloat.",
         solution:
-          "Designed an offline-resilient local state queue paired with SignalR floor sync and idempotent order reconciliation.",
+          "Implemented a 14-day rolling astronomical schedule via adhan2, AlarmManager.setAlarmClock, and an isolated MediaPlayback foreground service.",
       },
       {
         challenge:
-          "Enforcing strict permission boundaries across branches and staff roles.",
+          "Instant offline full-text search across 16,674 Hadiths in Arabic and English.",
         solution:
-          "Implemented branch-scoped tenant isolation and 4-tier RBAC (Owner, Manager, Cashier, Worker) with secure JWT/Refresh token flows.",
+          "Indexed the entire Hadith corpus locally inside SQLite using Drift with FTS5 virtual tables for sub-50ms offline search.",
       },
     ],
   },
   {
     id: "studysync",
     name: "StudySync — Academic Ecosystem & Hybrid AI",
+    nameAr: "StudySync — منظومة جامعية ومساعد ذكاء اصطناعي RAG",
     category: "Mobile",
+    platforms: ["mobile", "web"],
+    timeline: "Oct 2025 – Present",
+    timelineAr: "أكتوبر 2025 – حتى الآن",
     isFeatured: true,
     roleBadge: "Team Lead · Mobile & AI Owner",
     statusBadge: "Suez Canal University",
     heroDescription:
       "Complete university ecosystem for Suez Canal University spanning Web, Backend, a bilingual Python RAG AI tutor, and an offline-first multi-role Flutter app.",
+    heroDescriptionAr:
+      "منظومة جامعية متكاملة لجامعة قناة السويس تضم تطبيق Flutter متعدد الأدوار يعمل بدون إنترنت ومحرك Python RAG ثنائي اللغة يوثق الإجابات برقم الصفحة.",
     githubUrl: "https://github.com/Ibrahim-Nasser0",
     skillsUsed: [
       "Offline-First Flutter",
@@ -399,69 +420,132 @@ export const projects: ProjectModel[] = [
     ],
   },
   {
-    id: "noorak",
-    name: "Noorak (نُورَك) — Offline Worship Sanctuary",
-    category: "Mobile",
+    id: "mot7km",
+    name: "Mot7km (متحكم) — Multi-Tenant F&B SaaS",
+    nameAr: "متحكم (Mot7km) — منصة SaaS متعددة الفروع للمطاعم",
+    category: "Desktop",
+    platforms: ["mobile", "desktop", "web"],
+    timeline: "May 2026 – Present",
+    timelineAr: "مايو 2026 – حتى الآن",
     isFeatured: true,
-    roleBadge: "Creator & Maintainer",
-    statusBadge: "Open Source · 0 Trackers",
+    roleBadge: "Co-Founder & Technical Lead",
+    statusBadge: "Proprietary (Active)",
     heroDescription:
-      "Open-source, ad-free Islamic companion combining native OS lockscreen Adhan reliability, 16,674 offline FTS5-indexed Hadiths, and a Next.js 16 + Supabase release portal.",
-    githubUrl: "https://github.com/Ibrahim-Nasser0/islamic_app",
-    liveUrl: "https://noorak.vercel.app/",
-    imageUrl: "/assets/projectImages/noorak-web.jpg",
-    mockupUrl: "/assets/projectImages/noorak-web.jpg",
+      "End-to-end restaurant and café ecosystem uniting an owner web dashboard, customer QR menus, offline-resilient Flutter Desktop POS, and live SignalR floor operations.",
+    heroDescriptionAr:
+      "منظومة متكاملة للمطاعم والكافيهات توحّد كاشير سطح المكتب (Flutter POS) وتطبيقات الفروع ولوحة تحكم المالك على الويب بمزامنة SignalR لحظية.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0",
     skillsUsed: [
-      "Flutter",
-      "Drift SQLite + FTS5",
-      "Clean Architecture",
-      "Next.js 16",
-      "Supabase",
+      "Flutter Desktop POS",
+      "ASP.NET Core",
+      "NestJS",
+      "SignalR",
+      "PostgreSQL",
+      "Next.js",
     ],
     descriptionPoints: [
-      "Built an open-source, 100% free, zero-tracker Islamic companion featuring a 14-day rolling astronomical Adhan engine (adhan2, AlarmManager.setAlarmClock, isolated MediaPlayback foreground service).",
-      "Engineered a complete offline worship suite: 114-Surah Uthmani Mushaf in Amiri calligraphy, sequential DailyWirdCubit, synchronized Azkar, offline Qibla compass, and 16,674 Hadiths indexed via SQLite Drift + FTS5.",
-      "Paired with a bilingual Next.js 16 + Tailwind v4 + Supabase portal featuring CPU ABI APK routing, SHA-256 checksum verification, SEO/GEO (llms.txt), and a maintainer dashboard.",
+      "Guiding product and technical direction across PostgreSQL data flows, ASP.NET Core / NestJS API contracts, Next.js owner dashboards, and client applications.",
+      "Designing and building the offline-resilient Flutter Desktop POS and role-based Mobile Ops apps with bilingual (Cairo / Inter) RTL/LTR UX from day one.",
+      "Architected multi-branch tenant isolation, 4-tier RBAC (Owner, Manager, Cashier, Worker), JWT/Refresh token rotation, and real-time SignalR floor synchronization.",
     ],
     features: [
-      "Native Lockscreen Adhan Engine (AlarmManager + Foreground Service)",
-      "16,674 Hadiths Indexed Offline via Drift SQLite + FTS5",
-      "114-Surah Uthmani Mushaf & Sequential DailyWirdCubit",
-      "Next.js 16 + Supabase Portal with CPU ABI APK Routing",
-      "SHA-256 Release Verification & SEO/GEO (llms.txt)",
+      "Offline-Resilient Flutter Desktop POS & Mobile Ops",
+      "Multi-Branch Tenant Isolation & 4-Tier RBAC",
+      "Live Floor & Kitchen Sync via SignalR",
+      "Customer QR Menus & Owner Next.js Dashboard",
+      "Bilingual RTL/LTR Design System (Cairo / Inter)",
     ],
-    techMobile: ["Flutter (Android & iOS)", "Clean Architecture", "Drift SQLite + FTS5", "adhan2"],
-    techBackend: ["Next.js 16", "Tailwind v4", "Supabase", "Open Islamic APIs"],
-    techTools: ["AlarmManager", "GitHub Releases", "SHA-256 Checksums"],
+    techMobile: ["Flutter (Mobile & Desktop POS)", "Dart", "BLoC / Cubit", "get_it"],
+    techBackend: ["ASP.NET Core", "NestJS", "SignalR", "PostgreSQL", "Next.js"],
+    techTools: ["Clean Architecture", "JWT / Refresh Auth", "GitHub Workflows"],
     architectureFlow: [
-      "Flutter UI & DailyWirdCubit",
-      "Drift SQLite + FTS5",
-      "Native Alarm Foreground Service",
-      "Next.js 16 & Supabase Portal",
+      "Desktop POS & Mobile Ops",
+      "SignalR Live Hub",
+      "ASP.NET / NestJS APIs",
+      "PostgreSQL Multi-Tenant",
     ],
     challenges: [
       {
         challenge:
-          "Ensuring Adhan alarms fire reliably across strict Android OEM battery optimizations without trackers or background bloat.",
+          "Keeping multi-branch POS terminals synchronized during unstable restaurant Wi-Fi without blocking cashier checkout.",
         solution:
-          "Implemented a 14-day rolling astronomical schedule via adhan2, AlarmManager.setAlarmClock, and an isolated MediaPlayback foreground service.",
+          "Designed an offline-resilient local state queue paired with SignalR floor sync and idempotent order reconciliation.",
       },
       {
         challenge:
-          "Instant offline full-text search across 16,674 Hadiths in Arabic and English.",
+          "Enforcing strict permission boundaries across branches and staff roles.",
         solution:
-          "Indexed the entire Hadith corpus locally inside SQLite using Drift with FTS5 virtual tables for sub-50ms offline search.",
+          "Implemented branch-scoped tenant isolation and 4-tier RBAC (Owner, Manager, Cashier, Worker) with secure JWT/Refresh token flows.",
+      },
+    ],
+  },
+  {
+    id: "client-portfolio-admin",
+    name: "Personal Brand Portfolio & Supabase Admin CMS",
+    nameAr: "موقع بورتفوليو شخصي + لوحة تحكم Supabase",
+    category: "Other",
+    platforms: ["web"],
+    timeline: "Mar 2026 – Apr 2026",
+    timelineAr: "مارس 2026 – أبريل 2026",
+    isFeatured: true,
+    roleBadge: "Full-Stack Web & CMS",
+    statusBadge: "Client Production",
+    heroDescription:
+      "Bespoke personal portfolio paired with a role-protected Admin Panel powered by Supabase Auth, PostgreSQL RLS, and real-time content publishing.",
+    heroDescriptionAr:
+      "موقع بورتفوليو شخصي مصمم خصيصاً لعميل مع لوحة تحكم (Admin Panel) متكاملة مبنية على Supabase Auth وPostgreSQL RLS لإدارة الأعمال والمحتوى لحظياً.",
+    githubUrl: "https://github.com/Ibrahim-Nasser0",
+    skillsUsed: [
+      "Next.js 16",
+      "Supabase",
+      "TypeScript",
+      "Admin Dashboard",
+      "Tailwind CSS",
+    ],
+    descriptionPoints: [
+      "Designed and shipped a fast, responsive personal showcase paired with a full CRUD Admin Dashboard for managing projects, testimonials, and media assets without code redeploys.",
+      "Configured Supabase PostgreSQL schemas, Row-Level Security (RLS) policies, and Supabase Auth to restrict admin mutations strictly to verified owners.",
+      "Integrated Supabase Storage buckets with instant UI cache revalidation and SEO metadata management directly from the panel.",
+    ],
+    features: [
+      "Protected Admin Panel with Supabase Auth & RLS",
+      "Real-Time Projects, Bio & Media CMS Management",
+      "Supabase Storage Buckets with Instant Previews",
+      "Fast Pre-Rendered Public Storefront & SEO Controls",
+    ],
+    techMobile: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+    techBackend: ["Supabase Auth", "Supabase PostgreSQL (RLS)", "Supabase Storage"],
+    techTools: ["Vercel Deployment", "On-Demand Revalidation", "Responsive UX"],
+    architectureFlow: [
+      "Public Portfolio Frontend",
+      "Protected Admin Panel UI",
+      "Supabase Auth + RLS",
+      "PostgreSQL & Storage Buckets",
+    ],
+    challenges: [
+      {
+        challenge:
+          "Allowing a non-technical client to update case studies and images instantly while keeping admin routes locked down and public pages blazing fast.",
+        solution:
+          "Engineered a Supabase Auth + RLS admin panel writing straight to PostgreSQL and Storage buckets, paired with lightweight on-demand page revalidation.",
       },
     ],
   },
   {
     id: "donors-management",
     name: "Donation Management Ecosystem",
+    nameAr: "منظومة إدارة التبرعات (موبايل وسطح مكتب وAPI)",
     category: "Desktop",
+    platforms: ["mobile", "desktop"],
+    timeline: "Feb 2025 – May 2025",
+    timelineAr: "فبراير 2025 – مايو 2025",
+    isFeatured: false,
     roleBadge: "Mobile, Desktop & C# API",
     statusBadge: "Cross-Platform Ecosystem",
     heroDescription:
       "Cross-platform donation ecosystem spanning an Android app, Windows Desktop dashboard, and C# ASP.NET Core backend with Clean Architecture and donor impact scoring.",
+    heroDescriptionAr:
+      "منظومة تبرعات متكاملة تجمع تطبيق Android ولوحة إدارة Windows Desktop وواجهة ASP.NET Core C# بالمعمارية النظيفة وحساب أثر المتبرعين.",
     githubUrl: "https://github.com/Ibrahim-Nasser0/donation_management_system_mobile",
     skillsUsed: ["Flutter", "Flutter Desktop", "BLoC / Cubit", "Dio", "C# API"],
     descriptionPoints: [
@@ -496,11 +580,17 @@ export const projects: ProjectModel[] = [
   {
     id: "student-info-system",
     name: "Student Information System (Desktop)",
+    nameAr: "نظام معلومات الطلاب (Windows Desktop)",
     category: "Desktop",
+    platforms: ["desktop"],
+    timeline: "Nov 2024 – Jan 2025",
+    timelineAr: "نوفمبر 2024 – يناير 2025",
     roleBadge: "Windows Desktop (MVVM + Cubit)",
     statusBadge: "Open Source",
     heroDescription:
       "Windows desktop dashboard managing 500+ student records with real-time analytics, full CRUD workflows, and structured data export.",
+    heroDescriptionAr:
+      "لوحة سطح مكتب لـ Windows تدير أكثر من 500 سجل طلابي مع إحصائيات لحظية وعمليات CRUD كاملة وتصدير تقارير CSV/PDF.",
     githubUrl: "https://github.com/Ibrahim-Nasser0/student_info_system",
     skillsUsed: ["Flutter Desktop", "MVVM", "Cubit", "Analytics", "Export"],
     descriptionPoints: [
@@ -529,11 +619,17 @@ export const projects: ProjectModel[] = [
   {
     id: "portfolio-web",
     name: "Interactive Developer Portfolio",
+    nameAr: "البورتفوليو التفاعلي ثنائي اللغة (Next.js 16)",
     category: "Other",
+    platforms: ["web"],
+    timeline: "Jan 2026 – Present",
+    timelineAr: "يناير 2026 – حتى الآن",
     roleBadge: "Next.js 16 & TypeScript",
     statusBadge: "Live Production",
     heroDescription:
       "Bilingual (EN/AR) Next.js 16 portfolio engineered for Freelance & Agency conversion with interactive Clean Architecture & 60 FPS visualizers.",
+    heroDescriptionAr:
+      "بورتفوليو ثنائي اللغة مبني بـ Next.js 16 مع تصميم تحريري متجاوب من الموبايل حتى 2K وحركات تنقل 60 FPS وتهيئة كاملة لمحركات البحث.",
     githubUrl: "https://github.com/Ibrahim-Nasser0/portfolio-web",
     liveUrl: "https://ibrahim-nasser.vercel.app",
     skillsUsed: ["Next.js 16", "TypeScript", "Tailwind CSS", "Framer Motion", "RTL/LTR"],

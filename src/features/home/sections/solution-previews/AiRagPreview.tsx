@@ -16,42 +16,42 @@ export const AiRagPreview = () => {
   const scenarios = isAr
     ? [
         {
-          tab: "محاضرة جامعية (StudySync)",
-          question: "كيف يمنع نظام التزامن حدوث تعارض عند انقطاع الاتصال؟",
+          tab: "ملف المادة الدراسية",
+          question: "كيف يحفظ التطبيق البيانات لو انقطع الإنترنت أثناء العمل؟",
           answer:
-            "تُسجَّل التعديلات محلياً بختم زمني تسلسلي داخل قاعدة البيانات أولاً، ثم تُطبَّق عملية الدمج الذري (Idempotent Merge) عند عودة الشبكة دون فقد أي سجل.",
-          source: "Lecture_04_Distributed_Systems.pdf",
+            "يتم تسجيل كل عملية محلياً على الجهاز فوراً، وبمجرد عودة الإنترنت يرفع النظام التحديثات تلقائياً بدون فقد أي بيانات.",
+          source: "دليل_النظام.pdf",
           page: "صفحة 18",
-          score: "99.2% تطابق هجين",
+          score: "99% موثق من الملف",
         },
         {
-          tab: "دليل تشغيل الشركة (SOP)",
+          tab: "لوائح تشغيل الشركة",
           question: "ما هي صلاحية اعتماد المرتجعات المالية داخل الفروع؟",
           answer:
-            "تُنفَّذ المرتجعات خلال 14 يوماً تلقائياً بالفاتورة الرقمية، بينما تتطلب المبالغ الأعلى من الحد المسموح توقيع مدير الفرع عبر صلاحيات RBAC.",
-          source: "Branch_Operations_SOP_2026.pdf",
+            "المرتجعات العادية تتم بالفاتورة الرقمية مباشرة، والمبالغ الكبيرة تُحوَّل تلقائياً لاعتماد مدير الفرع.",
+          source: "لائحة_الفروع_2026.pdf",
           page: "صفحة 31",
-          score: "98.8% تطابق هجين",
+          score: "99% موثق من الملف",
         },
       ]
     : [
         {
-          tab: "University Lecture (StudySync)",
-          question: "How does optimistic offline sync prevent write conflicts on reconnect?",
+          tab: "Training & Course PDF",
+          question: "How does the app avoid losing work when store Wi-Fi disconnects?",
           answer:
-            "Mutations append locally with deterministic lamport timestamps first, then reconcile through idempotent batch endpoints upon network recovery.",
-          source: "Lecture_04_Distributed_Systems.pdf",
+            "Every action saves securely on the device first, then syncs automatically to your owner panel the second connection returns.",
+          source: "Operations_Guide_2026.pdf",
           page: "Page 18",
-          score: "99.2% Hybrid Match",
+          score: "99% Grounded",
         },
         {
-          tab: "Enterprise SOP Manual",
-          question: "What is the branch refund threshold requiring manager sign-off?",
+          tab: "Company Policy Manual",
+          question: "What is the branch refund threshold requiring manager approval?",
           answer:
-            "Refunds within 14 days clear instantly with a verified receipt ID; amounts above the tier limit trigger automatic Branch Manager RBAC approval.",
-          source: "Branch_Operations_SOP_2026.pdf",
+            "Standard 14-day refunds clear instantly with a receipt; higher amounts route automatically for Branch Manager sign-off.",
+          source: "Branch_Policy_2026.pdf",
           page: "Page 31",
-          score: "98.8% Hybrid Match",
+          score: "99% Grounded",
         },
       ];
 
@@ -60,26 +60,26 @@ export const AiRagPreview = () => {
   return (
     <div className="relative select-none">
       {/* Studio Tablet Metallic Outer Bezel */}
-      <div className="rounded-[26px] p-[3px] bg-gradient-to-b from-[#2A6F7D]/55 via-[#18232B] to-[#DDA15E]/35 shadow-[0_28px_75px_rgba(0,0,0,0.88)]">
-        <div className="rounded-[23px] bg-[#060B0E] border border-white/[0.06] overflow-hidden">
+      <div className="rounded-[24px] p-[2px] bg-gradient-to-b from-[#2A6F7D]/55 via-[#18232B] to-[#DDA15E]/35 shadow-xl shadow-black/50">
+        <div className="rounded-[22px] bg-[#060B0E] border border-white/[0.06] overflow-hidden">
           {/* Tablet Top Camera / Status Bezel */}
           <div
             dir="ltr"
             className="px-4 py-2 bg-[#0A1015] border-b border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-gray-400"
           >
-            <span>10:42 · AI Tutor</span>
+            <span>10:42 · AI Assistant</span>
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-[#030507] border border-white/15"
             />
             <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
               <Cpu className="w-3 h-3" />
-              <span>ONNX + BM25</span>
+              <span>Verified PDF Search</span>
             </span>
           </div>
 
           {/* Tablet Screen Workspace */}
-          <div className="p-4 sm:p-5 space-y-3.5">
+          <div className="p-3.5 sm:p-4 space-y-2.5">
             {/* Prompt Switcher Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               {scenarios.map((sc, idx) => {
@@ -110,11 +110,11 @@ export const AiRagPreview = () => {
             </div>
 
             {/* Streamed Grounded AI Answer + Mandatory PDF Page Citation */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#10171D] via-[#0D151B] to-[#2A6F7D]/15 border border-[#DDA15E]/30 space-y-3">
+            <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#10171D] via-[#0D151B] to-[#2A6F7D]/15 border border-[#DDA15E]/30 space-y-2.5">
               <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
                 <span className="inline-flex items-center gap-1.5 text-[#E9B97E] font-bold">
                   <Sparkles className="w-3.5 h-3.5 text-[#DDA15E]" />
-                  <span>{isAr ? "بث مباشر موثق (SSE)" : "Grounded SSE Stream"}</span>
+                  <span>{isAr ? "إجابة فورية من ملفاتك" : "Instant File Answer"}</span>
                 </span>
                 <span className="text-emerald-400 font-bold">{active.score}</span>
               </div>

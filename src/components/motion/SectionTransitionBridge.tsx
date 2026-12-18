@@ -34,7 +34,7 @@ export const SectionTransitionBridge = () => {
     <div
       ref={bridgeRef}
       aria-hidden="true"
-      className="relative w-full h-14 sm:h-16 flex items-center justify-center overflow-hidden pointer-events-none select-none"
+      className="relative w-full h-9 sm:h-10 flex items-center justify-center overflow-hidden pointer-events-none select-none"
     >
       {/* Subtle Petrol-Gold Threshold Atmospheric Wash */}
       <motion.div

@@ -25,10 +25,10 @@
   /* Centralized Adaptive Layout Spacing Tokens */
   --shell-max-w: 80rem; /* 1280px (expands to 90rem / 1440px at xxl) */
   --shell-px: 1.25rem;
-  --section-py-mobile: 3.5rem;
-  --section-py-tablet: 4.5rem;
-  --section-py-desktop: 5.5rem;
-  --section-py-xxl: 6.5rem;
+  --section-py-mobile: 2.75rem;
+  --section-py-tablet: 3.5rem;
+  --section-py-desktop: 4.25rem;
+  --section-py-xxl: 5rem;
 }
 
 @media (min-width: 40rem) {
@@ -53,7 +53,7 @@
   :root {
     --shell-max-w: 94rem; /* 1504px clean XL/XXL desktop */
     --shell-px: 4rem;
-    --section-py-xxl: 6.5rem;
+    --section-py-xxl: 5.25rem;
   }
 }
 

@@ -1,114 +1,289 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { projects, ProjectModel } from "@/data/portfolioData";
-import { EditorialCaseRow } from "@/components/shared/EditorialCaseRow";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { ProjectModel, projects } from "@/data/portfolioData";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import { useTranslation } from "@/context/LanguageContext";
-import {
-  EditorialHeadingReveal,
-  SectionDepthReveal,
-} from "@/components/motion/SectionChoreography";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import { FolderProjectCard } from "./FolderProjectCard";
 
 /**
- * Editorial showcase of flagship projects on Home, replacing traditional card grids
- * with alternating asymmetric case study rows.
+ * Scroll-Driven Selected Projects Showcase (`#projects`):
+ * - Displays the 4 selected flagship projects (`Noorak`, `StudySync`, `Mot7km`, `Client Portfolio + Supabase CMS`).
+ * - Desktop (`lg+`) pins a lightweight 1-viewport Architectural Folder-Tab Deck (`lg:h-[225vh]`)
+ *   that flips smoothly through all 4 folders as the user scrolls, while staying clickable via
+ *   stacked ghost tabs, pagination dots, and Prev/Next controls.
+ * - Includes an explicit 1-click Skip CTA (`Next Section ↓`) to jump directly to `#process`.
  */
 export const FeaturedProjectsSection = () => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const isAr = locale === "ar";
+  const [activeIndex, setActiveIndex] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectModel | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const scrollTrackRef = useRef<HTMLDivElement | null>(null);
 
-  const categories = [
-    { id: "all", label: t("projects.all") },
-    { id: "mobile", label: t("projects.mobile") },
-    { id: "desktop", label: t("projects.desktop") },
-  ];
+  const selectedProjects = useMemo(
+    () => projects.filter((p) => p.isFeatured).slice(0, 4),
+    []
+  );
+  const total = selectedProjects.length;
+  const current = selectedProjects[activeIndex] ?? selectedProjects[0];
+  const nextOne = selectedProjects[(activeIndex + 1) % total];
+  const nextTwo = selectedProjects[(activeIndex + 2) % total];
 
-  const filteredProjects = projects
-    .filter((p) => {
-      if (selectedCategory === "all") return p.isFeatured;
-      if (selectedCategory === "mobile")
-        return p.category.toLowerCase().includes("mobile") || p.techMobile.length > 0;
-      if (selectedCategory === "desktop")
-        return (
-          p.category.toLowerCase().includes("desktop") ||
-          p.category.toLowerCase().includes("other")
-        );
-      return p.isFeatured;
-    })
-    .slice(0, 3);
+  const { scrollYProgress } = useScroll({
+    target: scrollTrackRef,
+    offset: ["start start", "end end"],
+  });
+
+  const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+    const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
+    if (nextIdx !== activeIndex) {
+      setActiveIndex(nextIdx);
+    }
+  });
+
+  const selectProjectAt = (idx: number) => {
+    setActiveIndex(idx);
+    const track = scrollTrackRef.current;
+    if (track && window.innerWidth >= 1024) {
+      const rect = track.getBoundingClientRect();
+      const trackTop = rect.top + window.scrollY;
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        const targetRatio = (idx + 0.14) / total;
+        window.scrollTo({
+          top: trackTop + targetRatio * scrollable,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
+  const handlePrev = () => {
+    selectProjectAt((activeIndex - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    selectProjectAt((activeIndex + 1) % total);
+  };
+
+  const handleSkipToNextSection = () => {
+    const nextSection = document.getElementById("process");
+    if (nextSection) {
+      const y = nextSection.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  const cardLabels = {
+    viewCaseStudy: t("featuredProjects.viewCaseStudy"),
+    quickPreview: t("featuredProjects.quickPreview"),
+    liveSite: t("featuredProjects.liveSite"),
+  };
+
+  const getShortTitle = (p: ProjectModel) => {
+    const raw = isAr ? p.nameAr ?? p.name : p.name;
+    return raw.split("—")[0].trim();
+  };
 
   return (
-    <section
-      id="projects"
-      className="section-spacing shell-container"
-    >
-      <SectionDepthReveal>
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
-        <div className="max-w-3xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold">
-            <span className="text-[#94A3B8] font-mono font-bold">{"// 02"}</span>
-            <span className="text-white/20">|</span>
-            <span className="uppercase tracking-wider">{t("featuredProjects.badge")}</span>
+    <section id="projects" className="relative">
+      {/* Compact Desktop Scroll Runway (160vh -> brisk 4-folder switch without drag) */}
+      <div
+        ref={scrollTrackRef}
+        className="relative py-12 sm:py-14 lg:py-0 lg:h-[160vh]"
+      >
+        <div className="lg:sticky lg:top-16 xl:top-18 lg:min-h-[calc(100svh-4.25rem)] flex flex-col justify-center">
+          <div className="shell-container">
+            {/* Airy Header Row + Direct Next-Section Skip Button */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+              <div className="max-w-2xl space-y-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                  <span className="text-[#98A8B3] font-mono font-bold">{"// 02"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("featuredProjects.badge")}</span>
+                </div>
+
+                <EditorialHeadingReveal>
+                  <h2 className="font-display text-3xl sm:text-4xl xl:text-[2.65rem] 2xl:text-5xl font-bold text-white tracking-tight leading-[1.12] rtl:leading-[1.24] text-balance">
+                    {t("featuredProjects.title")}{" "}
+                    <span className="italic font-semibold text-[#DDA15E] rtl:not-italic">
+                      {t("featuredProjects.titleAccent")}
+                    </span>
+                  </h2>
+                </EditorialHeadingReveal>
+              </div>
+
+              <div className="flex flex-col items-start md:items-end gap-2.5 max-w-md md:text-end">
+                <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+                  {t("featuredProjects.subtitle")}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#E9B97E] hover:text-white transition-colors group"
+                  >
+                    <span className="border-b border-[#DDA15E]/40 group-hover:border-white pb-0.5">
+                      {t("featuredProjects.viewAll")} ({projects.length})
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                  </Link>
+
+                  <span className="text-white/15" aria-hidden="true">
+                    ·
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleSkipToNextSection}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10171D] hover:bg-[#152129] border border-white/12 hover:border-[#DDA15E]/45 font-mono text-[11px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  >
+                    <span>{t("featuredProjects.skipSection")}</span>
+                    <ArrowDown className="w-3 h-3 text-[#DDA15E]" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* ARCHITECTURAL FOLDER-TAB DECK */}
+            <div className="relative pt-9 sm:pt-11">
+              {/* Backmost Ghost Folder Layer (Peek #2) */}
+              {total > 2 && (
+                <button
+                  type="button"
+                  onClick={() => selectProjectAt((activeIndex + 2) % total)}
+                  aria-label={`Open ${getShortTitle(nextTwo)}`}
+                  className="group absolute top-0 left-1/2 -translate-x-1/2 w-[90%] sm:w-[91%] h-14 rounded-t-2xl bg-[#0A1015] border border-b-0 border-white/[0.07] hover:border-[#DDA15E]/40 px-5 pt-2 flex items-start justify-start transition-colors cursor-pointer z-0"
+                >
+                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-400 group-hover:text-gray-200 transition-colors truncate">
+                    <span dir="ltr" className="text-[#DDA15E]/80 font-bold">
+                      0{((activeIndex + 2) % total) + 1}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">{getShortTitle(nextTwo)}</span>
+                  </span>
+                </button>
+              )}
+
+              {/* Middle Ghost Folder Layer (Peek #1) */}
+              {total > 1 && (
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label={`Open ${getShortTitle(nextOne)}`}
+                  className="group absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-[95%] sm:w-[95.5%] h-14 rounded-t-2xl bg-[#0E151B] border border-b-0 border-[#DDA15E]/20 hover:border-[#DDA15E]/55 px-5 pt-2 flex items-start justify-start transition-colors cursor-pointer z-[5]"
+                >
+                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-gray-300 group-hover:text-white transition-colors truncate">
+                    <span dir="ltr" className="text-[#DDA15E] font-bold">
+                      0{((activeIndex + 1) % total) + 1}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">{getShortTitle(nextOne)}</span>
+                  </span>
+                </button>
+              )}
+
+              {/* Active Front Folder Card */}
+              <AnimatePresence mode="wait">
+                <FolderProjectCard
+                  key={current.id}
+                  project={current}
+                  index={activeIndex}
+                  isAr={isAr}
+                  labels={cardLabels}
+                  onQuickView={setActiveProject}
+                />
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Stepper, Scroll Progress Cue & Skip Action */}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="hidden lg:flex items-center gap-2.5 font-mono text-[10.5px] text-[#98A8B3]">
+                <div className="w-16 h-[2px] rounded-full bg-white/10 overflow-hidden">
+                  <motion.div
+                    style={{ scaleX: progressScale }}
+                    className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-[#2A6F7D] to-[#DDA15E]"
+                  />
+                </div>
+                <span>{t("featuredProjects.scrollHint")}</span>
+              </div>
+
+              <div className="flex items-center gap-3 mx-auto lg:mx-0">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
+                </button>
+
+                <div
+                  className="flex items-center gap-2"
+                  role="tablist"
+                  aria-label="Select featured project"
+                >
+                  {selectedProjects.map((proj, idx) => {
+                    const isSelected = idx === activeIndex;
+                    return (
+                      <button
+                        key={proj.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        aria-label={getShortTitle(proj)}
+                        onClick={() => selectProjectAt(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          isSelected
+                            ? "w-7 bg-[#DDA15E]"
+                            : "w-1.5 bg-white/20 hover:bg-white/45"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  className="p-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSkipToNextSection}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10171D]/90 hover:bg-[#152129] border border-white/10 hover:border-[#DDA15E]/50 font-mono text-[10.5px] font-semibold text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer mx-auto sm:mx-0"
+              >
+                <span>{t("featuredProjects.skipSection")}</span>
+                <ArrowDown className="w-3 h-3 text-[#DDA15E]" />
+              </button>
+            </div>
           </div>
-          <EditorialHeadingReveal>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight text-balance">
-              {t("featuredProjects.title")}
-            </h2>
-          </EditorialHeadingReveal>
-          <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed">
-            {t("featuredProjects.subtitle")}
-          </p>
         </div>
-
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 hover:border-[#DDA15E] bg-[#10171D] text-gray-300 hover:text-[#DDA15E] font-mono text-xs font-semibold transition-all self-start md:self-auto shrink-0"
-        >
-          <span>
-            {t("featuredProjects.viewAll")} ({projects.length})
-          </span>
-          <ArrowUpRight className="w-4 h-4 text-[#DDA15E] rtl:rotate-180" />
-        </Link>
       </div>
-
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 pb-6 border-b border-white/10">
-        {categories.map((cat) => {
-          const isSelected = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-1.5 rounded-full font-mono text-xs font-bold transition-all border cursor-pointer ${
-                isSelected
-                  ? "bg-[#DDA15E] text-black border-[#DDA15E] shadow-md shadow-[#DDA15E]/20"
-                  : "bg-white/5 text-gray-300 border-white/10 hover:border-white/25"
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Asymmetric Editorial Case Rows */}
-      <div>
-        {filteredProjects.map((project, idx) => (
-          <EditorialCaseRow
-            key={project.id}
-            project={project}
-            index={idx}
-            onQuickView={setActiveProject}
-          />
-        ))}
-      </div>
-      </SectionDepthReveal>
 
       <ProjectQuickModal
         project={activeProject}

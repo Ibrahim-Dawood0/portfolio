@@ -45,20 +45,18 @@ interface SolutionStagePreviewProps {
 }
 
 /**
- * Frameless Hardware & System Mockup Stage mounted directly inside each alternating
- * sticky chapter header—zero outer card-in-card borders, pure physical device bezels
- * over subtle Petrol Teal & Champagne Gold studio rim light.
+ * Lightweight Hardware & System Mockup Stage with clean CSS radial rim lighting
+ * (zero heavy GPU blur filters) directly inside the active alternating Solution view.
  */
 export const SolutionStagePreview = ({ id }: SolutionStagePreviewProps) => {
   return (
     <div className="relative">
-      {/* Subtle Studio Ambient Rim Backlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-[40px] opacity-40 blur-3xl"
+        className="pointer-events-none absolute -inset-4 rounded-3xl opacity-35"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 45%, rgba(42,111,125,0.28) 0%, rgba(221,161,94,0.14) 52%, transparent 80%)",
+            "radial-gradient(ellipse at 50% 45%, rgba(42,111,125,0.22) 0%, rgba(221,161,94,0.10) 52%, transparent 78%)",
         }}
       />
 

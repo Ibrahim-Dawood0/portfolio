@@ -349,13 +349,13 @@ export const TestimonialsSection = () => {
             />
           )}
 
-          {/* Ambient Petrol-Gold Studio Glow */}
+          {/* Soft Studio Radial Gradient (Zero GPU Blur Overhead) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 start-1/4 w-[480px] h-[280px] rounded-full opacity-25 blur-[110px]"
+            className="pointer-events-none absolute -top-24 start-1/4 w-[480px] h-[280px] rounded-full opacity-35"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 50%, rgba(42,111,125,0.45) 0%, rgba(221,161,94,0.2) 55%, transparent 80%)",
+                "radial-gradient(ellipse closest-side at 50% 50%, rgba(42,111,125,0.32) 0%, rgba(221,161,94,0.14) 55%, transparent 100%)",
             }}
           />
 
@@ -451,7 +451,7 @@ export const TestimonialsSection = () => {
 
               {/* END COLUMN (5 Cols): Bespoke Architectural Verification Dossier */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl p-[1px] bg-gradient-to-b from-[#DDA15E]/35 via-white/10 to-[#2A6F7D]/40 shadow-[0_26px_70px_rgba(0,0,0,0.82)]">
+                <div className="rounded-2xl p-[1px] bg-gradient-to-b from-[#DDA15E]/30 via-white/10 to-[#2A6F7D]/35 shadow-xl shadow-black/45">
                   <div className="rounded-[15px] bg-[#0B1116]/95 overflow-hidden">
                     {/* Top Dossier Seal Strip */}
                     <div className="px-5 py-2.5 bg-[#080D11] border-b border-white/[0.08] flex items-center justify-between gap-2 font-mono text-[10px] text-[#98A8B3]">

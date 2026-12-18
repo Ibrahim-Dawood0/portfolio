@@ -10,11 +10,21 @@ interface DustParticle {
   vy: number;
   size: number;
   alpha: number;
-  maxAlpha: number;
+  depth: number; // 0.35 (far) | 0.85 (near) for subtle 3D scroll parallax
+  warm: boolean;
 }
 
+/**
+ * Refined Obsidian Studio background preserving the calm starfield & Petrol/Gold glow
+ * while replacing heavy `blur-[120px]` filters and per-frame canvas fills with
+ * multi-stop pure CSS radial lighting, HiDPI particles, and 2-layer scroll parallax.
+ */
 export const AuroraBackground = ({ children }: { children?: React.ReactNode }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const torchRef = useRef<HTMLDivElement | null>(null);
+  const goldOrbRef = useRef<HTMLDivElement | null>(null);
+  const petrolOrbRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,179 +32,246 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery.matches;
+
+    let animationFrameId = 0;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let scrollYPos = window.scrollY;
     let mouseX = -1000;
     let mouseY = -1000;
     let currentMouseX = -1000;
     let currentMouseY = -1000;
-    let isTabActive = true;
+    let pointerActive = false;
     let frameCount = 0;
+    let tick = 0;
 
     const isTouchDevice =
-      typeof window !== "undefined" &&
-      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < BREAKPOINTS.md);
+      window.matchMedia("(pointer: coarse)").matches || width < BREAKPOINTS.md;
 
-    const handleVisibilityChange = () => {
-      isTabActive = !document.hidden;
-      if (isTabActive) {
-        render();
+    const particles: DustParticle[] = [];
+
+    const initParticles = () => {
+      particles.length = 0;
+      const divider =
+        width < BREAKPOINTS.md
+          ? 38000
+          : width < BREAKPOINTS.lg
+          ? 22000
+          : width >= BREAKPOINTS.xxl
+          ? 14500
+          : 11500;
+      const count = Math.floor((width * height) / divider);
+
+      for (let i = 0; i < count; i++) {
+        const isNear = i % 3 === 0;
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * (isNear ? 0.14 : 0.08),
+          vy: (Math.random() - 0.5) * (isNear ? 0.14 : 0.08),
+          size: isNear ? Math.random() * 1.15 + 0.6 : Math.random() * 0.8 + 0.35,
+          alpha: isNear ? Math.random() * 0.28 + 0.08 : Math.random() * 0.18 + 0.04,
+          depth: isNear ? 0.85 : 0.35,
+          warm: i % 6 === 0, // ~16% subtle Champagne Gold specks
+        });
       }
+    };
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles();
+    };
+
+    const updateScrollOrbs = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const ratio = Math.min(1, Math.max(0, scrollYPos / maxScroll));
+      if (goldOrbRef.current) {
+        goldOrbRef.current.style.transform = `translate3d(0, ${ratio * -36}px, 0)`;
+      }
+      if (petrolOrbRef.current) {
+        petrolOrbRef.current.style.transform = `translate3d(0, ${ratio * 32}px, 0)`;
+      }
+    };
+
+    const handleScroll = () => {
+      scrollYPos = window.scrollY;
+      updateScrollOrbs();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
       if (isTouchDevice) return;
       mouseX = e.clientX;
       mouseY = e.clientY;
-    };
-
-    const particles: DustParticle[] = [];
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initParticles();
-    };
-
-    const initParticles = () => {
-      particles.length = 0;
-      const w = window.innerWidth;
-      const divider =
-        w < BREAKPOINTS.md
-          ? 36000 // Mobile: minimal particle count for 60fps battery efficiency
-          : w < BREAKPOINTS.lg
-          ? 20000 // Tablet: balanced ambient density
-          : w >= BREAKPOINTS.xxl
-          ? 12500 // XXL Wide monitors
-          : 10000; // Standard Laptop/Desktop
-      const count = Math.floor((canvas.width * canvas.height) / divider);
-
-      for (let i = 0; i < count; i++) {
-        const maxAlpha = Math.random() * 0.35 + 0.05;
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.12,
-          vy: (Math.random() - 0.5) * 0.12,
-          size: Math.random() * 1.1 + 0.4,
-          alpha: maxAlpha,
-          maxAlpha,
-        });
+      if (!pointerActive) {
+        pointerActive = true;
+        if (torchRef.current) torchRef.current.style.opacity = "1";
+      }
+      if (torchRef.current) {
+        torchRef.current.style.background = `radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(221, 161, 94, 0.085) 0%, rgba(42, 111, 125, 0.035) 48%, transparent 78%)`;
       }
     };
 
-    let tick = 0;
+    const handleMouseLeave = () => {
+      pointerActive = false;
+      if (torchRef.current) torchRef.current.style.opacity = "0";
+    };
+
+    const drawFrame = (animate: boolean) => {
+      if (animate) tick += 0.01;
+
+      if (!isTouchDevice && pointerActive && animate) {
+        currentMouseX += (mouseX - currentMouseX) * 0.1;
+        currentMouseY += (mouseY - currentMouseY) * 0.1;
+      }
+
+      // Transparent clear over the root #090D10 surface (avoids redundant 100vw fill)
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (animate) {
+          p.x = (p.x + p.vx + width) % width;
+          p.y = (p.y + p.vy + height) % height;
+        }
+
+        // Subtle vertical parallax drift tied cleanly to page scroll depth
+        const pyRaw = p.y - scrollYPos * (p.depth * 0.075);
+        const py = ((pyRaw % height) + height) % height;
+
+        let alpha = p.alpha + Math.sin(tick + p.x * 0.02) * 0.06;
+
+        // Soft proximity wake near cursor on desktop
+        if (!isTouchDevice && pointerActive) {
+          const dist = Math.hypot(p.x - currentMouseX, py - currentMouseY);
+          if (dist < 140) {
+            alpha += (1 - dist / 140) * 0.28;
+          }
+        }
+
+        const clampedAlpha = Math.max(0.02, Math.min(0.65, alpha));
+        ctx.fillStyle = p.warm
+          ? `rgba(221, 161, 94, ${clampedAlpha})`
+          : `rgba(226, 234, 240, ${clampedAlpha})`;
+
+        ctx.beginPath();
+        ctx.arc(p.x, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
 
     const render = () => {
-      if (document.hidden) return;
+      if (document.hidden || reduceMotion) return;
 
       frameCount++;
-      // Frame throttling on touch/mobile devices to minimize main thread work
       if (isTouchDevice && frameCount % 2 !== 0) {
         animationFrameId = requestAnimationFrame(render);
         return;
       }
 
-      tick += 0.01;
-
-      // Smooth mouse lerp (desktop only)
-      if (!isTouchDevice) {
-        currentMouseX += (mouseX - currentMouseX) * 0.08;
-        currentMouseY += (mouseY - currentMouseY) * 0.08;
-      }
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // 1. Deep Obsidian Petrol Base (#090D10)
-      ctx.fillStyle = "#090D10";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // 2. Interactive Mouse Torch Spotlight (Desktop only)
-      if (!isTouchDevice && currentMouseX > 0 && currentMouseY > 0) {
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
-
-        const mouseGlow = ctx.createRadialGradient(
-          currentMouseX,
-          currentMouseY,
-          0,
-          currentMouseX,
-          currentMouseY,
-          350
-        );
-        mouseGlow.addColorStop(0, "rgba(221, 161, 94, 0.10)");
-        mouseGlow.addColorStop(0.5, "rgba(42, 111, 125, 0.04)");
-        mouseGlow.addColorStop(1, "rgba(9, 13, 16, 0)");
-
-        ctx.fillStyle = mouseGlow;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.restore();
-      }
-
-      // 3. Micro Dust Particles (Sparse & Subtle)
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        const twinkle = Math.sin(tick + p.x) * 0.08;
-        const alpha = Math.max(0.02, Math.min(0.5, p.alpha + twinkle));
-
-        ctx.fillStyle = `rgba(240, 240, 245, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
+      drawFrame(true);
       animationFrameId = requestAnimationFrame(render);
     };
 
+    const handleVisibilityChange = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden && !reduceMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      reduceMotion = e.matches;
+      cancelAnimationFrame(animationFrameId);
+      if (reduceMotion) {
+        drawFrame(false);
+      } else if (!document.hidden) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    resize();
+    updateScrollOrbs();
+
+    if (reduceMotion) {
+      drawFrame(false);
+    } else {
+      animationFrameId = requestAnimationFrame(render);
+    }
+
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     if (!isTouchDevice) {
       window.addEventListener("mousemove", handleMouseMove, { passive: true });
+      document.addEventListener("mouseleave", handleMouseLeave);
     }
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    resize();
-    render();
+    motionQuery.addEventListener("change", handleMotionChange);
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", handleScroll);
       if (!isTouchDevice) {
         window.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseleave", handleMouseLeave);
       }
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      cancelAnimationFrame(animationFrameId);
+      motionQuery.removeEventListener("change", handleMotionChange);
     };
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#090D10] text-[#F3F5F6] overflow-x-clip font-sans grain-overlay">
-      {/* Canvas for interactive dust specks & mouse spotlight */}
+    <div
+      ref={rootRef}
+      className="relative min-h-screen w-full bg-[#090D10] text-[#F3F5F6] overflow-x-clip font-sans grain-overlay"
+    >
+      {/* Pure CSS Multi-Stop Champagne Gold Studio Wash (Zero Heavy CSS Blur) */}
+      <div
+        ref={goldOrbRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed right-[4%] top-[8%] z-0 h-[72vh] w-[72vh] will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle closest-side at 50% 50%, rgba(221, 161, 94, 0.14) 0%, rgba(221, 161, 94, 0.05) 45%, transparent 100%)",
+        }}
+      />
+
+      {/* Pure CSS Multi-Stop Deep Petrol Teal Studio Wash (Zero Heavy CSS Blur) */}
+      <div
+        ref={petrolOrbRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-[2%] bottom-[6%] z-0 h-[68vh] w-[68vh] will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle closest-side at 50% 50%, rgba(42, 111, 125, 0.18) 0%, rgba(42, 111, 125, 0.06) 46%, transparent 100%)",
+        }}
+      />
+
+      {/* Interactive Desktop Pointer Torch Overlay (Zero Canvas Gradient Allocation) */}
+      <div
+        ref={torchRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500"
+      />
+
+      {/* HiDPI 2-Layer Parallax Dust Canvas */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0"
-      />
-
-      {/* Top-Right Ambient Champagne Gold Radial Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed right-[8%] top-[15%] z-0 h-[65vh] w-[65vh] rounded-full opacity-25 blur-[120px]"
-        style={{
-          background: "radial-gradient(circle, #DDA15E 0%, transparent 65%)",
-        }}
-      />
-
-      {/* Bottom-Left Deep Petrol Teal Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-[5%] bottom-[10%] z-0 h-[55vh] w-[55vh] rounded-full opacity-20 blur-[120px]"
-        style={{
-          background: "radial-gradient(circle, #2A6F7D 0%, transparent 65%)",
-        }}
       />
 
       {/* Main Page Content */}
