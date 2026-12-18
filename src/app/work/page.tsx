@@ -3,13 +3,12 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { DeveloperTerminalModal } from "@/components/shared/DeveloperTerminalModal";
 import { ProjectsSection } from "@/features/work/sections/ProjectsSection";
 import { EngineeringEdgeSection } from "@/features/home/sections/EngineeringEdgeSection";
 import { Footer } from "@/components/shared/Footer";
 
 export const metadata = {
-  title: "Selected Case Studies & Work · Ibrahim Nasser",
+  title: "Selected Case Studies & Work · Ibrahim Dawood",
   description:
     "Enterprise mobile, desktop, and cross-platform applications built with Flutter, Clean Architecture, and SOLID principles.",
 };
@@ -24,7 +23,6 @@ export default function WorkPage() {
         <ProjectsSection />
         <EngineeringEdgeSection />
       </main>
-      <DeveloperTerminalModal />
       <Footer />
     </AuroraBackground>
   );

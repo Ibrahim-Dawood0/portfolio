@@ -90,7 +90,7 @@ export const SplashScreen = () => {
     }),
   };
 
-  const devName = "IBRAHIM NASSER".split("");
+  const devName = "IBRAHIM DAWOOD".split("");
 
   return (
     <AnimatePresence>

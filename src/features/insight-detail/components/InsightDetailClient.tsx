@@ -44,7 +44,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
           {/* Header Banner */}
           <div className="space-y-4 border-b border-white/10 pb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-gray-400">
-              <span className="text-[#DDA15E] font-bold">Ibrahim Nasser</span>
+              <span className="text-[#DDA15E] font-bold">Ibrahim Dawood</span>
               <span>•</span>
               <span>{article.date}</span>
               <span>•</span>
@@ -118,7 +118,7 @@ class GetUserProfileUseCase {
                 IN
               </div>
               <div>
-                <h4 className="font-display text-base font-bold text-white">Ibrahim Nasser</h4>
+                <h4 className="font-display text-base font-bold text-white">Ibrahim Dawood</h4>
                 <p className="text-xs font-mono text-gray-400">{t("insightDetail.authorRole")}</p>
               </div>
             </div>

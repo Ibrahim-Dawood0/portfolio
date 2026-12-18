@@ -114,7 +114,7 @@ export const AboutSection = () => {
               </div>
 
               <h2 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
-                {locale === "ar" ? "إبراهيم ناصر إبراهيم" : personalInfo.name}
+                {locale === "ar" ? "إبراهيم ناصر داود" : "Ibrahim Dawood"}
               </h2>
               <p className="text-xs text-gray-300 font-mono">
                 {locale === "ar" ? "الإسماعيلية، مصر (UTC+3)" : personalInfo.location}

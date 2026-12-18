@@ -18,7 +18,7 @@ export async function generateMetadata({
   const article = articles.find((a) => a.slug === slug);
   if (!article) return { title: "Article Not Found" };
   return {
-    title: `${article.title} · Ibrahim Nasser Blog`,
+    title: `${article.title} · Ibrahim Dawood Blog`,
     description: article.excerpt,
   };
 }

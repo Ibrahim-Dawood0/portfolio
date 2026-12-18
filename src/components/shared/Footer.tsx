@@ -12,6 +12,7 @@ import {
   Download,
 } from "lucide-react";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
+import { BrandLogo } from "@/components/icons/BrandLogo";
 import { useTranslation } from "@/context/LanguageContext";
 
 interface FooterProps {
@@ -133,10 +134,23 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
             <Link
               href="/"
               dir="ltr"
-              className="dir-ltr inline-flex items-center font-display text-2xl sm:text-3xl font-bold tracking-tight text-white group"
+              className="dir-ltr inline-flex items-center gap-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white group"
             >
-              <span>Ibrahim</span>
-              <span className="text-[#DDA15E] group-hover:translate-x-0.5 transition-transform">.Nasser</span>
+              <BrandLogo
+                size={40}
+                className="transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="inline-flex items-baseline gap-2 leading-none">
+                <span className="font-sans font-semibold tracking-[-0.01em] text-[#F3F5F6]">
+                  Ibrahim
+                </span>
+                <span
+                  className="font-display italic font-semibold tracking-[0.01em] text-[#DDA15E]"
+                  style={{ fontVariationSettings: '"opsz" 28' }}
+                >
+                  Dawood
+                </span>
+              </span>
             </Link>
 
             <p className="text-gray-400 text-sm font-light leading-relaxed max-w-sm">
@@ -267,7 +281,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
         {/* Bottom Copyright & Back to Top */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-400">
           <p>
-            © {new Date().getFullYear()} Ibrahim Nasser Ibrahim. {t("footer.copyright")}
+            © {new Date().getFullYear()} Ibrahim Dawood (Ibrahim Nasser Dawood). {t("footer.copyright")}
           </p>
 
           <button

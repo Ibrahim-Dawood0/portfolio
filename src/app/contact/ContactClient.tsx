@@ -18,7 +18,6 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { DeveloperTerminalModal } from "@/components/shared/DeveloperTerminalModal";
 import { Footer } from "@/components/shared/Footer";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { personalInfo } from "@/data/portfolioData";
@@ -391,7 +390,6 @@ export function ContactClient() {
         </section>
       </main>
 
-      <DeveloperTerminalModal />
       <Footer hideContactCard />
     </AuroraBackground>
   );

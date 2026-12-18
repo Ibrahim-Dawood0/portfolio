@@ -18,7 +18,7 @@ export async function generateMetadata({
   const project = projects.find((p) => p.id === id);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.name} Case Study · Ibrahim Nasser`,
+    title: `${project.name} Case Study · Ibrahim Dawood`,
     description: project.heroDescription,
   };
 }

@@ -13,12 +13,6 @@ const CustomCursor = dynamic(() =>
   import("@/components/ui/CustomCursor").then((mod) => mod.CustomCursor)
 );
 
-const DeveloperTerminalModal = dynamic(() =>
-  import("@/components/shared/DeveloperTerminalModal").then(
-    (mod) => mod.DeveloperTerminalModal
-  )
-);
-
 const ImpactMetricsSection = dynamic(() =>
   import("@/features/home/sections/ImpactMetricsSection").then(
     (mod) => mod.ImpactMetricsSection
@@ -50,7 +44,7 @@ const TestimonialsSection = dynamic(() =>
 );
 
 export const metadata = {
-  title: "Ibrahim Nasser · Software Engineer & Full-Stack Mobile Developer",
+  title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
   description:
     "Detail-oriented Flutter Developer & Software Engineer experienced in architecting modular mobile, web, and desktop solutions using BLoC, Clean Architecture, and SOLID principles.",
 };
@@ -70,7 +64,6 @@ export default function HomePage() {
         <TestimonialsSection />
       </main>
 
-      <DeveloperTerminalModal />
       <Footer />
     </AuroraBackground>
   );

@@ -8,13 +8,13 @@ import { SplashScreen } from "@/components/ui/SplashScreen";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ibrahim-nasser.vercel.app"),
   title: {
-    default: "Ibrahim Nasser · Software Engineer & Full-Stack Mobile Developer",
-    template: "%s | Ibrahim Nasser",
+    default: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
+    template: "%s | Ibrahim Dawood",
   },
   description:
     "Software Engineer specialized in architecting enterprise mobile, web, and desktop solutions using Clean Architecture, BLoC state management, and SOLID principles.",
   keywords: [
-    "Ibrahim Nasser",
+    "Ibrahim Dawood",
     "Software Engineer",
     "Full-Stack Mobile Developer",
     "Clean Architecture",
@@ -24,28 +24,28 @@ export const metadata: Metadata = {
     "Ismailia Egypt Software Engineer",
     "Suez Canal University Computer Science",
   ],
-  authors: [{ name: "Ibrahim Nasser", url: "https://github.com/Ibrahim-Nasser0" }],
-  creator: "Ibrahim Nasser",
+  authors: [{ name: "Ibrahim Dawood", url: "https://github.com/Ibrahim-Nasser0" }],
+  creator: "Ibrahim Dawood",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://ibrahim-nasser.vercel.app",
-    title: "Ibrahim Nasser · Software Engineer & Full-Stack Mobile Developer",
+    title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
     description:
       "Enterprise mobile, web, and desktop applications built with Flutter, Clean Architecture, and SOLID principles.",
-    siteName: "Ibrahim Nasser Portfolio",
+    siteName: "Ibrahim Dawood Portfolio",
     images: [
       {
         url: "/assets/images/me1.jpeg",
         width: 1200,
         height: 630,
-        alt: "Ibrahim Nasser · Software Engineer & Full-Stack Mobile Developer",
+        alt: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ibrahim Nasser · Software Engineer & Full-Stack Mobile Developer",
+    title: "Ibrahim Dawood · Software Engineer & Full-Stack Mobile Developer",
     description:
       "Enterprise mobile, web, and desktop applications built with Flutter, Clean Architecture, and SOLID principles.",
     images: ["/assets/images/me1.jpeg"],
@@ -76,7 +76,8 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Ibrahim Nasser",
+    name: "Ibrahim Dawood",
+    alternateName: ["Ibrahim Nasser", "Ibrahim Nasser Dawood"],
     jobTitle: "Flutter & Cross-Platform Software Engineer",
     worksFor: {
       "@type": "Organization",

@@ -6,7 +6,6 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
-import { DeveloperTerminalModal } from "@/components/shared/DeveloperTerminalModal";
 import { articles, ArticleModel } from "@/data/insightsData";
 import { Clock, ArrowUpRight, Search, X } from "lucide-react";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -291,7 +290,6 @@ class GetUserProfileUseCase {
         )}
       </AnimatePresence>
 
-      <DeveloperTerminalModal />
       <Footer />
     </AuroraBackground>
   );

@@ -61,8 +61,9 @@ export interface ExperienceItem {
 }
 
 export const personalInfo = {
-  introName: "Ibrahim Nasser",
-  name: "Ibrahim Nasser Ibrahim",
+  introName: "Ibrahim Dawood",
+  name: "Ibrahim Dawood",
+  fullName: "Ibrahim Nasser Ibrahim Mohamed Dawood",
   title: "Flutter & Cross-Platform Software Engineer · Co-Founder & Tech Lead @ Mot7km",
   profileImage: "/assets/images/me1.jpeg",
   cvUrl: "/assets/cv/Ibrahim NasserCV (Flutter).pdf",
