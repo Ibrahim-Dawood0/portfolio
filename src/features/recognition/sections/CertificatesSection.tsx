@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslation } from "@/context/LanguageContext";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 
 const INITIAL_ALL_LIMIT = 6;
 
@@ -88,29 +89,33 @@ export const CertificatesSection = () => {
   return (
     <section
       id="certificates"
-      className="py-20 md:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06] space-y-12"
+      className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
+      <div className="section-spacing shell-container space-y-12">
       {/* Editorial Header + Controls */}
-      <div className="space-y-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.18em]">
+      <div className="space-y-4">
+        <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
+          <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
           <span>
-            {certifications.length} · {t("certificates.badge")}
+            {t("certificates.eyebrow")} · {certifications.length}
           </span>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.22]">
-          {t("certificates.title")}{" "}
-          <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
-            {t("certificates.titleAccent")}
-          </span>
-        </h2>
+        <EditorialHeadingReveal>
+          <h2 className="font-display text-3xl sm:text-5xl md:text-[3.1rem] font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
+            {t("certificates.title")}{" "}
+            <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
+              {t("certificates.titleAccent")}
+            </span>
+          </h2>
+        </EditorialHeadingReveal>
 
-        <p className="max-w-3xl text-gray-300 text-base font-light leading-relaxed">
+        <p className="max-w-3xl text-gray-300 text-sm sm:text-base font-light leading-relaxed">
           {subtitleText}
         </p>
 
         {/* Category Filter Tabs & RTL-Safe Search Input */}
-        <div className="pt-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 border-t border-white/10">
+        <div className="pt-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 border-t border-white/[0.08]">
           <div
             role="tablist"
             aria-label={t("certificates.badge")}
@@ -126,13 +131,16 @@ export const CertificatesSection = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors cursor-pointer border ${
                     isActive
-                      ? "bg-[#DDA15E] text-black font-bold"
-                      : "bg-[#10171D] border border-white/10 text-gray-300 hover:border-[#DDA15E]/40 hover:text-white"
+                      ? "bg-[#152129] border-[#DDA15E]/65 text-[#DDA15E]"
+                      : "bg-[#090D10]/70 border-white/10 text-gray-300 hover:border-white/25 hover:text-white"
                   }`}
                 >
-                  {cat.label} <span className="opacity-75 text-[10px]">({count})</span>
+                  <span>{cat.label}</span>{" "}
+                  <span dir="ltr" className="opacity-75 text-[10px]">
+                    ({count})
+                  </span>
                 </button>
               );
             })}
@@ -146,7 +154,7 @@ export const CertificatesSection = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("certificates.searchPlaceholder")}
               aria-label={t("certificates.searchPlaceholder")}
-              className="w-full ps-10 pe-9 py-2.5 rounded-full bg-[#10171D] border border-white/10 focus:border-[#DDA15E] text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
+              className="w-full min-h-[38px] ps-10 pe-9 py-2 rounded-full bg-[#090D10]/90 border border-white/10 focus:border-[#DDA15E]/65 text-xs font-mono text-white focus:outline-none placeholder:text-gray-500 transition-colors"
             />
             {searchQuery && (
               <button
@@ -164,7 +172,7 @@ export const CertificatesSection = () => {
 
       {/* Filtered Credentials Grid */}
       {visibleCerts.length === 0 ? (
-        <div className="p-12 rounded-3xl bg-[#10171D] border border-white/10 text-center space-y-4">
+        <div className="p-12 rounded-2xl sm:rounded-3xl bg-[#10171D]/85 border border-white/10 text-center space-y-4">
           <p className="text-gray-300 text-sm font-mono">{t("certificates.noResults")}</p>
           <button
             type="button"
@@ -172,7 +180,7 @@ export const CertificatesSection = () => {
               setSelectedCategory("All");
               setSearchQuery("");
             }}
-            className="px-5 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs font-bold transition-colors cursor-pointer"
+            className="min-h-[40px] px-5 py-2 rounded-full bg-[#152129] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors cursor-pointer"
           >
             {t("certificates.resetFilters")}
           </button>
@@ -212,8 +220,8 @@ export const CertificatesSection = () => {
 
                     {/* Hover Lens */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#DDA15E] text-black font-mono text-xs font-bold shadow-2xl">
-                        <Eye className="w-4 h-4" />
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#090D10]/90 border border-[#DDA15E]/60 text-[#E9B97E] font-mono text-xs font-bold shadow-2xl backdrop-blur-md">
+                        <Eye className="w-4 h-4 text-[#DDA15E]" />
                         <span>{t("certificates.inspectCredential")}</span>
                       </span>
                     </div>
@@ -226,7 +234,7 @@ export const CertificatesSection = () => {
                         <Award className="w-3.5 h-3.5 shrink-0" />
                         <span className="truncate">{cert.issuer}</span>
                       </span>
-                      <span className="text-gray-400 shrink-0">{cert.date}</span>
+                      <span dir="ltr" className="text-gray-400 shrink-0">{cert.date}</span>
                     </div>
 
                     <h3 className="font-display text-lg font-bold text-white group-hover:text-[#DDA15E] transition-colors leading-snug line-clamp-2">
@@ -236,7 +244,7 @@ export const CertificatesSection = () => {
                     {cert.credentialId && (
                       <p className="text-[11px] text-gray-400 font-mono truncate">
                         {t("certificates.idPrefix")}{" "}
-                        <span className="text-gray-300">{cert.credentialId}</span>
+                        <span dir="ltr" className="text-gray-300">{cert.credentialId}</span>
                       </p>
                     )}
                   </div>
@@ -244,11 +252,11 @@ export const CertificatesSection = () => {
 
                 {/* Skill Tags Footer */}
                 <div className="w-full px-6 pb-6 pt-0">
-                  <div className="flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
+                  <div dir="ltr" className="flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
                     {cert.skillsAcquired.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-gray-300 bg-white/[0.03]"
+                        className="rounded-lg border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-gray-300 bg-[#090D10]/70"
                       >
                         {skill}
                       </span>
@@ -345,15 +353,15 @@ export const CertificatesSection = () => {
                 {activeCert.credentialId && (
                   <p className="text-xs text-gray-400 font-mono">
                     {t("certificates.credentialId")}{" "}
-                    <span className="text-[#DDA15E] font-bold">{activeCert.credentialId}</span>
+                    <span dir="ltr" className="text-[#DDA15E] font-bold">{activeCert.credentialId}</span>
                   </p>
                 )}
 
-                <div className="pt-2 flex flex-wrap gap-2">
+                <div dir="ltr" className="pt-2 flex flex-wrap gap-2">
                   {activeCert.skillsAcquired.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-white/10 px-3.5 py-1 font-mono text-xs text-gray-300 bg-white/5"
+                      className="rounded-lg border border-white/10 px-3.5 py-1 font-mono text-xs text-gray-300 bg-[#090D10]/85"
                     >
                       {skill}
                     </span>
@@ -364,6 +372,7 @@ export const CertificatesSection = () => {
           </div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 };

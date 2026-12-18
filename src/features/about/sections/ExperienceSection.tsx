@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { experiences, ExperienceItem } from "@/data/portfolioData";
 import { calculateRoleDuration, calculateTotalExperienceYears } from "@/utils/dateUtils";
+import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
 import { Calendar, Building2, Clock } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -34,24 +35,24 @@ function ExperienceCard({
 
   const connectorClasses =
     connectorSide === "start-col"
-      ? "hidden md:block absolute right-0 top-10 translate-x-full rtl:right-auto rtl:left-0 rtl:-translate-x-full w-12 h-0.5 bg-[#DDA15E]/40 group-hover:bg-[#DDA15E] transition-colors"
-      : "hidden md:block absolute left-0 top-10 -translate-x-full rtl:left-auto rtl:right-0 rtl:translate-x-full w-12 h-0.5 bg-[#DDA15E]/40 group-hover:bg-[#DDA15E] transition-colors";
+      ? "hidden md:block absolute right-0 top-10 translate-x-full rtl:right-auto rtl:left-0 rtl:-translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors"
+      : "hidden md:block absolute left-0 top-10 -translate-x-full rtl:left-auto rtl:right-0 rtl:translate-x-full w-12 h-px bg-[#DDA15E]/35 group-hover:bg-[#DDA15E]/80 transition-colors";
 
   return (
-    <div className="group relative p-6 sm:p-8 rounded-3xl bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 transition-colors duration-300 shadow-2xl space-y-5">
+    <div className="group relative p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#10171D]/90 border border-white/10 hover:border-[#DDA15E]/45 transition-colors duration-300 shadow-2xl space-y-5">
       <div className={connectorClasses} aria-hidden="true" />
 
       {/* Meta & Role Header */}
       <div className="space-y-3 border-b border-white/[0.08] pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-gray-300 font-mono text-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090D10]/85 border border-white/10 text-gray-300 font-mono text-xs">
               <Calendar className="w-3.5 h-3.5 text-[#DDA15E]" />
               <span>{dateLabel}</span>
             </span>
 
             {roleDuration && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#090D10]/85 border border-[#DDA15E]/25 text-[#E9B97E] font-mono text-xs font-semibold">
                 <Clock className="w-3 h-3 text-[#DDA15E]" />
                 <span>{roleDuration}</span>
               </span>
@@ -59,8 +60,12 @@ function ExperienceCard({
           </div>
 
           {isCurrent && (
-            <span className="px-3 py-0.5 rounded-full bg-[#DDA15E] text-black font-mono text-[10px] font-bold uppercase tracking-wider">
-              {presentLabel}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[10px] font-bold uppercase rtl:normal-case tracking-wider rtl:tracking-normal">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+              </span>
+              <span>{presentLabel}</span>
             </span>
           )}
         </div>
@@ -70,7 +75,7 @@ function ExperienceCard({
             {title}
           </h3>
           <div className="flex items-center gap-2 font-mono text-xs text-[#DDA15E] font-semibold mt-1.5">
-            <Building2 className="w-3.5 h-3.5 shrink-0" />
+            <Building2 className="w-3.5 h-3.5 shrink-0 text-[#2A6F7D]" />
             <span>{company}</span>
           </div>
         </div>
@@ -92,6 +97,10 @@ function ExperienceCard({
   );
 }
 
+/**
+ * Lifted Slate Tonal Career Timeline showcasing alternating leadership milestones
+ * along a scroll-driven Champagne Gold progress spine.
+ */
 export const ExperienceSection = () => {
   const { t, locale } = useTranslation();
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -107,132 +116,138 @@ export const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="py-20 md:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/[0.06]"
+      className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      {/* Editorial Section Header */}
-      <div className="space-y-4 mb-16 sm:mb-20 text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-xs font-semibold uppercase tracking-[0.18em]">
-          <span>
-            {totalExperienceText} · {t("experience.badge")}
-          </span>
+      <div className="section-spacing shell-container">
+        {/* Editorial Section Header */}
+        <div className="space-y-3.5 mb-14 sm:mb-18 text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
+            <span className="w-7 h-px bg-gradient-to-r from-transparent to-[#DDA15E]/70" aria-hidden="true" />
+            <span>
+              {t("experience.eyebrow")} · {totalExperienceText}
+            </span>
+            <span className="w-7 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/70" aria-hidden="true" />
+          </div>
+
+          <EditorialHeadingReveal>
+            <h2 className="font-display text-3xl sm:text-5xl md:text-[3.1rem] font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
+              {t("experience.title")}{" "}
+              <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
+                {t("experience.subtitle")}
+              </span>
+            </h2>
+          </EditorialHeadingReveal>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.22]">
-          {t("experience.title")}{" "}
-          <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
-            {t("experience.subtitle")}
-          </span>
-        </h2>
-      </div>
+        {/* Alternating Centered Timeline with Scroll-Driven Progress Beam */}
+        <div ref={timelineRef} className="relative">
+          {/* Desktop Spine Track + Active Beam */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-white/10 overflow-hidden"
+          >
+            <motion.div
+              style={{ height: beamHeight }}
+              className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
+            />
+          </div>
 
-      {/* Alternating Centered Timeline with Scroll-Driven Progress Beam */}
-      <div ref={timelineRef} className="relative">
-        {/* Desktop Spine Track + Active Beam */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-white/10 overflow-hidden"
-        >
-          <motion.div
-            style={{ height: beamHeight }}
-            className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#DDA15E]"
-          />
-        </div>
+          {/* Mobile Spine Track (Logical start-4 works in both LTR & RTL) + Active Beam */}
+          <div
+            aria-hidden="true"
+            className="md:hidden absolute start-4 top-4 bottom-4 w-0.5 bg-white/10 overflow-hidden"
+          >
+            <motion.div
+              style={{ height: beamHeight }}
+              className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
+            />
+          </div>
 
-        {/* Mobile Spine Track (Logical start-4 works in both LTR & RTL) + Active Beam */}
-        <div
-          aria-hidden="true"
-          className="md:hidden absolute start-4 top-4 bottom-4 w-0.5 bg-white/10 overflow-hidden"
-        >
-          <motion.div
-            style={{ height: beamHeight }}
-            className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#DDA15E]"
-          />
-        </div>
+          <div className="space-y-10 md:space-y-14">
+            {experiences.map((exp, idx) => {
+              const isCurrent = exp.date.toLowerCase().includes("present");
+              const isStartCol = idx % 2 === 0;
 
-        <div className="space-y-12 md:space-y-16">
-          {experiences.map((exp, idx) => {
-            const isCurrent = exp.date.toLowerCase().includes("present");
-            const isStartCol = idx % 2 === 0;
-
-            return (
-              <motion.div
-                key={exp.title + idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24) }}
-                className="relative flex flex-col md:flex-row items-stretch"
-              >
-                {/* Desktop Center Node */}
-                <div
-                  aria-hidden="true"
-                  className={`hidden md:flex absolute left-1/2 -translate-x-1/2 top-8 w-7 h-7 rounded-full border-2 items-center justify-center z-20 ${
-                    isCurrent
-                      ? "bg-[#DDA15E] border-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/50"
-                      : "bg-[#10171D] border-white/30 text-gray-300"
-                  }`}
+              return (
+                <motion.div
+                  key={exp.title + idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
+                  className="relative flex flex-col md:flex-row items-stretch"
                 >
-                  {isCurrent ? (
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-black" />
-                    </span>
-                  ) : (
-                    <span className="w-2 h-2 rounded-full bg-gray-400" />
-                  )}
-                </div>
+                  {/* Desktop Center Diamond/Circle Node */}
+                  <div
+                    aria-hidden="true"
+                    className={`hidden md:flex absolute left-1/2 -translate-x-1/2 top-8 w-7 h-7 rounded-full border items-center justify-center z-20 ${
+                      isCurrent
+                        ? "bg-[#10171D] border-[#DDA15E] shadow-[0_0_20px_rgba(221,161,94,0.4)]"
+                        : "bg-[#10171D] border-white/25"
+                    }`}
+                  >
+                    {isCurrent ? (
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+                      </span>
+                    ) : (
+                      <span className="w-2 h-2 rounded-full bg-[#DDA15E]/70" />
+                    )}
+                  </div>
 
-                {/* Mobile Node (Logical start-[5px]) */}
-                <div
-                  aria-hidden="true"
-                  className={`md:hidden absolute start-[5px] top-6 w-6 h-6 rounded-full border-2 flex items-center justify-center z-20 ${
-                    isCurrent
-                      ? "bg-[#DDA15E] border-[#DDA15E] text-black shadow-lg shadow-[#DDA15E]/50"
-                      : "bg-[#10171D] border-white/30 text-gray-300"
-                  }`}
-                >
-                  {isCurrent ? (
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-black" />
-                    </span>
-                  ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
-                  )}
-                </div>
+                  {/* Mobile Node (Logical start-[5px]) */}
+                  <div
+                    aria-hidden="true"
+                    className={`md:hidden absolute start-[5px] top-6 w-6 h-6 rounded-full border flex items-center justify-center z-20 ${
+                      isCurrent
+                        ? "bg-[#10171D] border-[#DDA15E] shadow-[0_0_16px_rgba(221,161,94,0.35)]"
+                        : "bg-[#10171D] border-white/25"
+                    }`}
+                  >
+                    {isCurrent ? (
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                      </span>
+                    ) : (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]/70" />
+                    )}
+                  </div>
 
-                {/* Start Column */}
-                <div className="w-full md:w-1/2 ps-12 md:ps-0 md:pe-12">
-                  {isStartCol ? (
-                    <ExperienceCard
-                      exp={exp}
-                      locale={locale}
-                      presentLabel={t("experience.presentRole")}
-                      isCurrent={isCurrent}
-                      connectorSide="start-col"
-                    />
-                  ) : (
-                    <div className="hidden md:block h-full" />
-                  )}
-                </div>
+                  {/* Start Column */}
+                  <div className="w-full md:w-1/2 ps-12 md:ps-0 md:pe-12">
+                    {isStartCol ? (
+                      <ExperienceCard
+                        exp={exp}
+                        locale={locale}
+                        presentLabel={t("experience.presentRole")}
+                        isCurrent={isCurrent}
+                        connectorSide="start-col"
+                      />
+                    ) : (
+                      <div className="hidden md:block h-full" />
+                    )}
+                  </div>
 
-                {/* End Column */}
-                <div className="w-full md:w-1/2 ps-12 md:ps-12 md:pe-0 mt-0">
-                  {!isStartCol ? (
-                    <ExperienceCard
-                      exp={exp}
-                      locale={locale}
-                      presentLabel={t("experience.presentRole")}
-                      isCurrent={isCurrent}
-                      connectorSide="end-col"
-                    />
-                  ) : (
-                    <div className="hidden md:block h-full" />
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
+                  {/* End Column */}
+                  <div className="w-full md:w-1/2 ps-12 md:ps-12 md:pe-0 mt-0">
+                    {!isStartCol ? (
+                      <ExperienceCard
+                        exp={exp}
+                        locale={locale}
+                        presentLabel={t("experience.presentRole")}
+                        isCurrent={isCurrent}
+                        connectorSide="end-col"
+                      />
+                    ) : (
+                      <div className="hidden md:block h-full" />
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

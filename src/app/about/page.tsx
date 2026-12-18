@@ -7,6 +7,7 @@ import { AboutSection } from "@/features/about/sections/AboutSection";
 import { ExperienceSection } from "@/features/about/sections/ExperienceSection";
 import { SkillsSection } from "@/features/about/sections/SkillsSection";
 import { CertificatesSection } from "@/features/recognition/sections/CertificatesSection";
+import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
 
 export const metadata = {
@@ -23,9 +24,13 @@ export default function AboutPage() {
       <RightSectionNav />
       <main className="pt-16">
         <AboutSection />
+        <SectionTransitionBridge />
         <ExperienceSection />
+        <SectionTransitionBridge />
         <SkillsSection />
+        <SectionTransitionBridge />
         <CertificatesSection />
+        <SectionTransitionBridge />
       </main>
       <Footer />
     </AuroraBackground>

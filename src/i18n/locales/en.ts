@@ -444,6 +444,7 @@ export const en = {
   },
   about: {
     badge: "Founder, Tech Lead & Engineer",
+    eyebrow: "01 // PROFILE",
     title: "Driven by Clean Architecture &",
     titleAccent: "Resilient Cross-Platform Systems.",
     subtitle: "Software & Flutter Technical Lead.",
@@ -479,12 +480,14 @@ export const en = {
   },
   experience: {
     badge: "Cumulative Engineering Experience",
+    eyebrow: "02 // CAREER TIMELINE",
     title: "Career Timeline &",
     subtitle: "Leadership & Delivery Milestones.",
     presentRole: "PRESENT ROLE",
   },
   certificates: {
     badge: "Accredited Credentials",
+    eyebrow: "04 // VERIFIED CREDENTIALS",
     title: "Certifications &",
     titleAccent: "Verified Specializations.",
     subtitle: "A verified collection of {count} accredited certificates across Flutter architecture, backend databases, UI/UX systems, and core engineering.",
@@ -549,9 +552,13 @@ export const en = {
   },
   skills: {
     badge: "Technical Competencies & Stack",
+    eyebrow: "03 // CAPABILITIES",
     title: "Skills Matrix &",
     titleAccent: "Engineering Capabilities.",
     subtitle: "A filtered, enterprise-grade taxonomy of skills across Mobile Architecture, Backend Systems, Database Administration, UI/UX Design, and Engineering Tools.",
+    domainSpecsLabel: "Core Specifications",
+    selectDomainHint: "Select an engineering domain",
+    exploreAppliedWork: "See applied in Work",
   },
   stats: {
     yearsLabel: "Years Engineering",
