@@ -2,7 +2,9 @@ import React from "react";
 import { projects } from "@/data/portfolioData";
 import { notFound } from "next/navigation";
 import { ProjectDetailClient } from "@/features/project-detail/components/ProjectDetailClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildProjectSchema } from "@/lib/seo-schema";
 
 export function generateStaticParams() {
   return projects.map((p) => ({
@@ -56,11 +58,14 @@ export default async function ProjectDetailPage({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <ProjectDetailClient
-      currentIndex={currentIndex}
-      project={project}
-      prevProject={prevProject}
-      nextProject={nextProject}
-    />
+    <>
+      <JsonLd data={buildProjectSchema(project)} />
+      <ProjectDetailClient
+        currentIndex={currentIndex}
+        project={project}
+        prevProject={prevProject}
+        nextProject={nextProject}
+      />
+    </>
   );
 }

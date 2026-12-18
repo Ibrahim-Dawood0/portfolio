@@ -1,6 +1,10 @@
 import React from "react";
 import { ContactClient } from "./ContactClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { en } from "@/i18n/locales/en";
+import { ar } from "@/i18n/locales/ar";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildContactFaqSchema } from "@/lib/seo-schema";
 
 export const metadata = buildPageMetadata({
   title: "Contact & Project Inquiry · تواصل معي",
@@ -11,5 +15,21 @@ export const metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
-  return <ContactClient />;
+  const bilingualFaqs = [
+    { question: en.contactPage.faq1Q, answer: en.contactPage.faq1A },
+    { question: en.contactPage.faq2Q, answer: en.contactPage.faq2A },
+    { question: en.contactPage.faq3Q, answer: en.contactPage.faq3A },
+    { question: en.contactPage.faq4Q, answer: en.contactPage.faq4A },
+    { question: ar.contactPage.faq1Q, answer: ar.contactPage.faq1A },
+    { question: ar.contactPage.faq2Q, answer: ar.contactPage.faq2A },
+    { question: ar.contactPage.faq3Q, answer: ar.contactPage.faq3A },
+    { question: ar.contactPage.faq4Q, answer: ar.contactPage.faq4A },
+  ];
+
+  return (
+    <>
+      <JsonLd data={buildContactFaqSchema(bilingualFaqs)} />
+      <ContactClient />
+    </>
+  );
 }

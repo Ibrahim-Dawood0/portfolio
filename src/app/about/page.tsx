@@ -9,7 +9,10 @@ import { SkillsSection } from "@/features/about/sections/SkillsSection";
 import { CertificatesSection } from "@/features/recognition/sections/CertificatesSection";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { certifications } from "@/data/portfolioData";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildAboutProfileSchema } from "@/lib/seo-schema";
 
 export const metadata = buildPageMetadata({
   title: "About, Stack & Credentials · عن المهندس والخبرات",
@@ -22,6 +25,7 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <AuroraBackground>
+      <JsonLd data={buildAboutProfileSchema(certifications)} />
       <CustomCursor />
       <Navbar />
       <RightSectionNav />

@@ -1,8 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import { LegalDocumentLayout } from "@/components/shared/LegalDocumentLayout";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { TERMS_OF_USE_DATA } from "@/data/legalData";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildLegalPageSchema } from "@/lib/seo-schema";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use · شروط الاستخدام",
@@ -12,5 +14,17 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TermsOfUsePage() {
-  return <LegalDocumentLayout document={TERMS_OF_USE_DATA} />;
+  return (
+    <>
+      <JsonLd
+        data={buildLegalPageSchema({
+          title: "Terms of Use · شروط الاستخدام",
+          description:
+            "Terms of Use governing portfolio content, educational code snippets, and software engineering engagements.",
+          path: "/terms",
+        })}
+      />
+      <LegalDocumentLayout document={TERMS_OF_USE_DATA} />
+    </>
+  );
 }

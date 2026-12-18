@@ -2,7 +2,9 @@ import React from "react";
 import { articles } from "@/data/insightsData";
 import { notFound } from "next/navigation";
 import { InsightDetailClient } from "@/features/insight-detail/components/InsightDetailClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildArticleSchema } from "@/lib/seo-schema";
 
 export function generateStaticParams() {
   return articles.map((a) => ({
@@ -40,5 +42,10 @@ export default async function BlogArticlePage({
     notFound();
   }
 
-  return <InsightDetailClient article={article} />;
+  return (
+    <>
+      <JsonLd data={buildArticleSchema(article)} />
+      <InsightDetailClient article={article} />
+    </>
+  );
 }

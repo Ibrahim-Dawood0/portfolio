@@ -11,7 +11,10 @@ import { WorkQaSecuritySection } from "@/features/work/sections/WorkQaSecuritySe
 import { WorkHandoverSection } from "@/features/work/sections/WorkHandoverSection";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { projects } from "@/data/portfolioData";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildWorkCollectionSchema } from "@/lib/seo-schema";
 
 export const metadata = buildPageMetadata({
   title: "Selected Projects & System Design · أعمال ومشاريع",
@@ -24,6 +27,7 @@ export const metadata = buildPageMetadata({
 export default function WorkPage() {
   return (
     <AuroraBackground>
+      <JsonLd data={buildWorkCollectionSchema(projects)} />
       <CustomCursor />
       <Navbar />
       <RightSectionNav />

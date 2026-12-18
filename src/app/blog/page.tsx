@@ -1,6 +1,9 @@
 import React from "react";
 import { BlogClient } from "./BlogClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articles } from "@/data/insightsData";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildBlogCollectionSchema } from "@/lib/seo-schema";
 
 export const metadata = buildPageMetadata({
   title: "Engineering Journal · المدونة الهندسية",
@@ -11,5 +14,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function BlogPage() {
-  return <BlogClient />;
+  return (
+    <>
+      <JsonLd data={buildBlogCollectionSchema(articles)} />
+      <BlogClient />
+    </>
+  );
 }

@@ -11,6 +11,8 @@ import { GlobalAudioProvider } from "@/context/AudioContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ResponsiveProvider } from "@/context/ResponsiveContext";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildGlobalGraphSchema } from "@/lib/seo-schema";
 import {
   BILINGUAL_CORE_KEYWORDS,
   BRAND_NAME_AR,
@@ -118,47 +120,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Ibrahim Dawood",
-    alternateName: ["Ibrahim Nasser", "Ibrahim Nasser Dawood"],
-    jobTitle: "Flutter & Cross-Platform Software Engineer",
-    worksFor: {
-      "@type": "Organization",
-      name: "Mot7km",
-    },
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "Suez Canal University",
-    },
-    url: "https://ibrahimdawood.vercel.app",
-    sameAs: [
-      "https://github.com/Ibrahim-Nasser0",
-      "https://www.linkedin.com/in/ibrahim-nasser-mobile/",
-    ],
-    knowsAbout: [
-      "Flutter",
-      "Dart",
-      "Clean Architecture",
-      "BLoC",
-      "SOLID Principles",
-      ".NET Core",
-      "SQL Server",
-      "RESTful APIs",
-    ],
-  };
-
   return (
     <html
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${reemKufi.variable} ${readexPro.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={buildGlobalGraphSchema()} />
       </head>
       <body className="min-h-full flex flex-col bg-[#090D10] text-[#F3F5F6] font-sans">
         <ResponsiveProvider>
