@@ -168,4 +168,19 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(experience, /scaleY:\s*beamScaleY/);
     assert.match(experience, /useReducedMotion/);
   });
+
+  it("equips HeroSection with zero-rerender 3D parallax, split-curtain scroll, and LCP-safe arrival", () => {
+    const hero = readSrc("src/features/home/sections/HeroSection.tsx");
+
+    assert.doesNotMatch(hero, /initial=\{\{\s*opacity:\s*0/);
+    assert.match(hero, /useMotionValue/);
+    assert.match(hero, /useSpring/);
+    assert.match(hero, /startRoleScrollX/);
+    assert.match(hero, /endRoleScrollX/);
+    assert.match(hero, /ringScrollRotate/);
+    assert.match(hero, /portraitParallaxX/);
+    assert.match(hero, /e\.pointerType === "touch"/);
+    assert.match(hero, /useReducedMotion/);
+    assert.match(hero, /LUXURY_EASE/);
+  });
 });
