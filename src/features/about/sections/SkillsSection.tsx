@@ -4,7 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
 import { skillCategories } from "@/data/portfolioData";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  SectionStageEntrance,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import {
   Smartphone,
   ShieldCheck,
@@ -97,10 +102,9 @@ export const SkillsSection = () => {
       <div className="space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
           <div className="space-y-3.5 max-w-3xl">
-            <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+            <EditorialRuleReveal>
               <span>{t("skills.eyebrow")}</span>
-            </div>
+            </EditorialRuleReveal>
 
             <EditorialHeadingReveal>
               <h2 className="font-display text-3xl sm:text-5xl md:text-[3.1rem] font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
@@ -236,7 +240,7 @@ export const SkillsSection = () => {
           </div>
 
           {/* End Stage (7 cols): Focused Domain Blueprint Viewport */}
-          <div className="lg:col-span-7">
+          <VisualStageReveal delay={0.08} className="lg:col-span-7">
             <div className="rounded-2xl sm:rounded-3xl bg-[#0C1319]/90 border border-white/10 overflow-hidden shadow-2xl">
               {/* Studio Chrome Header */}
               <div className="flex items-center justify-between gap-2 px-5 py-3.5 bg-[#10171D] border-b border-white/[0.08] font-mono text-[11px]">
@@ -317,12 +321,12 @@ export const SkillsSection = () => {
                 </m.div>
               </AnimatePresence>
             </div>
-          </div>
+          </VisualStageReveal>
         </div>
       </div>
 
       {/* Part 2: Seamless Hairline Tooling Ledger (Zero Outer Box Container) */}
-      <div className="space-y-6 pt-4">
+      <SectionStageEntrance delay={0.06} className="space-y-6 pt-4">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-1.5">
             <span className="font-mono text-[11px] font-bold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
@@ -411,7 +415,7 @@ export const SkillsSection = () => {
             })}
           </AnimatePresence>
         </m.div>
-      </div>
+      </SectionStageEntrance>
     </section>
   );
 };

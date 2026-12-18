@@ -16,7 +16,14 @@ import {
 } from "lucide-react";
 import { ProjectModel } from "@/data/portfolioData";
 import { ProjectCaseStudy } from "@/data/projectCaseStudies";
-import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  LUXURY_EASE,
+  SectionStageEntrance,
+} from "@/components/motion/SectionChoreography";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -73,11 +80,13 @@ export const CaseTechnicalDeepDive = ({
           {/* Technical Section Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-white/[0.08]">
             <div className="space-y-2.5 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2A6F7D]/15 border border-[#2A6F7D]/40 text-[#98C1C9] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                <span className="text-[#DDA15E]">{"// 02"}</span>
-                <span className="text-white/20">|</span>
-                <span>{t("projectDetail.techEyebrow")}</span>
-              </div>
+              <EditorialRuleReveal withRule={false}>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2A6F7D]/15 border border-[#2A6F7D]/40 text-[#98C1C9] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                  <span className="text-[#DDA15E]">{"// 02"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("projectDetail.techEyebrow")}</span>
+                </span>
+              </EditorialRuleReveal>
 
               <EditorialHeadingReveal>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight text-balance">
@@ -96,7 +105,7 @@ export const CaseTechnicalDeepDive = ({
 
           {/* Rich 4-Tab Blueprint for Flagship Deep Case Studies (e.g., Noorak) */}
           {caseStudy ? (
-            <div className="space-y-6">
+            <SectionStageEntrance delay={0.05} className="space-y-6">
               {/* Tab Dock */}
               <div
                 className="flex flex-wrap items-center gap-2"
@@ -380,10 +389,10 @@ export const CaseTechnicalDeepDive = ({
                   </div>
                 </m.div>
               )}
-            </div>
+            </SectionStageEntrance>
           ) : (
             /* Clean Technical Blueprint Fallback for Standard Projects */
-            <div className="space-y-6">
+            <SectionStageEntrance delay={0.05} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {project.architectureFlow.map((node, i) => (
                   <div
@@ -403,12 +412,13 @@ export const CaseTechnicalDeepDive = ({
                   </div>
                 ))}
               </div>
-            </div>
+            </SectionStageEntrance>
           )}
 
           {/* Unified Technology Stack Ledger */}
-          <div className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
+          <EditorialStaggerGroup className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+            <EditorialStaggerItem index={0}>
+            <div className="h-full p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
               <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Smartphone className="w-4 h-4" />
                 <span>{t("projectDetail.mobileStack")}</span>
@@ -424,8 +434,10 @@ export const CaseTechnicalDeepDive = ({
                 ))}
               </div>
             </div>
+            </EditorialStaggerItem>
 
-            <div className="p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
+            <EditorialStaggerItem index={1}>
+            <div className="h-full p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
               <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Server className="w-4 h-4" />
                 <span>{t("projectDetail.backendStack")}</span>
@@ -441,8 +453,10 @@ export const CaseTechnicalDeepDive = ({
                 ))}
               </div>
             </div>
+            </EditorialStaggerItem>
 
-            <div className="p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
+            <EditorialStaggerItem index={2}>
+            <div className="h-full p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
               <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Database className="w-4 h-4" />
                 <span>{t("projectDetail.databaseStack")}</span>
@@ -458,7 +472,8 @@ export const CaseTechnicalDeepDive = ({
                 ))}
               </div>
             </div>
-          </div>
+            </EditorialStaggerItem>
+          </EditorialStaggerGroup>
         </div>
       </section>
 
@@ -468,10 +483,12 @@ export const CaseTechnicalDeepDive = ({
       <section id="case-challenges" className="relative section-spacing">
         <div className="shell-container space-y-8">
           <div className="space-y-2 max-w-3xl">
-            <span className="font-mono text-[11px] font-bold uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal text-[#DDA15E]">
-              {"// 03 · "}
-              {t("projectDetail.challengesLabel")}
-            </span>
+            <EditorialRuleReveal withRule={false} className="tracking-[0.2em]">
+              <span>
+                {"// 03 · "}
+                {t("projectDetail.challengesLabel")}
+              </span>
+            </EditorialRuleReveal>
             <EditorialHeadingReveal>
               <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
                 {t("projectDetail.challengesTitle")}
@@ -480,11 +497,11 @@ export const CaseTechnicalDeepDive = ({
           </div>
 
           {caseStudy?.adrChallenges ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {caseStudy.adrChallenges.map((adr) => (
+            <EditorialStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {caseStudy.adrChallenges.map((adr, idx) => (
+                <EditorialStaggerItem key={adr.num} index={idx}>
                 <article
-                  key={adr.num}
-                  className="p-6 rounded-3xl bg-[#10171D]/85 border border-white/[0.09] hover:border-[#DDA15E]/40 transition-colors flex flex-col justify-between gap-5"
+                  className="h-full p-6 rounded-3xl bg-[#10171D]/85 border border-white/[0.09] hover:border-[#DDA15E]/40 transition-colors flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3">
                     <span
@@ -516,8 +533,9 @@ export const CaseTechnicalDeepDive = ({
                     {isAr ? adr.impactAr : adr.impact}
                   </div>
                 </article>
+                </EditorialStaggerItem>
               ))}
-            </div>
+            </EditorialStaggerGroup>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.challenges.map((item, idx) => (

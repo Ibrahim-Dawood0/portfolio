@@ -16,7 +16,12 @@ import {
 } from "lucide-react";
 import { ProjectModel } from "@/data/portfolioData";
 import { ProjectCaseStudy, StoryChapter } from "@/data/projectCaseStudies";
-import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  LUXURY_EASE,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { useTranslation } from "@/context/LanguageContext";
 
 interface CaseStoryStepperProps {
@@ -259,11 +264,13 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
           {/* START COLUMN (4 cols): Stationary Narrative Rail */}
           <div className="lg:col-span-4 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto no-scrollbar space-y-5">
             <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                <span className="text-[#98A8B3]">{"// 01"}</span>
-                <span className="text-white/20">|</span>
-                <span>{t("projectDetail.storyEyebrow")}</span>
-              </div>
+              <EditorialRuleReveal withRule={false}>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                  <span className="text-[#98A8B3]">{"// 01"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("projectDetail.storyEyebrow")}</span>
+                </span>
+              </EditorialRuleReveal>
 
               <EditorialHeadingReveal>
                 <h2 className="font-display text-2xl sm:text-3xl xl:text-[2.1rem] font-bold text-white tracking-tight leading-[1.14] rtl:leading-[1.26] text-balance">
@@ -371,6 +378,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
 
           {/* END COLUMN (8 cols): Active Story Step Stage (Desktop lg+) */}
           <div className="hidden lg:block lg:col-span-8">
+            <VisualStageReveal delay={0.08}>
             <AnimatePresence mode="wait">
               <m.div
                 key={active.id}
@@ -439,6 +447,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
                 )}
               </m.div>
             </AnimatePresence>
+            </VisualStageReveal>
           </div>
 
           {/* MOBILE & TABLET (< lg): Vertical Expandable Accordion */}

@@ -22,7 +22,11 @@ import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/shared/Footer";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { ArticleBodyRenderer } from "@/features/insight-detail/components/ArticleBodyRenderer";
 import {
   articles,
@@ -167,12 +171,11 @@ export function BlogClient() {
         {/* Section 1: Journal Opening Hero & Asymmetric Featured Spotlight */}
         <section id="featured" className="relative section-spacing shell-container space-y-12">
           <div className="space-y-4 pb-8 border-b border-white/[0.08]">
-            <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+            <EditorialRuleReveal immediate>
               <span>{t("insights.eyebrow")}</span>
-            </div>
+            </EditorialRuleReveal>
 
-            <EditorialHeadingReveal>
+            <EditorialHeadingReveal immediate>
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
                 {t("insights.title")}{" "}
                 <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
@@ -248,7 +251,7 @@ export function BlogClient() {
               </div>
 
               {/* Live Snippet Window (5 cols) */}
-              <div className="lg:col-span-5">
+              <VisualStageReveal immediate className="lg:col-span-5">
                 <div
                   dir="ltr"
                   className="rounded-2xl overflow-hidden bg-[#0C1319] border border-white/10 shadow-2xl"
@@ -270,7 +273,7 @@ export function BlogClient() {
                     <code>{featuredArticle.codeSnippet}</code>
                   </pre>
                 </div>
-              </div>
+              </VisualStageReveal>
             </div>
           )}
         </section>

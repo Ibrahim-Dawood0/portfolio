@@ -5,7 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import {
   GraduationCap,
   MapPin,
@@ -57,12 +63,11 @@ export const AboutSection = () => {
     >
       {/* Editorial Section Header */}
       <div className="space-y-4 mb-10 sm:mb-14 pb-8 border-b border-white/[0.08]">
-        <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-          <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+        <EditorialRuleReveal immediate>
           <span>{t("about.eyebrow")}</span>
-        </div>
+        </EditorialRuleReveal>
 
-        <EditorialHeadingReveal>
+        <EditorialHeadingReveal immediate>
           <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
             {t("about.title")}{" "}
             <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
@@ -79,13 +84,7 @@ export const AboutSection = () => {
       {/* Main 12-Col Editorial Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Start Column (5 cols): Studio Arch Portrait (me1.jpeg) + Action Dock */}
-        <m.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 space-y-5"
-        >
+        <VisualStageReveal immediate className="lg:col-span-5 space-y-5">
           <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mx-auto aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border border-[#DDA15E]/30 bg-[#0C1319] shadow-[0_24px_70px_rgba(0,0,0,0.82)]">
             <Image
               src="/assets/images/me1.jpeg"
@@ -181,7 +180,7 @@ export const AboutSection = () => {
               </a>
             </div>
           </div>
-        </m.div>
+        </VisualStageReveal>
 
         {/* End Column (7 cols): Frameless Editorial Spine (Bio Facts, Academic Proof & Engineering Pillars) */}
         <m.div
@@ -268,34 +267,37 @@ export const AboutSection = () => {
               {t("about.pillarsTitle")}
             </p>
 
-            <div className="divide-y divide-white/[0.07]">
-              {engineeringValues.map((val) => {
+            <EditorialStaggerGroup className="divide-y divide-white/[0.07]">
+              {engineeringValues.map((val, idx) => {
                 const Icon = val.icon;
                 return (
-                  <div
+                  <EditorialStaggerItem
                     key={val.num}
-                    className="py-4 first:pt-1 last:pb-0 flex items-start gap-4"
+                    index={idx}
+                    className="py-4 first:pt-1 last:pb-0"
                   >
-                    <div className="p-2.5 rounded-xl bg-[#10171D] border border-white/10 text-[#DDA15E] shrink-0 mt-0.5">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center gap-2.5">
-                        <span dir="ltr" className="font-mono text-xs font-bold text-[#DDA15E]">
-                          {val.num}
-                        </span>
-                        <h3 className="font-display text-base sm:text-lg font-bold text-white">
-                          {val.title}
-                        </h3>
+                    <div className="flex items-start gap-4">
+                      <div className="p-2.5 rounded-xl bg-[#10171D] border border-white/10 text-[#DDA15E] shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" />
                       </div>
-                      <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-                        {val.description}
-                      </p>
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2.5">
+                          <span dir="ltr" className="font-mono text-xs font-bold text-[#DDA15E]">
+                            {val.num}
+                          </span>
+                          <h3 className="font-display text-base sm:text-lg font-bold text-white">
+                            {val.title}
+                          </h3>
+                        </div>
+                        <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+                          {val.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </EditorialStaggerItem>
                 );
               })}
-            </div>
+            </EditorialStaggerGroup>
           </div>
         </m.div>
       </div>

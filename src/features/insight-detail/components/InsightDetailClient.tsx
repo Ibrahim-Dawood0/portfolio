@@ -10,7 +10,10 @@ import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/shared/Footer";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { ArticleBodyRenderer } from "@/features/insight-detail/components/ArticleBodyRenderer";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  SectionStageEntrance,
+} from "@/components/motion/SectionChoreography";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -72,7 +75,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
                 </div>
               </div>
 
-              <EditorialHeadingReveal>
+              <EditorialHeadingReveal immediate>
                 <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight rtl:leading-[1.22] text-balance">
                   {title}
                 </h1>
@@ -96,7 +99,9 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
             </header>
 
             {/* Real Parsed Article Prose & Code */}
-            <ArticleBodyRenderer content={content} />
+            <SectionStageEntrance delay={0.04}>
+              <ArticleBodyRenderer content={content} />
+            </SectionStageEntrance>
 
             {/* Unified Author Meta Footer */}
             <footer className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

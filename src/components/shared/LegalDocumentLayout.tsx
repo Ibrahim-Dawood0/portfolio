@@ -18,7 +18,12 @@ import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/shared/Footer";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
-import { EditorialHeadingReveal, LUXURY_EASE } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  LUXURY_EASE,
+} from "@/components/motion/SectionChoreography";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
 import type { LegalDocumentData } from "@/data/legalData";
@@ -111,7 +116,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                 </span>
               </div>
 
-              <EditorialHeadingReveal>
+              <EditorialHeadingReveal immediate>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F3F5F6] tracking-tight leading-[1.08] rtl:leading-[1.22] text-balance">
                   {isAr ? document.titleAr : document.titleEn}{" "}
                   <span className="italic text-[#DDA15E] rtl:not-italic">
@@ -126,9 +131,9 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
             </div>
 
             {/* 3-Point Plain-Language Summary Strip */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/85 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-white/[0.07]">
+            <EditorialStaggerGroup className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/85 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-white/[0.07]">
               {document.summary.map((point, idx) => (
-                <div key={point.id} className="p-5 flex flex-col gap-1.5">
+                <EditorialStaggerItem key={point.id} index={idx} className="p-5 flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10.5px] uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#DDA15E]">
                       {isAr ? point.labelAr : point.labelEn}
@@ -140,9 +145,9 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                   <p className="text-sm font-medium text-[#F3F5F6] leading-snug">
                     {isAr ? point.valueAr : point.valueEn}
                   </p>
-                </div>
+                </EditorialStaggerItem>
               ))}
-            </div>
+            </EditorialStaggerGroup>
           </div>
         </section>
 

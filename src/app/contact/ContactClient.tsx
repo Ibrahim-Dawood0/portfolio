@@ -4,6 +4,7 @@ import React, { useRef, useState, useSyncExternalStore } from "react";
 import {
   m,
   AnimatePresence,
+  useReducedMotion,
   useScroll,
   useTransform,
   useMotionValueEvent,
@@ -31,7 +32,13 @@ import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Footer } from "@/components/shared/Footer";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  SectionDepthReveal,
+} from "@/components/motion/SectionChoreography";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
@@ -70,6 +77,7 @@ export function ContactClient() {
   const isAr = locale === "ar";
   const pitchRef = useRef<HTMLDivElement | null>(null);
   const useRunway = useStickyRunwayEnabled();
+  const prefersReducedMotion = useReducedMotion();
 
   const [activeBeat, setActiveBeat] = useState<number>(0);
   const [submitted, setSubmitted] = useState(false);
@@ -94,7 +102,11 @@ export function ContactClient() {
     offset: ["start start", "end end"],
   });
 
-  const beamScaleY = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
+  const beamScaleY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [0.15, 1]
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     const nextBeat = progress < 0.34 ? 0 : progress < 0.72 ? 1 : 2;
@@ -238,13 +250,12 @@ export function ContactClient() {
                 </div>
 
                 <div>
-                  <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-                    <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+                  <EditorialRuleReveal immediate>
                     <span>{t("contactPage.pitchEyebrow")}</span>
-                  </div>
+                  </EditorialRuleReveal>
                 </div>
 
-                <EditorialHeadingReveal>
+                <EditorialHeadingReveal immediate>
                   <h1 className="font-display text-3xl sm:text-5xl xl:text-[3.1rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.06] rtl:leading-[1.18] text-balance">
                     {t("contactPage.pitchTitle")}{" "}
                     <span className="italic font-semibold text-[#DDA15E] rtl:not-italic block sm:inline">
@@ -669,11 +680,11 @@ export function ContactClient() {
 
         {/* Section 3: Frameless Editorial Engagement FAQ (#faq) */}
         <section id="faq" className="relative section-spacing shell-container space-y-10">
+          <SectionDepthReveal className="space-y-10">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+            <EditorialRuleReveal>
               <span>{t("contactPage.faqEyebrow")}</span>
-            </div>
+            </EditorialRuleReveal>
 
             <EditorialHeadingReveal>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -682,11 +693,11 @@ export function ContactClient() {
             </EditorialHeadingReveal>
           </div>
 
-          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          <EditorialStaggerGroup className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {faqs.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="transition-colors hover:bg-[#0C1319]/45">
+                <EditorialStaggerItem key={idx} index={idx} className="transition-colors hover:bg-[#0C1319]/45">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -727,10 +738,11 @@ export function ContactClient() {
                       </m.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </EditorialStaggerItem>
               );
             })}
-          </div>
+          </EditorialStaggerGroup>
+          </SectionDepthReveal>
         </section>
 
         <SectionTransitionBridge />

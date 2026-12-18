@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { experiences, ExperienceItem } from "@/data/portfolioData";
 import { calculateRoleDuration, calculateTotalExperienceYears } from "@/utils/dateUtils";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+} from "@/components/motion/SectionChoreography";
 import { Calendar, Building2, Clock } from "lucide-react";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -104,12 +107,17 @@ function ExperienceCard({
 export const ExperienceSection = () => {
   const { t, locale } = useTranslation();
   const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start 75%", "end 70%"],
   });
-  const beamHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const beamScaleY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [0, 1]
+  );
 
   const totalExperienceText = calculateTotalExperienceYears(experiences, locale);
 
@@ -121,13 +129,13 @@ export const ExperienceSection = () => {
       <div className="section-spacing shell-container">
         {/* Editorial Section Header */}
         <div className="space-y-3.5 mb-14 sm:mb-18 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
+          <EditorialRuleReveal withRule={false} className="justify-center">
             <span className="w-7 h-px bg-gradient-to-r from-transparent to-[#DDA15E]/70" aria-hidden="true" />
             <span>
               {t("experience.eyebrow")} · {totalExperienceText}
             </span>
             <span className="w-7 h-px bg-gradient-to-l from-transparent to-[#DDA15E]/70" aria-hidden="true" />
-          </div>
+          </EditorialRuleReveal>
 
           <EditorialHeadingReveal>
             <h2 className="font-display text-3xl sm:text-5xl md:text-[3.1rem] font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
@@ -147,8 +155,8 @@ export const ExperienceSection = () => {
             className="hidden lg:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-white/10 overflow-hidden"
           >
             <m.div
-              style={{ height: beamHeight }}
-              className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
+              style={{ scaleY: beamScaleY }}
+              className="w-full h-full origin-top bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
             />
           </div>
 
@@ -158,8 +166,8 @@ export const ExperienceSection = () => {
             className="lg:hidden absolute start-4 top-4 bottom-4 w-0.5 bg-white/10 overflow-hidden"
           >
             <m.div
-              style={{ height: beamHeight }}
-              className="w-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
+              style={{ scaleY: beamScaleY }}
+              className="w-full h-full origin-top bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D]"
             />
           </div>
 

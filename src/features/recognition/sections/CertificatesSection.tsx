@@ -14,7 +14,12 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslation } from "@/context/LanguageContext";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  SectionDepthReveal,
+  SectionStageEntrance,
+} from "@/components/motion/SectionChoreography";
 
 const INITIAL_ALL_LIMIT = 6;
 
@@ -96,15 +101,14 @@ export const CertificatesSection = () => {
       id="certificates"
       className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      <div className="section-spacing shell-container space-y-12">
+      <SectionDepthReveal className="section-spacing shell-container space-y-12">
       {/* Editorial Header + Controls */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-          <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+        <EditorialRuleReveal>
           <span>
             {t("certificates.eyebrow")} · {certifications.length}
           </span>
-        </div>
+        </EditorialRuleReveal>
 
         <EditorialHeadingReveal>
           <h2 className="font-display text-3xl sm:text-5xl md:text-[3.1rem] font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.2] text-balance">
@@ -191,7 +195,7 @@ export const CertificatesSection = () => {
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
+        <SectionStageEntrance delay={0.05} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleCerts.map((cert) => (
               <button
@@ -302,7 +306,7 @@ export const CertificatesSection = () => {
               </button>
             </div>
           )}
-        </div>
+        </SectionStageEntrance>
       )}
 
       {/* High-Res Lightbox Modal */}
@@ -382,7 +386,7 @@ export const CertificatesSection = () => {
           </div>
         )}
       </AnimatePresence>
-      </div>
+      </SectionDepthReveal>
     </section>
   );
 };

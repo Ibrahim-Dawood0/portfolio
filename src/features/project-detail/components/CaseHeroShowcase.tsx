@@ -16,7 +16,13 @@ import { Github } from "@/components/icons/SocialIcons";
 import { ProjectModel, projects } from "@/data/portfolioData";
 import { ProjectCaseStudy } from "@/data/projectCaseStudies";
 import { ProjectVisualStage } from "@/components/shared/ProjectVisualStage";
-import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography";
+import {
+  EditorialHeadingReveal,
+  EditorialRuleReveal,
+  EditorialStaggerGroup,
+  EditorialStaggerItem,
+  VisualStageReveal,
+} from "@/components/motion/SectionChoreography";
 import { NoorakPhoneMockup } from "@/features/home/sections/noorak-mockups/NoorakPhoneMockup";
 import { NoorakDesktopMockup } from "@/features/home/sections/noorak-mockups/NoorakDesktopMockup";
 import { useTranslation } from "@/context/LanguageContext";
@@ -141,18 +147,20 @@ export const CaseHeroShowcase = ({
         {/* Hero Narrative & Action Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <div className="lg:col-span-8 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                {caseStudy
-                  ? isAr
-                    ? caseStudy.eyebrowAr
-                    : caseStudy.eyebrow
-                  : t("projectDetail.productionBadge")}
+            <EditorialRuleReveal immediate withRule={false}>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {caseStudy
+                    ? isAr
+                      ? caseStudy.eyebrowAr
+                      : caseStudy.eyebrow
+                    : t("projectDetail.productionBadge")}
+                </span>
               </span>
-            </div>
+            </EditorialRuleReveal>
 
-            <EditorialHeadingReveal>
+            <EditorialHeadingReveal immediate>
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.08] rtl:leading-[1.22] text-balance">
                 {displayName}
               </h1>
@@ -219,32 +227,32 @@ export const CaseHeroShowcase = ({
         </div>
 
         {/* 4-Pillar Proof KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="p-4 sm:p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-1"
-            >
-              <div
-                dir="ltr"
-                className="font-display text-xl sm:text-2xl font-bold text-[#DDA15E] tabular-nums"
-              >
-                {metric.value}
-              </div>
-              <div className="text-xs sm:text-[13px] font-semibold text-white">
-                {isAr ? metric.labelAr : metric.label}
-              </div>
-              {(metric.sub || metric.subAr) && (
-                <div className="font-mono text-[10.5px] text-gray-400">
-                  {isAr ? metric.subAr || metric.sub : metric.sub}
+        <EditorialStaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {metrics.map((metric, mIdx) => (
+            <EditorialStaggerItem key={metric.label} index={mIdx}>
+              <div className="h-full p-4 sm:p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-1">
+                <div
+                  dir="ltr"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#DDA15E] tabular-nums"
+                >
+                  {metric.value}
                 </div>
-              )}
-            </div>
+                <div className="text-xs sm:text-[13px] font-semibold text-white">
+                  {isAr ? metric.labelAr : metric.label}
+                </div>
+                {(metric.sub || metric.subAr) && (
+                  <div className="font-mono text-[10.5px] text-gray-400">
+                    {isAr ? metric.subAr || metric.sub : metric.sub}
+                  </div>
+                )}
+              </div>
+            </EditorialStaggerItem>
           ))}
-        </div>
+        </EditorialStaggerGroup>
 
         {/* Multi-Surface Interactive Product Showcase (Noorak Live Switcher OR Tailored Project Stage) */}
         {isNoorak ? (
+          <VisualStageReveal immediate>
           <div className="rounded-3xl bg-[#10171D]/80 border border-white/10 overflow-hidden shadow-2xl">
             <div className="px-4 sm:px-6 py-3.5 bg-[#0C1319] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 font-mono text-xs text-gray-300">
@@ -372,8 +380,12 @@ export const CaseHeroShowcase = ({
               </div>
             )}
           </div>
+          </VisualStageReveal>
         ) : (
-          <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+          <VisualStageReveal
+            immediate
+            className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
+          >
             <ProjectVisualStage
               project={project}
               displayName={displayName}
@@ -381,7 +393,7 @@ export const CaseHeroShowcase = ({
               isAr={isAr}
               variant="spotlight"
             />
-          </div>
+          </VisualStageReveal>
         )}
       </div>
     </section>
