@@ -257,7 +257,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
       <div className="shell-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
           {/* START COLUMN (4 cols): Stationary Narrative Rail */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+          <div className="lg:col-span-4 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto no-scrollbar space-y-5">
             <div className="space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/25 text-[#DDA15E] font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
                 <span className="text-[#98A8B3]">{"// 01"}</span>
@@ -341,7 +341,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
                   type="button"
                   onClick={() => setActiveIdx((activeIdx - 1 + total) % total)}
                   aria-label={isAr ? "الخطوة السابقة" : "Previous step"}
-                  className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] xl:min-w-[36px] xl:min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                 </button>
@@ -352,7 +352,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
                   type="button"
                   onClick={() => setActiveIdx((activeIdx + 1) % total)}
                   aria-label={isAr ? "الخطوة التالية" : "Next step"}
-                  className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] xl:min-w-[36px] xl:min-h-[36px] inline-flex items-center justify-center rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                 </button>
@@ -361,7 +361,7 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
               <button
                 type="button"
                 onClick={jumpToTech}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/45 text-gray-300 hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] xl:min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/45 text-gray-300 hover:text-[#E9B97E] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
               >
                 <span>{t("projectDetail.jumpToTech")}</span>
                 <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
@@ -511,11 +511,33 @@ export const CaseStoryStepper = ({ project, caseStudy }: CaseStoryStepperProps) 
                           </div>
                         ))}
                       </div>
+
+                      {ch.callout && (
+                        <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                          <span className="text-[#98A8B3]">
+                            {isAr ? ch.callout.labelAr : ch.callout.label}
+                          </span>
+                          <span className="text-[#E9B97E] font-semibold">
+                            {isAr ? ch.callout.valueAr : ch.callout.value}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
               );
             })}
+
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={jumpToTech}
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#10171D] border border-white/12 hover:border-[#DDA15E]/50 text-gray-200 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <span>{t("projectDetail.jumpToTech")}</span>
+                <ArrowDown className="w-3.5 h-3.5 text-[#DDA15E]" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

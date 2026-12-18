@@ -113,7 +113,7 @@ export const CaseTechnicalDeepDive = ({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`relative inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer border z-10 ${
+                      className={`relative inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer border z-10 ${
                         isActive
                           ? "border-[#DDA15E]/60 text-white"
                           : "border-white/10 text-gray-300 hover:border-white/25 hover:text-white bg-[#090D10]/50"
@@ -140,7 +140,7 @@ export const CaseTechnicalDeepDive = ({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: LUXURY_EASE }}
-                  className="grid grid-cols-1 lg:grid-cols-3 gap-5"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
                 >
                   {caseStudy.nativeEngines.map((engine) => (
                     <div
@@ -197,10 +197,13 @@ export const CaseTechnicalDeepDive = ({
                   <div className="lg:col-span-7 rounded-3xl bg-[#070B0E] border border-white/10 overflow-hidden">
                     <div
                       dir="ltr"
-                      className="px-4 py-2.5 bg-[#0F161C] border-b border-white/[0.08] flex items-center justify-between font-mono text-[11px] text-gray-400"
+                      className="px-4 py-2.5 bg-[#0F161C] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-gray-400"
                     >
                       <span className="text-white font-semibold">lib/ · Clean Architecture Tree</span>
-                      <span className="text-[#DDA15E]">16 Isolated Features</span>
+                      <span className="text-[#DDA15E]">
+                        <span>16 Isolated Features</span>
+                        <span className="md:hidden text-gray-400 ms-2">· Swipe →</span>
+                      </span>
                     </div>
                     <pre
                       dir="ltr"
@@ -322,7 +325,7 @@ export const CaseTechnicalDeepDive = ({
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <div className="lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-[#10171D]/90 border border-white/[0.09] space-y-3">
-                      <h3 className="font-mono text-xs font-bold uppercase rtl:normal-case tracking-wider text-[#DDA15E]">
+                      <h3 className="font-mono text-xs font-bold uppercase rtl:normal-case tracking-wider rtl:tracking-normal text-[#DDA15E]">
                         {isAr ? "الخصوصية، الصلاحيات، وتجهيز النشر" : "Privacy, Permissions & Release Hygiene"}
                       </h3>
                       <div className="divide-y divide-white/[0.07]">
@@ -343,7 +346,7 @@ export const CaseTechnicalDeepDive = ({
                     </div>
 
                     <div className="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-[#10171D]/90 border border-white/[0.09] space-y-3">
-                      <h3 className="font-mono text-xs font-bold uppercase rtl:normal-case tracking-wider text-[#DDA15E]">
+                      <h3 className="font-mono text-xs font-bold uppercase rtl:normal-case tracking-wider rtl:tracking-normal text-[#DDA15E]">
                         {isAr ? "المصادر الصوتية والشرعية الموثقة" : "Verified Audio & Sharia Sources"}
                       </h3>
                       <div className="space-y-2.5">
@@ -360,10 +363,10 @@ export const CaseTechnicalDeepDive = ({
                                 href={c.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-mono text-[11px] text-[#98C1C9] hover:text-[#DDA15E] transition-colors"
+                                className="inline-flex items-center gap-1.5 py-2 sm:py-0.5 font-mono text-[11px] text-[#98C1C9] hover:text-[#DDA15E] transition-colors"
                               >
                                 <span dir="ltr">{c.source}</span>
-                                <ExternalLink className="w-3 h-3" />
+                                <ExternalLink className="w-3 h-3 rtl:-scale-x-100 shrink-0" />
                               </a>
                             ) : (
                               <div dir="ltr" className="font-mono text-[11px] text-gray-400">
@@ -404,7 +407,7 @@ export const CaseTechnicalDeepDive = ({
           )}
 
           {/* Unified Technology Stack Ledger */}
-          <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+          <div className="pt-4 grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
             <div className="p-5 rounded-2xl bg-[#10171D]/85 border border-white/[0.08] space-y-3">
               <div className="flex items-center gap-2 text-[#DDA15E] font-bold">
                 <Smartphone className="w-4 h-4" />
@@ -477,7 +480,7 @@ export const CaseTechnicalDeepDive = ({
           </div>
 
           {caseStudy?.adrChallenges ? (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {caseStudy.adrChallenges.map((adr) => (
                 <article
                   key={adr.num}

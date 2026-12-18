@@ -341,4 +341,24 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.match(handover, /rtl:not-italic/);
     assert.match(handover, /rtl:-scale-x-100/);
   });
+
+  it("enforces Phase 3 /project/[id] mobile surface parity, sticky safety, and RTL deep-dive grids", () => {
+    const hero = readSrc("src/features/project-detail/components/CaseHeroShowcase.tsx");
+    const story = readSrc("src/features/project-detail/components/CaseStoryStepper.tsx");
+    const tech = readSrc("src/features/project-detail/components/CaseTechnicalDeepDive.tsx");
+
+    assert.match(hero, /isHydrated && isMobile \? "mobile" : "desktop"/);
+    assert.match(hero, /min-w-\[680px\]/);
+    assert.match(hero, /max-w-5xl mx-auto rounded-3xl/);
+    assert.match(hero, /rounded-2xl sm:rounded-full/);
+
+    assert.match(story, /lg:max-h-\[calc\(100svh-6rem\)\]/);
+    assert.match(story, /ch\.callout &&/);
+    assert.equal((story.match(/onClick=\{jumpToTech\}/g) ?? []).length, 2);
+
+    assert.match(tech, /md:grid-cols-3 gap-4/);
+    assert.match(tech, /md:grid-cols-2 lg:grid-cols-3 gap-5/);
+    assert.match(tech, /rtl:tracking-normal/);
+    assert.match(tech, /rtl:-scale-x-100/);
+  });
 });

@@ -20,6 +20,7 @@ import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography"
 import { NoorakPhoneMockup } from "@/features/home/sections/noorak-mockups/NoorakPhoneMockup";
 import { NoorakDesktopMockup } from "@/features/home/sections/noorak-mockups/NoorakDesktopMockup";
 import { useTranslation } from "@/context/LanguageContext";
+import { useViewport } from "@/core/responsive/useViewport";
 
 interface CaseHeroShowcaseProps {
   currentIndex: number;
@@ -47,7 +48,10 @@ export const CaseHeroShowcase = ({
 }: CaseHeroShowcaseProps) => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
-  const [surfaceTab, setSurfaceTab] = useState<NoorakSurfaceTab>("desktop");
+  const { isMobile, isHydrated } = useViewport();
+  const [tabOverride, setTabOverride] = useState<NoorakSurfaceTab | null>(null);
+  const surfaceTab: NoorakSurfaceTab =
+    tabOverride ?? (isHydrated && isMobile ? "mobile" : "desktop");
 
   const displayName = isAr && project.nameAr ? project.nameAr : project.name;
   const displayDesc =
@@ -108,7 +112,7 @@ export const CaseHeroShowcase = ({
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors group"
+            className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/55 text-gray-300 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors group"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#DDA15E] transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5" />
             <span>{t("projectDetail.backToAll")}</span>
@@ -204,7 +208,7 @@ export const CaseHeroShowcase = ({
 
             <Link
               href={`/contact?scope=${contactScope}`}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E9B97E] hover:text-white transition-colors group"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 font-mono text-xs text-[#E9B97E] hover:text-white transition-colors group"
             >
               <span className="border-b border-[#DDA15E]/40 group-hover:border-white pb-0.5">
                 {t("projectDetail.buildSimilar")}
@@ -249,7 +253,7 @@ export const CaseHeroShowcase = ({
               </div>
 
               <div
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#090D10] border border-white/10"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full w-full sm:w-auto bg-[#090D10] border border-white/10"
                 role="tablist"
                 aria-label={t("projectDetail.interactiveShowcase")}
               >
@@ -280,8 +284,8 @@ export const CaseHeroShowcase = ({
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setSurfaceTab(tab.id)}
-                      className={`inline-flex items-center gap-1.5 min-h-[34px] px-3.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer ${
+                      onClick={() => setTabOverride(tab.id)}
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl sm:rounded-full font-mono text-[11px] transition-colors cursor-pointer ${
                         active
                           ? "bg-[#152129] text-white font-bold border border-[#DDA15E]/55"
                           : "text-gray-400 hover:text-gray-200 border border-transparent"
@@ -295,10 +299,19 @@ export const CaseHeroShowcase = ({
               </div>
             </div>
 
-            <div className="p-5 sm:p-8 bg-[radial-gradient(ellipse_at_top_right,rgba(221,161,94,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(42,111,125,0.14),transparent_60%),#070B0E]">
+            <div className="p-4 sm:p-8 bg-[radial-gradient(ellipse_at_top_right,rgba(221,161,94,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(42,111,125,0.14),transparent_60%),#070B0E]">
               {surfaceTab === "desktop" && (
-                <div className="max-w-4xl mx-auto">
-                  <NoorakDesktopMockup />
+                <div className="space-y-2">
+                  <p className="md:hidden font-mono text-[10.5px] text-[#98A8B3] text-center">
+                    {isAr
+                      ? "اسحب أفقياً لاستعراض واجهة سطح المكتب كاملة ←"
+                      : "Swipe horizontally to inspect the full desktop UI →"}
+                  </p>
+                  <div className="overflow-x-auto no-scrollbar pb-2">
+                    <div className="min-w-[680px] max-w-4xl mx-auto">
+                      <NoorakDesktopMockup />
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -342,7 +355,7 @@ export const CaseHeroShowcase = ({
                     href="https://noorak.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute bottom-4 start-4 inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#090D10]/90 hover:bg-[#DDA15E] border border-[#DDA15E]/50 text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors"
+                    className="absolute bottom-4 start-4 inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#090D10]/90 hover:bg-[#DDA15E] border border-[#DDA15E]/50 text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5" />
                     <span>noorak.vercel.app</span>
@@ -360,7 +373,7 @@ export const CaseHeroShowcase = ({
             )}
           </div>
         ) : (
-          <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+          <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
             <ProjectVisualStage
               project={project}
               displayName={displayName}
