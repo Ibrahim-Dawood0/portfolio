@@ -39,9 +39,13 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
     : t("footer.privacyPolicy");
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    try {
+      void navigator.clipboard?.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   };
 
   return (
@@ -52,13 +56,13 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
 
       <main className="pt-24 sm:pt-28 overflow-x-clip">
         {/* Hero & TL;DR Summary Band */}
-        <section id="legal-summary" className="pb-12 sm:pb-16 px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto space-y-8">
+        <section id="legal-summary" className="pb-12 sm:pb-16">
+          <div className="shell-container space-y-8">
             {/* Top Utility Row: Back Home + Privacy/Terms Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8] hover:text-[#E9B97E] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 text-xs font-mono text-[#94A3B8] hover:text-[#E9B97E] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                 <span>{t("legal.backHome")}</span>
@@ -70,7 +74,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
               >
                 <Link
                   href="/privacy"
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold transition-colors ${
                     isPrivacy
                       ? "bg-[#10171D] border border-[#DDA15E]/50 text-[#E9B97E]"
                       : "text-[#94A3B8] hover:text-[#F3F5F6]"
@@ -80,7 +84,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                 </Link>
                 <Link
                   href="/terms"
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold transition-colors ${
                     !isPrivacy
                       ? "bg-[#10171D] border border-[#DDA15E]/50 text-[#E9B97E]"
                       : "text-[#94A3B8] hover:text-[#F3F5F6]"
@@ -126,7 +130,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
               {document.summary.map((point, idx) => (
                 <div key={point.id} className="p-5 flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#DDA15E]">
+                    <span className="font-mono text-[10.5px] uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#DDA15E]">
                       {isAr ? point.labelAr : point.labelEn}
                     </span>
                     <span dir="ltr" className="font-mono text-[10px] text-white/30">
@@ -145,12 +149,12 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
         <SectionTransitionBridge />
 
         {/* Asymmetric 4/8 Clauses Studio Layout */}
-        <section id="legal-clauses" className="py-14 sm:py-20 px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <section id="legal-clauses" className="py-14 sm:py-20">
+          <div className="shell-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Sticky Table of Contents & Contact Sidebar (4 cols) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto no-scrollbar space-y-5">
               <div className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/90 p-5 space-y-3">
-                <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#DDA15E]">
+                <span className="block font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal text-[#DDA15E]">
                   {t("legal.tocTitle")}
                 </span>
                 <nav aria-label={t("legal.tocTitle")} className="divide-y divide-white/[0.06]">
@@ -158,7 +162,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                     <a
                       key={clause.id}
                       href={`#clause-${clause.id}`}
-                      className="py-2.5 flex items-start gap-2.5 text-xs sm:text-[13px] text-[#CBD5E1] hover:text-[#E9B97E] transition-colors"
+                      className="min-h-[44px] sm:min-h-0 py-2.5 flex items-start gap-2.5 text-xs sm:text-[13px] text-[#CBD5E1] hover:text-[#E9B97E] transition-colors"
                     >
                       <span
                         dir="ltr"
@@ -178,7 +182,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
               <div className="rounded-2xl border border-[#DDA15E]/25 bg-[#0C1319]/90 p-5 space-y-3.5">
                 <div className="flex items-center gap-2 text-[#DDA15E]">
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
+                  <span className="font-mono text-[11px] font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
                     {t("legal.questionsTitle")}
                   </span>
                 </div>
@@ -190,24 +194,24 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-[#090D10] hover:border-[#DDA15E]/45 font-mono text-xs text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-full border border-white/10 bg-[#090D10] hover:border-[#DDA15E]/45 font-mono text-xs text-[#CBD5E1] hover:text-[#E9B97E] transition-colors cursor-pointer"
                   >
                     {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-[#DDA15E]" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 text-[#DDA15E] shrink-0" aria-hidden="true" />
                     )}
-                    <span dir="ltr">
+                    <span dir={copied ? undefined : "ltr"} className="break-all sm:break-normal">
                       {copied ? t("footer.emailCopied") : personalInfo.email}
                     </span>
                   </button>
 
                   <Link
                     href={siblingHref}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.02] hover:border-[#DDA15E]/45 font-mono text-xs text-[#CBD5E1] hover:text-[#E9B97E] transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-full border border-white/10 bg-white/[0.02] hover:border-[#DDA15E]/45 font-mono text-xs text-[#CBD5E1] hover:text-[#E9B97E] transition-colors"
                   >
                     <span>{siblingLabel}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -241,16 +245,16 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                       </h2>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-[#CBD5E1] leading-relaxed ps-7">
+                    <p className="text-sm sm:text-[15px] text-[#CBD5E1] leading-relaxed sm:ps-7 break-words">
                       {isAr ? clause.bodyAr : clause.bodyEn}
                     </p>
 
                     {bullets && bullets.length > 0 && (
-                      <ul className="space-y-2.5 ps-7 pt-1">
+                      <ul className="space-y-2.5 sm:ps-7 pt-1">
                         {bullets.map((item, bIdx) => (
                           <li
                             key={bIdx}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#94A3B8] leading-relaxed"
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#94A3B8] leading-relaxed break-words"
                           >
                             <span
                               className="w-1.5 h-1.5 rounded-full bg-[#3D95A6] shrink-0 mt-2"
@@ -263,7 +267,7 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                     )}
 
                     {note && (
-                      <div className="ms-7 mt-3 rounded-xl border border-white/[0.08] bg-[#0C1319]/80 px-4 py-3 text-xs sm:text-[13px] text-[#E9B97E] leading-relaxed">
+                      <div className="sm:ms-7 mt-3 rounded-xl border border-white/[0.08] bg-[#0C1319]/80 px-4 py-3 text-xs sm:text-[13px] text-[#E9B97E] leading-relaxed break-words">
                         {note}
                       </div>
                     )}

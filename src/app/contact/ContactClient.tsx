@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useSyncExternalStore } from "react";
 import {
-  motion,
+  m,
   AnimatePresence,
   useScroll,
   useTransform,
@@ -35,6 +35,7 @@ import { EditorialHeadingReveal } from "@/components/motion/SectionChoreography"
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
+import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 
 /**
  * Redesigned /contact experience combining:
@@ -68,6 +69,7 @@ export function ContactClient() {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
   const pitchRef = useRef<HTMLDivElement | null>(null);
+  const useRunway = useStickyRunwayEnabled();
 
   const [activeBeat, setActiveBeat] = useState<number>(0);
   const [submitted, setSubmitted] = useState(false);
@@ -163,9 +165,13 @@ export function ContactClient() {
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2200);
+    try {
+      void navigator.clipboard?.writeText(personalInfo.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   };
 
   const handleWhatsappDispatch = () => {
@@ -191,6 +197,7 @@ export function ContactClient() {
       spread: 70,
       origin: { y: 0.6 },
       colors: ["#DDA15E", "#E9B97E", "#FFFFFF"],
+      disableForReducedMotion: true,
     });
 
     setTimeout(() => {
@@ -206,27 +213,35 @@ export function ContactClient() {
       <RightSectionNav />
 
       <main className="pt-16">
-        {/* Section 1: Scroll-Driven Persuasion Runway (Sticky on Desktop lg+, Stacked on Mobile) */}
+        {/* Section 1: Scroll-Driven Persuasion Runway (Sticky when runway enabled, Stacked otherwise) */}
         <section
           id="contact-pitch"
           ref={pitchRef}
-          className="relative w-full lg:h-[195vh]"
+          className={`relative w-full ${useRunway ? "lg:h-[195vh]" : ""}`}
         >
-          <div className="lg:sticky lg:top-16 lg:h-[calc(100svh-4rem)] flex items-center py-10 lg:py-0">
+          <div
+            className={
+              useRunway
+                ? "lg:sticky lg:top-16 lg:h-[calc(100svh-4rem)] flex items-center py-10 lg:py-0"
+                : "flex items-center py-10 sm:py-14 lg:py-20"
+            }
+          >
             <div className="shell-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Narrative Opener (5 cols) */}
               <div className="lg:col-span-5 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[11px] font-medium">
                   <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
                   </span>
                   <span>{t("footer.available")}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E] block">
-                  <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent inline-block align-middle me-2.5" aria-hidden="true" />
-                  <span>{t("contactPage.pitchEyebrow")}</span>
+                <div>
+                  <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
+                    <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+                    <span>{t("contactPage.pitchEyebrow")}</span>
+                  </div>
                 </div>
 
                 <EditorialHeadingReveal>
@@ -245,33 +260,37 @@ export function ContactClient() {
                 <div className="pt-1 flex flex-wrap items-center gap-4">
                   <a
                     href="#contact-form"
-                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 rounded-full bg-[#10171D] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors group"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[42px] px-5 py-2.5 rounded-full bg-[#10171D] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors group"
                   >
                     <span>{t("contactPage.skipToForm")}</span>
                     <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
                   </a>
 
-                  <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[11px] text-gray-500">
-                    <span dir="ltr" className="text-[#DDA15E] font-bold">
-                      0{activeBeat + 1} / 03
+                  {useRunway && (
+                    <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[11px] text-gray-500">
+                      <span dir="ltr" className="text-[#DDA15E] font-bold">
+                        0{activeBeat + 1} / 03
+                      </span>
+                      <span>· {t("contactPage.scrollHint")}</span>
                     </span>
-                    <span>· {t("contactPage.scrollHint")}</span>
-                  </span>
+                  )}
                 </div>
               </div>
 
               {/* Scroll-Driven 3-Beat Value Rail (7 cols) */}
-              <div className="lg:col-span-7 relative ps-5 sm:ps-7">
+              <div className="lg:col-span-7 relative lg:ps-7">
                 {/* Vertical Scroll Track + Animated Champagne Gold Beam */}
-                <div
-                  aria-hidden="true"
-                  className="hidden lg:block absolute start-0 top-4 bottom-4 w-px bg-white/10 overflow-hidden"
-                >
-                  <motion.div
-                    style={{ scaleY: beamScaleY }}
-                    className="w-full h-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D] origin-top"
-                  />
-                </div>
+                {useRunway && (
+                  <div
+                    aria-hidden="true"
+                    className="hidden lg:block absolute start-0 top-4 bottom-4 w-px bg-white/10 overflow-hidden"
+                  >
+                    <m.div
+                      style={{ scaleY: beamScaleY }}
+                      className="w-full h-full bg-gradient-to-b from-[#DDA15E] via-[#E9B97E] to-[#2A6F7D] origin-top"
+                    />
+                  </div>
+                )}
 
                 <div className="space-y-3.5 sm:space-y-4">
                   {persuasionBeats.map((beat, idx) => {
@@ -286,7 +305,7 @@ export function ContactClient() {
                         className={`w-full text-start relative rounded-2xl p-4 sm:p-5 border transition-all duration-500 cursor-pointer ${
                           isFocused
                             ? "bg-[#10171D]/95 border-[#DDA15E]/55 shadow-2xl lg:translate-x-1 rtl:lg:-translate-x-1"
-                            : "bg-[#0C1319]/60 border-white/[0.08] lg:opacity-55 hover:opacity-95"
+                            : "bg-[#0C1319]/60 border-white/[0.08] lg:opacity-75 hover:opacity-100"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4">
@@ -337,12 +356,12 @@ export function ContactClient() {
         {/* Section 2: Lifted Slate Inquiry Atelier (#contact-form) */}
         <section
           id="contact-form"
-          className="relative w-full bg-[#0C1319]/75 border-y border-white/[0.06]"
+          className="relative w-full scroll-mt-16 bg-[#0C1319]/75 border-y border-white/[0.06]"
         >
           <div className="section-spacing shell-container space-y-10">
             <div className="max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-                <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+                <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
                 <span>{t("contactPage.formEyebrow")}</span>
               </div>
 
@@ -359,7 +378,7 @@ export function ContactClient() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left Column (5 cols): Hairline Direct Access Channels */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
@@ -400,11 +419,11 @@ export function ContactClient() {
                       </span>
                     </div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#DDA15E] transition-colors shrink-0" />
+                  <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-[#DDA15E] transition-colors shrink-0 rtl:-scale-x-100" />
                 </a>
 
                 {/* Direct Email Channel + 1-Click Copy */}
-                <div className="flex items-center justify-between gap-3 p-5 sm:p-6 hover:bg-[#10171D]/55 transition-colors">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-5 sm:p-6 hover:bg-[#10171D]/55 transition-colors">
                   <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-4 min-w-0 group flex-1">
                     <div className="p-2.5 rounded-xl bg-[#10171D] border border-white/10 text-[#DDA15E] shrink-0">
                       <Mail className="w-5 h-5" />
@@ -413,7 +432,7 @@ export function ContactClient() {
                       <span className="text-[10px] font-mono text-[#DDA15E] uppercase rtl:normal-case tracking-wider rtl:tracking-normal block font-bold">
                         {t("contact.emailCardLabel")}
                       </span>
-                      <span dir="ltr" className="font-semibold text-sm sm:text-base text-white group-hover:text-[#DDA15E] transition-colors truncate block">
+                      <span dir="ltr" className="font-semibold text-sm sm:text-base text-white group-hover:text-[#DDA15E] transition-colors break-all sm:break-normal sm:truncate block">
                         {personalInfo.email}
                       </span>
                     </div>
@@ -422,7 +441,7 @@ export function ContactClient() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-[11px] font-mono text-gray-300 hover:text-[#DDA15E] transition-colors shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-[11px] font-mono text-gray-300 hover:text-[#DDA15E] transition-colors shrink-0 cursor-pointer"
                   >
                     {emailCopied ? (
                       <>
@@ -457,7 +476,7 @@ export function ContactClient() {
                     href={personalInfo.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -467,7 +486,7 @@ export function ContactClient() {
                     href={personalInfo.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 hover:text-[#DDA15E] text-gray-300 font-mono text-xs font-semibold transition-all"
                   >
                     <Linkedin className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
@@ -477,21 +496,21 @@ export function ContactClient() {
                     href={personalInfo.cvUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-[#DDA15E]/40 hover:border-[#DDA15E] text-[#E9B97E] font-mono text-xs font-bold transition-all"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] border border-[#DDA15E]/40 hover:border-[#DDA15E] text-[#E9B97E] font-mono text-xs font-bold transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{t("hero.downloadResume")}</span>
                   </a>
                 </div>
-              </motion.div>
+              </m.div>
 
               {/* Right Column (7 cols): Inquiry & Scope Composer */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.45, delay: 0.08 }}
-                className="lg:col-span-7 p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#090D10]/85 border border-white/10 shadow-2xl space-y-6"
+                className="lg:col-span-7 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#090D10]/85 border border-white/10 shadow-2xl space-y-6"
               >
                 <h3 className="font-display text-2xl font-bold text-white">
                   {t("contact.formTitle")}
@@ -522,7 +541,7 @@ export function ContactClient() {
                               key={scope.id}
                               type="button"
                               onClick={() => setSelectedScope(scope.id)}
-                              className={`min-h-[36px] px-3.5 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer border ${
+                              className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer border ${
                                 isActive
                                   ? "bg-[#152129] border-[#DDA15E]/65 text-[#DDA15E] font-bold"
                                   : "bg-[#10171D]/70 border-white/10 text-gray-300 hover:border-white/25"
@@ -548,7 +567,7 @@ export function ContactClient() {
                               key={eng.id}
                               type="button"
                               onClick={() => setSelectedEngagement(eng.id)}
-                              className={`min-h-[36px] px-3.5 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer border ${
+                              className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer border ${
                                 isActive
                                   ? "bg-[#152129] border-[#2A6F7D] text-[#98C1C9] font-bold"
                                   : "bg-[#10171D]/70 border-white/10 text-gray-300 hover:border-white/25"
@@ -563,45 +582,60 @@ export function ContactClient() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2">
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2"
+                        >
                           {t("contact.nameLabel")}
                         </label>
                         <input
+                          id="contact-name"
                           type="text"
+                          autoComplete="name"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder={t("contact.namePlaceholder")}
-                          className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors"
+                          className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-base sm:text-sm transition-colors"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2">
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2"
+                        >
                           {t("contact.emailLabel")}
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
+                          autoComplete="email"
+                          dir="ltr"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder={t("contact.emailPlaceholder")}
-                          className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors"
+                          className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-base sm:text-sm rtl:text-end transition-colors"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2">
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-[10px] font-mono font-bold text-gray-400 uppercase rtl:normal-case tracking-wider rtl:tracking-normal mb-2"
+                      >
                         {t("contact.messageLabel")}
                       </label>
                       <textarea
+                        id="contact-message"
                         required
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder={t("contact.messagePlaceholder")}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-sm transition-colors resize-none"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0C1319] border border-white/10 focus:border-[#DDA15E] focus:outline-none text-white text-base sm:text-sm transition-colors resize-none"
                       />
                     </div>
 
@@ -626,7 +660,7 @@ export function ContactClient() {
                     </div>
                   </form>
                 )}
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </section>
@@ -637,7 +671,7 @@ export function ContactClient() {
         <section id="faq" className="relative section-spacing shell-container space-y-10">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-3 text-[11px] font-mono uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal text-[#DDA15E]">
-              <span className="w-7 h-px bg-gradient-to-r from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
+              <span className="w-7 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E]/70 to-transparent" aria-hidden="true" />
               <span>{t("contactPage.faqEyebrow")}</span>
             </div>
 
@@ -681,16 +715,16 @@ export function ContactClient() {
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <p className="px-2 sm:px-4 ps-12 sm:ps-14 pb-6 text-sm text-gray-300 font-light leading-relaxed max-w-3xl">
+                        <p className="px-2 sm:px-4 sm:ps-14 pb-6 text-sm text-gray-300 font-light leading-relaxed max-w-3xl">
                           {item.a}
                         </p>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>

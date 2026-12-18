@@ -404,4 +404,26 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
 
     assert.match(codeBlock, /min-h-\[40px\] sm:min-h-\[32px\]/);
   });
+
+  it("enforces Phase 6 /contact & legal LazyMotion, runway gating, form a11y, and .shell-container parity", () => {
+    const contact = readSrc("src/app/contact/ContactClient.tsx");
+    const legal = readSrc("src/components/shared/LegalDocumentLayout.tsx");
+
+    assert.doesNotMatch(contact, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+    assert.match(contact, /useStickyRunwayEnabled/);
+    assert.match(contact, /htmlFor="contact-name"/);
+    assert.match(contact, /htmlFor="contact-email"/);
+    assert.match(contact, /htmlFor="contact-message"/);
+    assert.match(contact, /text-base sm:text-sm/);
+    assert.match(contact, /disableForReducedMotion:\s*true/);
+    assert.match(contact, /scroll-mt-16/);
+    assert.match(contact, /rtl:bg-gradient-to-l/);
+    assert.match(contact, /rtl:-scale-x-100/);
+
+    assert.match(legal, /shell-container/);
+    assert.doesNotMatch(legal, /max-w-7xl/);
+    assert.match(legal, /lg:max-h-\[calc\(100dvh-7rem\)\]/);
+    assert.match(legal, /rtl:-scale-x-100/);
+    assert.match(legal, /dir=\{copied \? undefined : "ltr"\}/);
+  });
 });
