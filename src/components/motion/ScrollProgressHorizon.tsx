@@ -18,7 +18,7 @@ export const ScrollProgressHorizon = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 inset-x-0 z-50 h-[2px] bg-white/[0.04]"
+      className="pointer-events-none fixed top-0 inset-x-0 z-[60] h-[2px] bg-white/[0.04]"
     >
       <m.div
         style={{ scaleX: smoothScaleX }}

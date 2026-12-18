@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { BrandLogo } from "@/components/icons/BrandLogo";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { AmbientAudioPlayer } from "@/components/ui/AmbientAudioPlayer";
 import { useTranslation } from "@/context/LanguageContext";
 
@@ -29,7 +28,15 @@ export const Navbar = () => {
   const pathname = usePathname();
   const { locale, toggleLocale, t } = useTranslation();
   const [contactPopoverOpen, setContactPopoverOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuState, setMenuState] = useState<{ open: boolean; pathname: string }>({
+    open: false,
+    pathname,
+  });
+  const mobileMenuOpen = menuState.open && menuState.pathname === pathname;
+
+  const setMobileMenuOpen = (open: boolean) => {
+    setMenuState({ open, pathname });
+  };
 
   const contactRef = useRef<HTMLDivElement | null>(null);
 
@@ -43,6 +50,18 @@ export const Navbar = () => {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen && !contactPopoverOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuState((prev) => ({ ...prev, open: false }));
+        setContactPopoverOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen, contactPopoverOpen]);
 
   const primaryLinks = [
     { name: t("nav.home"), href: "/", icon: Home },
@@ -75,30 +94,35 @@ export const Navbar = () => {
     {
       name: t("nav.whatsappDirect"),
       desc: personalInfo.phone,
+      isLtr: true,
       href: whatsappUrl,
       icon: Whatsapp,
     },
     {
       name: t("nav.linkedinProfile"),
       desc: t("nav.linkedinDesc"),
+      isLtr: false,
       href: personalInfo.linkedinUrl,
       icon: Linkedin,
     },
     {
       name: t("nav.githubRepos"),
       desc: t("nav.githubDesc"),
+      isLtr: false,
       href: personalInfo.githubUrl,
       icon: Github,
     },
     {
       name: t("nav.emailInbox"),
       desc: personalInfo.email,
+      isLtr: true,
       href: `mailto:${personalInfo.email}`,
       icon: Mail,
     },
     {
       name: t("nav.downloadCV"),
       desc: t("nav.cvDesc"),
+      isLtr: false,
       href: personalInfo.cvUrl,
       icon: Download,
     },
@@ -106,7 +130,6 @@ export const Navbar = () => {
 
   return (
     <>
-      <ScrollProgress />
       <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-3.5 pointer-events-none">
         <div className="shell-container pointer-events-auto">
           {/* Unified Architectural Floating Topbar */}
@@ -134,7 +157,7 @@ export const Navbar = () => {
             {/* Center Editorial Text Navigation (Desktop) */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden md:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1"
             >
               {primaryLinks.map((link) => {
                 const isActive = isLinkActive(link.href);
@@ -143,7 +166,7 @@ export const Navbar = () => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative flex items-center gap-1.5 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-[13px] font-medium transition-colors z-10 ${
+                    className={`relative flex items-center gap-1.5 px-3.5 xl:px-4 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors z-10 ${
                       isActive ? "text-white font-semibold" : "text-gray-400 hover:text-gray-100"
                     }`}
                   >
@@ -168,7 +191,7 @@ export const Navbar = () => {
             </nav>
 
             {/* Right Controls Dock (Language, Audio, Connect — Zero CLI Clutter) */}
-            <div className="hidden md:flex items-center gap-1.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={toggleLocale}
@@ -209,7 +232,7 @@ export const Navbar = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 rtl:right-auto rtl:left-0 mt-3 w-80 bg-[#10171D] border border-white/15 rounded-3xl p-4 shadow-2xl backdrop-blur-2xl space-y-3 z-50 ring-1 ring-black/50"
+                      className="absolute top-full end-0 mt-3 w-80 max-h-[calc(100dvh-6rem)] overflow-y-auto bg-[#10171D] border border-white/15 rounded-3xl p-4 shadow-2xl backdrop-blur-2xl space-y-3 z-50 ring-1 ring-black/50"
                     >
                       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                         <span className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-wider">
@@ -240,13 +263,18 @@ export const Navbar = () => {
                                   <div className="text-xs font-mono font-bold text-white group-hover/item:text-[#DDA15E] transition-colors">
                                     {chan.name}
                                   </div>
-                                  <div className="text-[10px] text-gray-400 font-mono truncate max-w-[160px]">
+                                  <div
+                                    dir={chan.isLtr ? "ltr" : undefined}
+                                    className={`text-[10px] text-gray-400 font-mono truncate max-w-[160px] ${
+                                      chan.isLtr ? "rtl:text-end" : ""
+                                    }`}
+                                  >
                                     {chan.desc}
                                   </div>
                                 </div>
                               </div>
 
-                              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white transition-colors" />
+                              <ExternalLink className="w-3.5 h-3.5 text-gray-500 group-hover/item:text-white transition-colors rtl:-scale-x-100 shrink-0" />
                             </a>
                           );
                         })}
@@ -257,12 +285,12 @@ export const Navbar = () => {
               </div>
             </div>
 
-            {/* Mobile Navigation Controls & Language Switcher */}
-            <div className="md:hidden flex items-center gap-1.5">
+            {/* Mobile & Tablet Navigation Controls & Language Switcher */}
+            <div className="lg:hidden flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-full bg-white/[0.04] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-white font-mono text-xs transition-colors cursor-pointer shrink-0"
+                className="flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-white/[0.04] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-white font-mono text-xs transition-colors cursor-pointer shrink-0"
                 title="Switch Language (EN / AR)"
                 aria-label="Switch Language"
               >
@@ -273,8 +301,9 @@ export const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 min-h-[38px] min-w-[38px] flex items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-gray-300 hover:text-white cursor-pointer"
+                className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-gray-300 hover:text-white cursor-pointer"
                 aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#DDA15E]" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -282,7 +311,23 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Categorized Drawer */}
+        {/* Mobile & Tablet Drawer Backdrop */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <m.button
+              type="button"
+              aria-label="Close navigation menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[-1] pointer-events-auto cursor-default"
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Mobile & Tablet Categorized Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <m.div
@@ -290,9 +335,9 @@ export const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="md:hidden pointer-events-auto mt-2.5 shell-container"
+              className="lg:hidden pointer-events-auto mt-2.5 shell-container"
             >
-              <div className="bg-[#10171D]/95 border border-white/10 rounded-2xl p-5 backdrop-blur-2xl shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+              <div className="bg-[#10171D]/95 border border-white/10 rounded-2xl p-5 backdrop-blur-2xl shadow-2xl space-y-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto">
                 <div className="grid grid-cols-2 gap-2">
                   {primaryLinks.map((link, idx) => {
                     const Icon = link.icon;
@@ -349,7 +394,7 @@ export const Navbar = () => {
                     <button
                       type="button"
                       onClick={toggleLocale}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-white/10 text-gray-200 hover:text-white font-mono text-xs font-bold active:scale-95 transition-all"
+                      className="flex items-center gap-2 px-4 min-h-[44px] rounded-full bg-white/5 border border-white/10 text-gray-200 hover:text-white font-mono text-xs font-bold active:scale-95 transition-all cursor-pointer"
                     >
                       <Languages className="w-4 h-4 text-[#DDA15E]" />
                       <span>{locale === "en" ? "العربية (AR)" : "English (EN)"}</span>
@@ -363,7 +408,7 @@ export const Navbar = () => {
                       href={personalInfo.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#DDA15E]"
+                      className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#DDA15E]"
                       aria-label="GitHub Profile"
                     >
                       <Github className="w-4 h-4" />
@@ -372,7 +417,7 @@ export const Navbar = () => {
                       href={personalInfo.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#DDA15E]"
+                      className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#DDA15E]"
                       aria-label="LinkedIn Profile"
                     >
                       <Linkedin className="w-4 h-4" />
@@ -383,7 +428,7 @@ export const Navbar = () => {
                     href={personalInfo.cvUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full text-center py-2.5 text-xs font-mono font-bold text-black bg-[#DDA15E] hover:bg-[#E9B97E] rounded-full shadow-md transition-all block"
+                    className="w-full min-h-[44px] flex items-center justify-center text-xs font-mono font-bold text-black bg-[#DDA15E] hover:bg-[#E9B97E] rounded-full shadow-md transition-all"
                   >
                     {t("nav.resume")}
                   </a>

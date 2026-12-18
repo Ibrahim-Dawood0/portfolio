@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useReducedMotion } from "framer-motion";
 import {
   computeViewportSnapshot,
   DEFAULT_VIEWPORT_SNAPSHOT,
@@ -46,6 +47,9 @@ function snapshotsEqual(a: ViewportSnapshot, b: ViewportSnapshot): boolean {
     a.pointer === b.pointer &&
     a.hasTouch === b.hasTouch &&
     a.isCompactPhone === b.isCompactPhone &&
+    a.isShortViewport === b.isShortViewport &&
+    a.isCompactHeight === b.isCompactHeight &&
+    a.canUseStickyRunway === b.canUseStickyRunway &&
     a.isHydrated === b.isHydrated
   );
 }
@@ -66,6 +70,8 @@ function ensureStoreAttached() {
 
   const mqls: MediaQueryList[] = [
     ...BOUNDARY_WIDTHS.map((px) => window.matchMedia(`(min-width: ${px}px)`)),
+    window.matchMedia("(max-height: 759px)"),
+    window.matchMedia("(max-height: 679px)"),
     window.matchMedia("(pointer: coarse)"),
     window.matchMedia("(orientation: portrait)"),
   ];
@@ -132,6 +138,17 @@ export function useResponsiveScaleValue<T>(
 export function useAdaptiveDeviceValue<T>(map: ResponsiveDeviceMap<T>): T {
   const { device } = useViewport();
   return pickByDevice(device, map);
+}
+
+/**
+ * Single source of truth for enabling tall sticky scroll runways.
+ * Disabled on mobile, coarse-pointer tablets, short-height laptops (<760px),
+ * SSR pre-hydration, and users requesting reduced motion.
+ */
+export function useStickyRunwayEnabled(): boolean {
+  const { canUseStickyRunway } = useViewport();
+  const prefersReducedMotion = useReducedMotion();
+  return canUseStickyRunway && !prefersReducedMotion;
 }
 
 export type { SizeScale, DeviceType, ViewportSnapshot };

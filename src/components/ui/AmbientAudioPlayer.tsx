@@ -13,7 +13,7 @@ export const AmbientAudioPlayer = () => {
       onClick={toggleAudio}
       title={isPlaying ? "Mute Background Music" : "Play Background Music"}
       aria-label={isPlaying ? "Mute Background Music" : "Play Background Music"}
-      className="group relative flex items-center gap-1.5 p-2 rounded-full bg-[#10171D]/90 hover:bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 backdrop-blur-xl text-xs font-mono transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
+      className="group relative flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] lg:min-h-[34px] lg:min-w-[34px] p-2 rounded-full bg-[#10171D]/90 hover:bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/60 backdrop-blur-xl text-xs font-mono transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
     >
       <div className="relative flex items-center justify-center w-4 h-4 text-[#DDA15E]">
         {isPlaying ? (

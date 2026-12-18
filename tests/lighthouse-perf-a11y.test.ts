@@ -237,4 +237,40 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     assert.doesNotMatch(choreography, /\[0\.55,\s*1\]/);
     assert.match(choreography, /\[0\.94,\s*1\]/);
   });
+
+  it("enforces Phase 0 global adaptive foundation, CSS layers, and hardened shared chrome", () => {
+    const css = readSrc("src/app/globals.css");
+    const navbar = readSrc("src/components/shared/Navbar.tsx");
+    const rightNav = readSrc("src/components/shared/RightSectionNav.tsx");
+    const footer = readSrc("src/components/shared/Footer.tsx");
+    const cursor = readSrc("src/components/ui/CustomCursor.tsx");
+    const aurora = readSrc("src/components/ui/AuroraBackground.tsx");
+
+    assert.match(css, /@layer components\s*\{[\s\S]*\.shell-container/);
+    assert.match(css, /\.no-scrollbar/);
+    assert.match(css, /@keyframes marquee-scroll-rtl/);
+    assert.match(css, /@media \(hover: hover\)/);
+
+    assert.doesNotMatch(navbar, /<ScrollProgress\s*\/>/);
+    assert.match(navbar, /className="hidden lg:flex items-center gap-1"/);
+    assert.match(navbar, /max-h-\[calc\(100dvh-5\.5rem\)\]/);
+    assert.match(navbar, /whitespace-nowrap/);
+
+    assert.doesNotMatch(rightNav, /dir="ltr"/);
+    assert.match(rightNav, /end-4 2xl:end-8/);
+    assert.match(rightNav, /rtl:tracking-normal/);
+    assert.match(rightNav, /id:\s*"contact-pitch"/);
+    assert.match(rightNav, /passive:\s*true/);
+
+    assert.match(footer, /sm:grid-cols-3 lg:grid-cols-12/);
+    assert.match(footer, /rtl:-scale-x-100/);
+
+    assert.doesNotMatch(cursor, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
+    assert.match(cursor, /pointermove/);
+    assert.match(cursor, /pointerleave/);
+    assert.match(cursor, /useMotionValue/);
+
+    assert.match(aurora, /min\(72vh,90vw\)/);
+    assert.match(aurora, /shouldReseed/);
+  });
 });

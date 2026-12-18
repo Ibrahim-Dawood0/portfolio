@@ -102,7 +102,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-[#DDA15E]/20 group"
                 >
                   <span>{t("footer.startProject")}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                 </Link>
 
                 <a
@@ -120,23 +120,25 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#10171D]/80 border border-white/10 hover:border-[#DDA15E]/50 font-mono text-xs text-gray-300 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full bg-[#10171D]/80 border border-white/10 hover:border-[#DDA15E]/50 font-mono text-xs text-gray-300 hover:text-white transition-colors cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 text-[#DDA15E]" />
                 )}
-                <span>{copied ? t("footer.emailCopied") : personalInfo.email}</span>
+                <span dir={copied ? undefined : "ltr"}>
+                  {copied ? t("footer.emailCopied") : personalInfo.email}
+                </span>
               </button>
             </div>
           </EditorialFadeRise>
         )}
 
         {/* Clean 12-Col Architectural Sitemap */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-white/10 pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12 gap-10 border-b border-white/10 pb-12">
           {/* Brand Column (5 cols) */}
-          <div className="sm:col-span-2 lg:col-span-5 space-y-4">
+          <div className="sm:col-span-3 lg:col-span-5 space-y-4">
             <Link
               href="/"
               dir="ltr"
@@ -167,7 +169,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               <span className="text-white/20">·</span>
               <span>
                 {t("footer.localTime")}{" "}
-                <strong className="text-gray-200 font-semibold">
+                <strong dir="ltr" className="text-gray-200 font-semibold inline-block">
                   {cairoTime || "EET"}
                 </strong>
               </span>
@@ -176,32 +178,32 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Pages Column (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.navigation")}
             </p>
-            <ul className="space-y-2.5 text-sm font-mono">
+            <ul className="space-y-0.5 sm:space-y-2.5 text-sm font-mono">
               <li>
-                <Link href="/" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
                   {t("footer.home")}
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/work" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
                   {t("footer.work")}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/about" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
                   {t("footer.about")}
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/blog" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
                   {t("footer.blog")}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/contact" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
                   {t("nav.contactLink")}
                 </Link>
               </li>
@@ -210,28 +212,29 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Flagship Work Column (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.caseStudies")}
             </p>
-            <ul className="space-y-2.5 text-sm font-mono">
+            <ul className="space-y-0.5 sm:space-y-2.5 text-sm font-mono">
               <li>
-                <Link href="/project/mot7km" className="text-gray-400 hover:text-white transition-colors">
-                  Mot7km (F&amp;B SaaS &amp; POS)
+                <Link href="/project/mot7km" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
+                  <span dir="ltr">Mot7km (F&amp;B SaaS &amp; POS)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/project/studysync" className="text-gray-400 hover:text-white transition-colors">
-                  StudySync (Academic AI)
+                <Link href="/project/studysync" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
+                  <span dir="ltr">StudySync (Academic AI)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/project/noorak" className="text-gray-400 hover:text-white transition-colors">
-                  Noorak (نُورَك)
+                <Link href="/project/noorak" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
+                  <span dir="ltr">Noorak</span>
+                  <span className="ms-1.5 text-gray-500">(نُورَك)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/project/donors-management" className="text-gray-400 hover:text-white transition-colors">
-                  Donation Ecosystem
+                <Link href="/project/donors-management" className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors">
+                  <span dir="ltr">Donation Ecosystem</span>
                 </Link>
               </li>
             </ul>
@@ -239,16 +242,16 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
 
           {/* Direct Channels Column (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase tracking-[0.2em]">
+            <p className="font-mono text-xs font-bold text-[#DDA15E] uppercase rtl:normal-case tracking-[0.2em] rtl:tracking-normal">
               {t("footer.connectLabel")}
             </p>
-            <ul className="space-y-2.5 text-sm font-mono">
+            <ul className="space-y-0.5 sm:space-y-2.5 text-sm font-mono">
               <li>
                 <a
                   href={personalInfo.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors"
                 >
                   <Github className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>GitHub</span>
@@ -259,7 +262,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   href={personalInfo.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>LinkedIn</span>
@@ -270,7 +273,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
                   href={personalInfo.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-400 hover:text-white transition-colors"
                 >
                   <Download className="w-3.5 h-3.5 text-[#DDA15E]" />
                   <span>{t("footer.cvPdf")}</span>
@@ -295,7 +298,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
             >
               <Link
                 href="/privacy"
-                className="text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
               >
                 {t("footer.privacyPolicy")}
               </Link>
@@ -304,7 +307,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               </span>
               <Link
                 href="/terms"
-                className="text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
               >
                 {t("footer.termsOfUse")}
               </Link>
@@ -314,7 +317,7 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E] text-gray-300 hover:text-[#DDA15E] transition-all active:scale-95 cursor-pointer"
           >
             <span>{t("footer.backToTop")}</span>
             <ArrowUp className="w-3.5 h-3.5 text-[#DDA15E]" />

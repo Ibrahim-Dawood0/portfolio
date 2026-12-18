@@ -81,15 +81,24 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
     };
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const shouldReseed =
+        particles.length === 0 ||
+        Math.abs(nextWidth - width) > 20 ||
+        Math.abs(nextHeight - height) > 140;
+
+      width = nextWidth;
+      height = nextHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles();
+      if (shouldReseed) {
+        initParticles();
+      }
     };
 
     const updateScrollOrbs = () => {
@@ -242,7 +251,7 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
       <div
         ref={goldOrbRef}
         aria-hidden="true"
-        className="pointer-events-none fixed right-[4%] top-[8%] z-0 h-[72vh] w-[72vh] will-change-transform"
+        className="pointer-events-none fixed right-[4%] top-[8%] z-0 h-[min(72vh,90vw)] w-[min(72vh,90vw)] will-change-transform"
         style={{
           background:
             "radial-gradient(circle closest-side at 50% 50%, rgba(221, 161, 94, 0.14) 0%, rgba(221, 161, 94, 0.05) 45%, transparent 100%)",
@@ -253,7 +262,7 @@ export const AuroraBackground = ({ children }: { children?: React.ReactNode }) =
       <div
         ref={petrolOrbRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-[2%] bottom-[6%] z-0 h-[68vh] w-[68vh] will-change-transform"
+        className="pointer-events-none fixed left-[2%] bottom-[6%] z-0 h-[min(68vh,86vw)] w-[min(68vh,86vw)] will-change-transform"
         style={{
           background:
             "radial-gradient(circle closest-side at 50% 50%, rgba(42, 111, 125, 0.18) 0%, rgba(42, 111, 125, 0.06) 46%, transparent 100%)",

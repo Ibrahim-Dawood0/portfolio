@@ -15,6 +15,12 @@ export const BREAKPOINTS = {
   xxl: 1536,
 } as const;
 
+/** Viewport height thresholds for gating tall sticky scroll runways. */
+export const HEIGHT_BREAKPOINTS = {
+  compact: 680,
+  short: 760,
+} as const;
+
 /** Per-device internal sub-scale thresholds (SM / MD / LG / XL / XXL inside each device). */
 export const DEVICE_SUB_SCALES: Record<
   DeviceType,
@@ -58,6 +64,9 @@ export interface ViewportSnapshot {
   isMobile: boolean;
   isTablet: boolean;
   isDesktop: boolean;
+  isShortViewport: boolean;
+  isCompactHeight: boolean;
+  canUseStickyRunway: boolean;
   isHydrated: boolean;
 }
 
@@ -75,6 +84,9 @@ export const DEFAULT_VIEWPORT_SNAPSHOT: ViewportSnapshot = {
   isMobile: false,
   isTablet: false,
   isDesktop: true,
+  isShortViewport: false,
+  isCompactHeight: false,
+  canUseStickyRunway: false,
   isHydrated: false,
 };
 
@@ -119,6 +131,9 @@ export function computeViewportSnapshot(
   const tier = resolveGlobalTier(width);
   const deviceScale = resolveDeviceSubScale(device, width);
   const orientation: OrientationType = height >= width ? "portrait" : "landscape";
+  const isShortViewport = height < HEIGHT_BREAKPOINTS.short;
+  const isCompactHeight = height < HEIGHT_BREAKPOINTS.compact;
+  const canUseStickyRunway = isHydrated && device === "desktop" && !isShortViewport;
 
   return {
     width,
@@ -133,6 +148,9 @@ export function computeViewportSnapshot(
     isMobile: device === "mobile",
     isTablet: device === "tablet",
     isDesktop: device === "desktop",
+    isShortViewport,
+    isCompactHeight,
+    canUseStickyRunway,
     isHydrated,
   };
 }

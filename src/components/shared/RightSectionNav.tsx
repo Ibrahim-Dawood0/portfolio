@@ -51,6 +51,7 @@ export const RightSectionNav = () => {
       ];
     } else if (pathname === "/contact") {
       return [
+        { id: "contact-pitch", label: t("rightNav.intro") },
         { id: "contact-form", label: t("rightNav.inquiry") },
         { id: "faq", label: t("rightNav.faq") },
       ];
@@ -84,7 +85,7 @@ export const RightSectionNav = () => {
       for (const section of sections) {
         const el = document.getElementById(section.id);
         if (el) {
-          const top = el.offsetTop;
+          const top = el.getBoundingClientRect().top + window.scrollY;
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
             setActiveSection(section.id);
@@ -94,7 +95,7 @@ export const RightSectionNav = () => {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [sections]);
 
@@ -117,8 +118,7 @@ export const RightSectionNav = () => {
   return (
     <nav
       aria-label="Floating section navigation"
-      className="fixed top-1/2 -translate-y-1/2 right-5 2xl:right-10 z-40 hidden xl:flex flex-col gap-3.5 items-end pointer-events-auto dir-ltr"
-      dir="ltr"
+      className="fixed top-1/2 -translate-y-1/2 end-4 2xl:end-8 z-40 hidden xl:flex flex-col gap-3.5 items-end pointer-events-auto"
     >
       {sections.map((sec) => {
         const isActive = currentActive === sec.id;
@@ -130,10 +130,10 @@ export const RightSectionNav = () => {
             className="group flex items-center justify-end gap-2.5 py-0.5 cursor-pointer"
           >
             <span
-              className={`whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 ${
+              className={`whitespace-nowrap font-mono text-[10px] font-semibold uppercase rtl:normal-case tracking-[0.22em] rtl:tracking-normal px-2.5 py-1 rounded-full bg-[#090D10]/95 backdrop-blur-md border border-white/10 shadow-lg min-[1840px]:px-0 min-[1840px]:py-0 min-[1840px]:rounded-none min-[1840px]:bg-transparent min-[1840px]:backdrop-blur-none min-[1840px]:border-0 min-[1840px]:shadow-none transition-all duration-300 ${
                 isActive
-                  ? "text-[#DDA15E] opacity-100 translate-x-0"
-                  : "text-[#94A3B8] opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0"
+                  ? "text-[#DDA15E] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 translate-x-2 rtl:-translate-x-2 group-hover:translate-x-0 group-focus-visible:translate-x-0 min-[1840px]:opacity-100 min-[1840px]:translate-x-0"
+                  : "text-[#94A3B8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 translate-x-2 rtl:-translate-x-2 group-hover:translate-x-0 group-focus-visible:translate-x-0"
               }`}
             >
               {sec.label}
@@ -151,7 +151,7 @@ export const RightSectionNav = () => {
                 <m.span
                   layoutId="rightSectionActiveIndicator"
                   transition={{ type: "spring", stiffness: 280, damping: 28 }}
-                  className="absolute inset-y-0 right-0 w-7 h-[2px] my-auto rounded-full bg-gradient-to-l from-[#DDA15E] to-[#E9B97E] shadow-[0_0_10px_rgba(221,161,94,0.65)]"
+                  className="absolute inset-y-0 end-0 w-7 h-[2px] my-auto rounded-full bg-gradient-to-l rtl:bg-gradient-to-r from-[#DDA15E] to-[#E9B97E] shadow-[0_0_10px_rgba(221,161,94,0.65)]"
                 />
               )}
             </span>

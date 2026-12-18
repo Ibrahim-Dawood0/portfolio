@@ -23,12 +23,16 @@ export const ResponsiveProvider = ({ children }: { children: React.ReactNode }) 
     html.dataset.deviceScale = viewport.deviceScale;
     html.dataset.pointer = viewport.pointer;
     html.dataset.orientation = viewport.orientation;
+    html.dataset.shortViewport = viewport.isShortViewport ? "true" : "false";
+    html.dataset.stickyRunway = viewport.canUseStickyRunway ? "true" : "false";
   }, [
     viewport.device,
     viewport.tier,
     viewport.deviceScale,
     viewport.pointer,
     viewport.orientation,
+    viewport.isShortViewport,
+    viewport.canUseStickyRunway,
   ]);
 
   return (

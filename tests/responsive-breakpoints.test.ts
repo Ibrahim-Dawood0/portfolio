@@ -58,4 +58,32 @@ describe("Responsive Breakpoints & Adaptive Tier Matrix", () => {
     const cascadeScale = pickByScale("md", { base: 14, sm: 12 });
     assert.equal(cascadeScale, 12);
   });
+
+  it("computes height awareness and gates sticky scroll runways cleanly", () => {
+    const laptopShort = computeViewportSnapshot(1536, 760, false, false, true);
+    assert.equal(laptopShort.isShortViewport, false);
+    assert.equal(laptopShort.isCompactHeight, false);
+    assert.equal(laptopShort.canUseStickyRunway, true);
+
+    const laptopScaledShort = computeViewportSnapshot(1536, 720, false, false, true);
+    assert.equal(laptopScaledShort.isShortViewport, true);
+    assert.equal(laptopScaledShort.isCompactHeight, false);
+    assert.equal(laptopScaledShort.canUseStickyRunway, false);
+
+    const laptopCompact = computeViewportSnapshot(1280, 660, false, false, true);
+    assert.equal(laptopCompact.isShortViewport, true);
+    assert.equal(laptopCompact.isCompactHeight, true);
+    assert.equal(laptopCompact.canUseStickyRunway, false);
+
+    const ipadLandscape = computeViewportSnapshot(1180, 820, true, true, true);
+    assert.equal(ipadLandscape.device, "tablet");
+    assert.equal(ipadLandscape.canUseStickyRunway, false);
+
+    const fullHd = computeViewportSnapshot(1920, 1080, false, false, true);
+    assert.equal(fullHd.isShortViewport, false);
+    assert.equal(fullHd.canUseStickyRunway, true);
+
+    const ssrSnap = computeViewportSnapshot(1280, 800, false, false, false);
+    assert.equal(ssrSnap.canUseStickyRunway, false);
+  });
 });
