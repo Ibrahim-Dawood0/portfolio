@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { m, useScroll, useSpring, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 /**
  * Luxury Editorial architectural horizon divider placed between major sections.
@@ -10,6 +10,7 @@ import { m, useScroll, useSpring, useTransform } from "framer-motion";
  */
 export const SectionTransitionBridge = () => {
   const bridgeRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: bridgeRef,
@@ -36,38 +37,49 @@ export const SectionTransitionBridge = () => {
       aria-hidden="true"
       className="relative w-full h-9 sm:h-10 flex items-center justify-center overflow-hidden pointer-events-none select-none"
     >
-      {/* Subtle Petrol-Gold Threshold Atmospheric Wash */}
-      <m.div
-        style={{ opacity: washOpacity }}
-        className="absolute inset-0"
-        initial={false}
-      >
-        <div
-          className="h-full w-full"
-          style={{
-            background:
-              "radial-gradient(ellipse 48% 100% at 50% 50%, rgba(221,161,94,0.16) 0%, rgba(42,111,125,0.09) 55%, transparent 82%)",
-          }}
-        />
-      </m.div>
+      {prefersReducedMotion ? (
+        <>
+          <div className="w-full max-w-[92%] h-px opacity-55 bg-gradient-to-r from-transparent via-[#DDA15E]/80 to-transparent" />
+          <div className="absolute flex items-center justify-center w-3 h-3 rotate-45 border border-[#DDA15E]/70 bg-[#090D10]">
+            <span className="w-1 h-1 bg-[#DDA15E]" />
+          </div>
+        </>
+      ) : (
+        <>
+          {/* Subtle Petrol-Gold Threshold Atmospheric Wash */}
+          <m.div
+            style={{ opacity: washOpacity }}
+            className="absolute inset-0"
+            initial={false}
+          >
+            <div
+              className="h-full w-full"
+              style={{
+                background:
+                  "radial-gradient(ellipse 48% 100% at 50% 50%, rgba(221,161,94,0.16) 0%, rgba(42,111,125,0.09) 55%, transparent 82%)",
+              }}
+            />
+          </m.div>
 
-      {/* Center-Out 1px Architectural Horizon Hairline */}
-      <m.div
-        style={{ scaleX: lineScaleX, opacity: lineOpacity }}
-        className="w-full max-w-[92%] h-px bg-gradient-to-r from-transparent via-[#DDA15E]/80 to-transparent"
-      />
+          {/* Center-Out 1px Architectural Horizon Hairline */}
+          <m.div
+            style={{ scaleX: lineScaleX, opacity: lineOpacity }}
+            className="w-full max-w-[92%] h-px bg-gradient-to-r from-transparent via-[#DDA15E]/80 to-transparent"
+          />
 
-      {/* Precision Geometric Diamond Emblem */}
-      <m.div
-        style={{
-          rotate: diamondRotate,
-          scale: diamondScale,
-          opacity: diamondOpacity,
-        }}
-        className="absolute flex items-center justify-center w-3 h-3 border border-[#DDA15E]/85 bg-[#090D10]"
-      >
-        <span className="w-1 h-1 bg-[#DDA15E]" />
-      </m.div>
+          {/* Precision Geometric Diamond Emblem */}
+          <m.div
+            style={{
+              rotate: diamondRotate,
+              scale: diamondScale,
+              opacity: diamondOpacity,
+            }}
+            className="absolute flex items-center justify-center w-3 h-3 border border-[#DDA15E]/85 bg-[#090D10]"
+          >
+            <span className="w-1 h-1 bg-[#DDA15E]" />
+          </m.div>
+        </>
+      )}
     </div>
   );
 };
