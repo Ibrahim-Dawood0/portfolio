@@ -10,6 +10,10 @@ import {
   SYSTEM_DESIGN_DECISIONS,
   WORK_PROOF_METRICS,
 } from "../src/data/systemDesignData.ts";
+import {
+  PRIVACY_POLICY_DATA,
+  TERMS_OF_USE_DATA,
+} from "../src/data/legalData.ts";
 import { en } from "../src/i18n/locales/en.ts";
 import { ar } from "../src/i18n/locales/ar.ts";
 
@@ -133,5 +137,20 @@ describe("Content & Bilingual Locale Integrity", () => {
     assert.equal(WORK_PROOF_METRICS.length, 4);
     assert.equal(QA_DISCIPLINE_PILLARS.length, 4);
     assert.equal(HANDOVER_DELIVERABLES.length, 4);
+  });
+
+  it("provides complete bilingual Privacy Policy and Terms of Use clauses and summaries", () => {
+    for (const doc of [PRIVACY_POLICY_DATA, TERMS_OF_USE_DATA]) {
+      assert.equal(doc.summary.length, 3);
+      assert.equal(doc.clauses.length, 6);
+      assert.ok(doc.titleAr.trim().length > 0);
+      assert.ok(doc.subtitleAr.trim().length > 0);
+      for (const clause of doc.clauses) {
+        assert.ok(clause.titleEn.trim().length > 0);
+        assert.ok(clause.titleAr.trim().length > 0);
+        assert.ok(clause.bodyEn.trim().length > 0);
+        assert.ok(clause.bodyAr.trim().length > 0);
+      }
+    }
   });
 });

@@ -280,11 +280,36 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Back to Top */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-400">
-          <p>
-            © {new Date().getFullYear()} Ibrahim Dawood (Ibrahim Nasser Dawood). {t("footer.copyright")}
-          </p>
+        {/* Bottom Copyright, Legal Links & Back to Top */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-400">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-start">
+            <p>
+              © {new Date().getFullYear()} Ibrahim Dawood (Ibrahim Nasser Dawood). {t("footer.copyright")}
+            </p>
+            <span className="hidden sm:inline text-white/20" aria-hidden="true">
+              ·
+            </span>
+            <nav
+              aria-label={t("footer.legalNavAria")}
+              className="flex items-center gap-3"
+            >
+              <Link
+                href="/privacy"
+                className="text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
+              >
+                {t("footer.privacyPolicy")}
+              </Link>
+              <span className="text-white/20" aria-hidden="true">
+                ·
+              </span>
+              <Link
+                href="/terms"
+                className="text-gray-300 hover:text-[#DDA15E] transition-colors underline-offset-4 hover:underline"
+              >
+                {t("footer.termsOfUse")}
+              </Link>
+            </nav>
+          </div>
 
           <button
             type="button"

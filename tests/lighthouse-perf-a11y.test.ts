@@ -146,6 +146,25 @@ describe("Lighthouse Performance, LCP & Accessibility Regression Suite", () => {
     }
   });
 
+  it("wires Footer Privacy Policy and Terms of Use routes with LazyMotion and sticky-safe legal layout", () => {
+    const footer = readSrc("src/components/shared/Footer.tsx");
+    const legalLayout = readSrc("src/components/shared/LegalDocumentLayout.tsx");
+    const privacyPage = readSrc("src/app/privacy/page.tsx");
+    const termsPage = readSrc("src/app/terms/page.tsx");
+    const rightNav = readSrc("src/components/shared/RightSectionNav.tsx");
+
+    assert.match(footer, /href="\/privacy"/);
+    assert.match(footer, /href="\/terms"/);
+    assert.match(privacyPage, /PRIVACY_POLICY_DATA/);
+    assert.match(termsPage, /TERMS_OF_USE_DATA/);
+    assert.match(legalLayout, /overflow-x-clip/);
+    assert.match(legalLayout, /id="legal-summary"/);
+    assert.match(legalLayout, /id="legal-clauses"/);
+    assert.doesNotMatch(legalLayout, /from\s+["']framer-motion["'][\s\S]{0,40}\bmotion\b/);
+    assert.doesNotMatch(legalLayout, /\b(purple|violet|indigo|fuchsia)-/);
+    assert.match(rightNav, /pathname === "\/privacy" \|\| pathname === "\/terms"/);
+  });
+
   it("structures /project/[id] as Story-First Stepper followed by Technical Deep-Dive with LazyMotion", () => {
     const client = readSrc("src/features/project-detail/components/ProjectDetailClient.tsx");
     const story = readSrc("src/features/project-detail/components/CaseStoryStepper.tsx");

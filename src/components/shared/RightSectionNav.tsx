@@ -54,6 +54,11 @@ export const RightSectionNav = () => {
         { id: "contact-form", label: t("rightNav.inquiry") },
         { id: "faq", label: t("rightNav.faq") },
       ];
+    } else if (pathname === "/privacy" || pathname === "/terms") {
+      return [
+        { id: "legal-summary", label: t("rightNav.summary") },
+        { id: "legal-clauses", label: t("rightNav.clauses") },
+      ];
     } else if (pathname.startsWith("/project/")) {
       return [
         { id: "case-hero", label: t("rightNav.overview") },

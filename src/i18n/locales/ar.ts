@@ -775,6 +775,9 @@ export const ar = {
     copyEmail: "نسخ البريد",
     emailCopied: "تم النسخ!",
     cvPdf: "السيرة الذاتية (PDF)",
+    privacyPolicy: "سياسة الخصوصية",
+    termsOfUse: "شروط الاستخدام",
+    legalNavAria: "الروابط القانونية",
   },
   rightNav: {
     intro: "المقدمة",
@@ -809,6 +812,8 @@ export const ar = {
     codeDiffs: "الكود والأداء",
     qaSecurity: "الجودة والأمان",
     handover: "التسليم",
+    summary: "الملخص",
+    clauses: "البنود",
   },
   terminal: {
     welcomeTitle: "طرفية إبراهيم ناصر التفاعلية CLI v1.0.0",
@@ -968,5 +973,13 @@ export const ar = {
     scopeBackend: "منظومة متكاملة وBackend",
     scopeBackendHint: "Supabase · .NET / NestJS · لوحة ويب",
     primaryCta: "ناقش معمارية مشروعك",
+  },
+  legal: {
+    backHome: "العودة للرئيسية",
+    docSwitchAria: "التبديل بين الوثائق القانونية",
+    tocTitle: "محتويات الصفحة",
+    questionsTitle: "استفسار حول الخصوصية أو الشروط؟",
+    questionsDesc:
+      "هل لديك سؤال أو ترغب في حذف مراسلات سابقة بالبريد؟ تواصل معنا مباشرة.",
   },
 };

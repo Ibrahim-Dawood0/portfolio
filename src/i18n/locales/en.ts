@@ -775,6 +775,9 @@ export const en = {
     copyEmail: "Copy Email",
     emailCopied: "Copied!",
     cvPdf: "Résumé (PDF)",
+    privacyPolicy: "Privacy Policy",
+    termsOfUse: "Terms of Use",
+    legalNavAria: "Legal policies",
   },
   rightNav: {
     intro: "INTRO",
@@ -809,6 +812,8 @@ export const en = {
     codeDiffs: "60 FPS & CODE",
     qaSecurity: "QA & SECURITY",
     handover: "HANDOVER",
+    summary: "SUMMARY",
+    clauses: "CLAUSES",
   },
   terminal: {
     welcomeTitle: "Ibrahim Nasser Interactive CLI v1.0.0",
@@ -968,6 +973,14 @@ export const en = {
     scopeBackend: "Connected System & Backend",
     scopeBackendHint: "Supabase · .NET / NestJS · Web Dashboard",
     primaryCta: "Discuss Your Architecture",
+  },
+  legal: {
+    backHome: "Back to Home",
+    docSwitchAria: "Switch legal document",
+    tocTitle: "On This Page",
+    questionsTitle: "Legal or Privacy Questions?",
+    questionsDesc:
+      "Need clarification or want previous email correspondence removed? Reach out directly.",
   },
 };
 
