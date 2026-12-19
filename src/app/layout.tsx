@@ -11,6 +11,7 @@ import { GlobalAudioProvider } from "@/context/AudioContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ResponsiveProvider } from "@/context/ResponsiveContext";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { TelemetryBeacon } from "@/components/telemetry/TelemetryBeacon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildGlobalGraphSchema } from "@/lib/seo-schema";
 import {
@@ -133,6 +134,7 @@ export default function RootLayout({
           <LanguageProvider>
             <MotionProvider>
               <GlobalAudioProvider>
+                <TelemetryBeacon />
                 {children}
               </GlobalAudioProvider>
             </MotionProvider>
