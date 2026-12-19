@@ -40,9 +40,11 @@ import {
   SectionDepthReveal,
 } from "@/components/motion/SectionChoreography";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
-import { personalInfo } from "@/data/portfolioData";
+import { personalInfo as staticPersonalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
+import { submitContactInquiryAction } from "@/features/contact/submitInquiryAction";
 
 /**
  * Redesigned /contact experience combining:
@@ -74,6 +76,8 @@ const getServerScopeSnapshot = (): string | null => null;
 
 export function ContactClient() {
   const { t, locale } = useTranslation();
+  const { profile } = useCmsData();
+  const personalInfo = profile.personalInfo ?? staticPersonalInfo;
   const isAr = locale === "ar";
   const pitchRef = useRef<HTMLDivElement | null>(null);
   const useRunway = useStickyRunwayEnabled();
@@ -81,6 +85,9 @@ export function ContactClient() {
 
   const [activeBeat, setActiveBeat] = useState<number>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scopeOverride, setSelectedScope] = useState<string | null>(null);
@@ -191,31 +198,57 @@ export function ContactClient() {
     window.open(`https://wa.me/${basePhone}?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message || submitting) return;
 
-    const scopeLabel = scopes.find((s) => s.id === selectedScope)?.label ?? selectedScope;
-    const engLabel = engagements.find((en) => en.id === selectedEngagement)?.label ?? selectedEngagement;
-    const subject = encodeURIComponent(
-      `[Inquiry] ${scopeLabel} (${engLabel}) — ${formData.name}`
-    );
-    const body = encodeURIComponent(buildBriefText());
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setSubmitting(true);
+    setSubmitError(null);
 
-    setSubmitted(true);
-    confetti({
-      particleCount: 90,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ["#DDA15E", "#E9B97E", "#FFFFFF"],
-      disableForReducedMotion: true,
-    });
+    try {
+      const result = await submitContactInquiryAction({
+        name: formData.name,
+        email: formData.email,
+        scope: selectedScope,
+        engagement: selectedEngagement,
+        message: formData.message,
+        locale: isAr ? "ar" : "en",
+        honeypot,
+      });
 
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", message: "" });
-    }, 5000);
+      if (result.rateLimited && result.error) {
+        setSubmitError(result.error);
+        setSubmitting(false);
+        return;
+      }
+
+      if (!result.storedInSupabase && !honeypot) {
+        // Fallback to native mailto when Supabase schema has not been migrated yet
+        const scopeLabel = scopes.find((s) => s.id === selectedScope)?.label ?? selectedScope;
+        const engLabel = engagements.find((en) => en.id === selectedEngagement)?.label ?? selectedEngagement;
+        const subject = encodeURIComponent(
+          `[Inquiry] ${scopeLabel} (${engLabel}) — ${formData.name}`
+        );
+        const body = encodeURIComponent(buildBriefText());
+        window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+      }
+
+      setSubmitted(true);
+      confetti({
+        particleCount: 90,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ["#DDA15E", "#E9B97E", "#FFFFFF"],
+        disableForReducedMotion: true,
+      });
+
+      setTimeout(() => {
+        setSubmitted(false);
+        setFormData({ name: "", email: "", message: "" });
+      }, 5000);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -650,11 +683,32 @@ export function ContactClient() {
                       />
                     </div>
 
+                    {/* Anti-Bot Honeypot (Hidden from humans & screen readers) */}
+                    <div className="hidden" aria-hidden="true">
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="p-3 rounded-xl border border-red-500/40 bg-red-950/35 text-red-200 font-mono text-xs"
+                      >
+                        {submitError}
+                      </div>
+                    )}
+
                     {/* Primary Gold Email Submit + Instant WhatsApp Brief Button */}
                     <div className="pt-1 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
-                        className="flex-1 min-h-[46px] py-3 px-6 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-bold text-sm shadow-lg shadow-[#DDA15E]/20 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                        disabled={submitting}
+                        className="flex-1 min-h-[46px] py-3 px-6 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] disabled:opacity-60 text-[#090D10] font-bold text-sm shadow-lg shadow-[#DDA15E]/20 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Send className="w-4 h-4 rtl:-scale-x-100" />
                         <span>{t("contact.sendButton")}</span>
