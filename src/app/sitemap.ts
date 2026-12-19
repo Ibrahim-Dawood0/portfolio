@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/portfolioData";
-import { articles } from "@/data/insightsData";
+import {
+  getPublishedArticles,
+  getPublishedProjects,
+} from "@/lib/cms/repository";
 import { SITE_URL } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [projects, articles] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedArticles(),
+  ]);
   const lastModified = new Date("2026-12-18T00:00:00.000Z");
 
   const staticRoutes: MetadataRoute.Sitemap = [
