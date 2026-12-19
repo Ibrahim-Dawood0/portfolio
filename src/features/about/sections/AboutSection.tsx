@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
-import { personalInfo } from "@/data/portfolioData";
 import {
   EditorialHeadingReveal,
   EditorialRuleReveal,
@@ -25,6 +24,7 @@ import {
 } from "lucide-react";
 import { Github, Linkedin, Whatsapp } from "@/components/icons/SocialIcons";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 
 /**
  * Editorial Profile Opening Section on /about pairing the Studio Arch portrait (me1.jpeg)
@@ -32,6 +32,8 @@ import { useTranslation } from "@/context/LanguageContext";
  */
 export const AboutSection = () => {
   const { t, locale } = useTranslation();
+  const { profile } = useCmsData();
+  const personalInfo = profile.personalInfo;
 
   const engineeringValues = [
     {

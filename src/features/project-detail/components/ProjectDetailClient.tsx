@@ -15,6 +15,7 @@ import { CaseHeroShowcase } from "@/features/project-detail/components/CaseHeroS
 import { CaseStoryStepper } from "@/features/project-detail/components/CaseStoryStepper";
 import { CaseTechnicalDeepDive } from "@/features/project-detail/components/CaseTechnicalDeepDive";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 
 interface ProjectDetailClientProps {
   currentIndex: number;
@@ -36,8 +37,9 @@ export const ProjectDetailClient = ({
   nextProject,
 }: ProjectDetailClientProps) => {
   const { t, locale } = useTranslation();
+  const { caseStudies } = useCmsData();
   const isAr = locale === "ar";
-  const caseStudy = getProjectCaseStudy(project.id);
+  const caseStudy = caseStudies[project.id] ?? getProjectCaseStudy(project.id);
 
   const prevTitle = isAr && prevProject.nameAr ? prevProject.nameAr : prevProject.name;
   const nextTitle = isAr && nextProject.nameAr ? nextProject.nameAr : nextProject.name;

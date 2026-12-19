@@ -4,6 +4,12 @@ import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { HeroSection } from "@/features/home/sections/HeroSection";
 import { Footer } from "@/components/shared/Footer";
 import { buildPageMetadata } from "@/lib/seo";
+import { CmsDataProvider } from "@/context/CmsDataContext";
+import {
+  getPublishedCareerBundle,
+  getPublishedProfileSettings,
+  getPublishedProjects,
+} from "@/lib/cms/repository";
 
 // Dynamic Client-Side Component Lazy Imports (Below-the-fold Code Splitting)
 const AuroraBackground = dynamic(() =>
@@ -58,26 +64,34 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
-  return (
-    <AuroraBackground>
-      <CustomCursor />
-      <Navbar />
-      <RightSectionNav />
-      <main>
-        <HeroSection />
-        <ImpactMetricsSection />
-        <ServicesCapabilitiesSection />
-        <SectionTransitionBridge />
-        <FeaturedProjectsSection />
-        <SectionTransitionBridge />
-        <ProcessWorkflowSection />
-        <SectionTransitionBridge />
-        <TestimonialsSection />
-        <SectionTransitionBridge />
-      </main>
+export default async function HomePage() {
+  const [profile, projects, career] = await Promise.all([
+    getPublishedProfileSettings(),
+    getPublishedProjects(),
+    getPublishedCareerBundle(),
+  ]);
 
-      <Footer />
-    </AuroraBackground>
+  return (
+    <CmsDataProvider snapshot={{ profile, projects, career }}>
+      <AuroraBackground>
+        <CustomCursor />
+        <Navbar />
+        <RightSectionNav />
+        <main>
+          <HeroSection />
+          <ImpactMetricsSection />
+          <ServicesCapabilitiesSection />
+          <SectionTransitionBridge />
+          <FeaturedProjectsSection />
+          <SectionTransitionBridge />
+          <ProcessWorkflowSection />
+          <SectionTransitionBridge />
+          <TestimonialsSection />
+          <SectionTransitionBridge />
+        </main>
+
+        <Footer />
+      </AuroraBackground>
+    </CmsDataProvider>
   );
 }

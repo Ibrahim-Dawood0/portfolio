@@ -12,7 +12,8 @@ import { WorkHandoverSection } from "@/features/work/sections/WorkHandoverSectio
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { projects } from "@/data/portfolioData";
+import { CmsDataProvider } from "@/context/CmsDataContext";
+import { getPublishedProjects } from "@/lib/cms/repository";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildWorkCollectionSchema } from "@/lib/seo-schema";
 
@@ -24,28 +25,32 @@ export const metadata = buildPageMetadata({
   keywords: ["مشاريع فلاتر", "أعمال إبراهيم داود", "System Design", "Case Studies"],
 });
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getPublishedProjects();
+
   return (
-    <AuroraBackground>
-      <JsonLd data={buildWorkCollectionSchema(projects)} />
-      <CustomCursor />
-      <Navbar />
-      <RightSectionNav />
-      <main className="pt-16">
-        <ProjectsSection />
-        <SectionTransitionBridge />
-        <WorkDeliveryProofSection />
-        <SectionTransitionBridge />
-        <EngineeringEdgeSection />
-        <SectionTransitionBridge />
-        <WorkCodeDiffsSection />
-        <SectionTransitionBridge />
-        <WorkQaSecuritySection />
-        <SectionTransitionBridge />
-        <WorkHandoverSection />
-        <SectionTransitionBridge />
-      </main>
-      <Footer />
-    </AuroraBackground>
+    <CmsDataProvider snapshot={{ projects }}>
+      <AuroraBackground>
+        <JsonLd data={buildWorkCollectionSchema(projects)} />
+        <CustomCursor />
+        <Navbar />
+        <RightSectionNav />
+        <main className="pt-16">
+          <ProjectsSection />
+          <SectionTransitionBridge />
+          <WorkDeliveryProofSection />
+          <SectionTransitionBridge />
+          <EngineeringEdgeSection />
+          <SectionTransitionBridge />
+          <WorkCodeDiffsSection />
+          <SectionTransitionBridge />
+          <WorkQaSecuritySection />
+          <SectionTransitionBridge />
+          <WorkHandoverSection />
+          <SectionTransitionBridge />
+        </main>
+        <Footer />
+      </AuroraBackground>
+    </CmsDataProvider>
   );
 }

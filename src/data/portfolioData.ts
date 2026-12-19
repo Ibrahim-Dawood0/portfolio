@@ -52,12 +52,16 @@ export interface SkillCategoryModel {
 export interface CertificateModel {
   id: string;
   title: string;
+  titleAr?: string;
   issuer: string;
+  issuerAr?: string;
   date: string;
+  dateAr?: string;
   category: "Mobile" | "Backend" | "UI/UX" | "Tools & Core";
   credentialId?: string;
   imageUrl: string;
   description?: string;
+  descriptionAr?: string;
   skillsAcquired: string[];
 }
 
@@ -107,6 +111,19 @@ export interface RecommendationModel {
   rating?: number;
   linkedinUrl?: string;
   avatarInitials?: string;
+  pullQuote?: string;
+  pullQuoteAr?: string;
+  text?: string;
+  textAr?: string;
+  highlights?: string[];
+  highlightsAr?: string[];
+  dossierMetric?: string;
+  dossierMetricLabel?: string;
+  dossierMetricLabelAr?: string;
+  relationship?: string;
+  relationshipAr?: string;
+  headline?: string;
+  headlineAr?: string;
 }
 
 export const recommendations: RecommendationModel[] = [

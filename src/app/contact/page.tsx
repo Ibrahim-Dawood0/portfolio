@@ -5,6 +5,8 @@ import { en } from "@/i18n/locales/en";
 import { ar } from "@/i18n/locales/ar";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildContactFaqSchema } from "@/lib/seo-schema";
+import { CmsDataProvider } from "@/context/CmsDataContext";
+import { getPublishedProfileSettings } from "@/lib/cms/repository";
 
 export const metadata = buildPageMetadata({
   title: "Contact & Project Inquiry · تواصل معي",
@@ -14,7 +16,8 @@ export const metadata = buildPageMetadata({
   keywords: ["تواصل مع مطور فلاتر", "توظيف مهندس برمجيات", "طلب تصميم تطبيق موبايل"],
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const profile = await getPublishedProfileSettings();
   const bilingualFaqs = [
     { question: en.contactPage.faq1Q, answer: en.contactPage.faq1A },
     { question: en.contactPage.faq2Q, answer: en.contactPage.faq2A },
@@ -27,9 +30,9 @@ export default function ContactPage() {
   ];
 
   return (
-    <>
+    <CmsDataProvider snapshot={{ profile }}>
       <JsonLd data={buildContactFaqSchema(bilingualFaqs)} />
       <ContactClient />
-    </>
+    </CmsDataProvider>
   );
 }

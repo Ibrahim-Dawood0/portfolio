@@ -17,8 +17,9 @@ import {
 import {
   EndorsementKind,
   RecommendationModel,
-  recommendations,
+  recommendations as staticRecommendations,
 } from "@/data/portfolioData";
+import { useCmsData } from "@/context/CmsDataContext";
 import { Linkedin } from "@/components/icons/SocialIcons";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { useTranslation } from "@/context/LanguageContext";
@@ -171,6 +172,11 @@ function DossierVisualHeader({
  */
 export const TestimonialsSection = () => {
   const { locale, t } = useTranslation();
+  const { career } = useCmsData();
+  const recommendations =
+    career.recommendations.length > 0
+      ? career.recommendations
+      : staticRecommendations;
   const isAr = locale === "ar";
   const [filter, setFilter] = useState<ReviewFilter>("all");
   const [activeId, setActiveId] = useState<string>(recommendations[0].id);
@@ -181,7 +187,7 @@ export const TestimonialsSection = () => {
   const filteredItems = useMemo(() => {
     if (filter === "all") return recommendations;
     return recommendations.filter((item) => item.kind === filter);
-  }, [filter]);
+  }, [recommendations, filter]);
 
   const activeIndex = useMemo(() => {
     const idx = filteredItems.findIndex((item) => item.id === activeId);
@@ -190,8 +196,39 @@ export const TestimonialsSection = () => {
 
   const current = filteredItems[activeIndex] ?? recommendations[0];
   const dict = isAr ? ar : en;
-  const itemCopy =
+  const baseCopy =
     dict.testimonials.items[current.id as keyof typeof dict.testimonials.items];
+  const itemCopy = {
+    pullQuote:
+      (isAr ? current.pullQuoteAr ?? current.pullQuote : current.pullQuote) ??
+      baseCopy?.pullQuote ??
+      "",
+    text:
+      (isAr ? current.textAr ?? current.text : current.text) ??
+      baseCopy?.text ??
+      "",
+    highlights:
+      (isAr ? current.highlightsAr ?? current.highlights : current.highlights) ??
+      baseCopy?.highlights ??
+      [],
+    dossierMetric: current.dossierMetric ?? baseCopy?.dossierMetric ?? "100%",
+    dossierMetricLabel:
+      (isAr
+        ? current.dossierMetricLabelAr ?? current.dossierMetricLabel
+        : current.dossierMetricLabel) ??
+      baseCopy?.dossierMetricLabel ??
+      "Verified Delivery",
+    relationship:
+      (isAr
+        ? current.relationshipAr ?? current.relationship
+        : current.relationship) ??
+      baseCopy?.relationship ??
+      "Verified Endorsement",
+    headline:
+      (isAr ? current.headlineAr ?? current.headline : current.headline) ??
+      baseCopy?.headline ??
+      "",
+  };
 
   // Gentle auto-advance every 9s, paused on hover, focus, touch, or reduced-motion
   useEffect(() => {

@@ -17,9 +17,10 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { ProjectModel, projects } from "@/data/portfolioData";
+import { ProjectModel } from "@/data/portfolioData";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
 import {
   EditorialHeadingReveal,
@@ -78,6 +79,7 @@ function SegmentFill({
  */
 export const FeaturedProjectsSection = () => {
   const { t, locale } = useTranslation();
+  const { projects } = useCmsData();
   const isAr = locale === "ar";
   const useRunway = useStickyRunwayEnabled();
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -86,10 +88,10 @@ export const FeaturedProjectsSection = () => {
   const [activeProject, setActiveProject] = useState<ProjectModel | null>(null);
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedProjects = useMemo(
-    () => projects.filter((p) => p.isFeatured).slice(0, 4),
-    []
-  );
+  const selectedProjects = useMemo(() => {
+    const featured = projects.filter((p) => p.isFeatured).slice(0, 4);
+    return featured.length > 0 ? featured : projects.slice(0, 4);
+  }, [projects]);
   const total = selectedProjects.length;
   const current = selectedProjects[activeIndex] ?? selectedProjects[0];
   const nextOne = selectedProjects[(activeIndex + 1) % total];

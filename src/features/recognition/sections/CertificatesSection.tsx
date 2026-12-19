@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
-import { certifications, CertificateModel } from "@/data/portfolioData";
+import { CertificateModel } from "@/data/portfolioData";
+import { useCmsData } from "@/context/CmsDataContext";
 import {
   Award,
   Eye,
@@ -25,6 +26,8 @@ const INITIAL_ALL_LIMIT = 6;
 
 export const CertificatesSection = () => {
   const { t, locale } = useTranslation();
+  const { career } = useCmsData();
+  const certifications = career.certifications;
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllInAllTab, setShowAllInAllTab] = useState<boolean>(false);
@@ -82,7 +85,7 @@ export const CertificatesSection = () => {
         cert.skillsAcquired.some((s) => s.toLowerCase().includes(query));
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [certifications, selectedCategory, searchQuery]);
 
   const isFilteredView =
     selectedCategory !== "All" || searchQuery.trim().length > 0;

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
-import { skillCategories } from "@/data/portfolioData";
+import { useCmsData } from "@/context/CmsDataContext";
 import {
   EditorialHeadingReveal,
   EditorialRuleReveal,
@@ -53,6 +53,8 @@ const DOMAIN_ICONS: Record<string, React.ElementType> = {
  */
 export const SkillsSection = () => {
   const { t, locale } = useTranslation();
+  const { career } = useCmsData();
+  const skillCategories = career.skillCategories;
   const isAr = locale === "ar";
   const [activeDomainIdx, setActiveDomainIdx] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<string>("all");

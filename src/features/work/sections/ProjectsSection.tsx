@@ -14,10 +14,10 @@ import {
 } from "lucide-react";
 import { Github } from "@/components/icons/SocialIcons";
 import {
-  projects,
   ProjectModel,
   PlatformDiscipline,
 } from "@/data/portfolioData";
+import { useCmsData } from "@/context/CmsDataContext";
 import { EditorialCaseRow } from "@/components/shared/EditorialCaseRow";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import {
@@ -43,6 +43,7 @@ const PLATFORM_FALLBACK_MATCH: Record<PlatformDiscipline, (p: ProjectModel) => b
  */
 export const ProjectsSection = () => {
   const { t, locale } = useTranslation();
+  const { projects } = useCmsData();
   const isAr = locale === "ar";
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilterKey>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -82,7 +83,7 @@ export const ProjectsSection = () => {
         project.techBackend.some((tech) => tech.toLowerCase().includes(query))
       );
     });
-  }, [selectedPlatform, searchQuery]);
+  }, [projects, selectedPlatform, searchQuery]);
 
   const isDefaultUnfiltered =
     selectedPlatform === "All" && searchQuery.trim() === "";

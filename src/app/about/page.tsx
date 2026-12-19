@@ -10,7 +10,11 @@ import { CertificatesSection } from "@/features/recognition/sections/Certificate
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
 import { Footer } from "@/components/shared/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { certifications } from "@/data/portfolioData";
+import { CmsDataProvider } from "@/context/CmsDataContext";
+import {
+  getPublishedCareerBundle,
+  getPublishedProfileSettings,
+} from "@/lib/cms/repository";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildAboutProfileSchema } from "@/lib/seo-schema";
 
@@ -22,24 +26,31 @@ export const metadata = buildPageMetadata({
   keywords: ["سيرة ذاتية مهندس برمجيات", "خبرات إبراهيم داود", "Clean Architecture Egypt"],
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [profile, career] = await Promise.all([
+    getPublishedProfileSettings(),
+    getPublishedCareerBundle(),
+  ]);
+
   return (
-    <AuroraBackground>
-      <JsonLd data={buildAboutProfileSchema(certifications)} />
-      <CustomCursor />
-      <Navbar />
-      <RightSectionNav />
-      <main className="pt-16">
-        <AboutSection />
-        <SectionTransitionBridge />
-        <ExperienceSection />
-        <SectionTransitionBridge />
-        <SkillsSection />
-        <SectionTransitionBridge />
-        <CertificatesSection />
-        <SectionTransitionBridge />
-      </main>
-      <Footer />
-    </AuroraBackground>
+    <CmsDataProvider snapshot={{ profile, career }}>
+      <AuroraBackground>
+        <JsonLd data={buildAboutProfileSchema(career.certifications)} />
+        <CustomCursor />
+        <Navbar />
+        <RightSectionNav />
+        <main className="pt-16">
+          <AboutSection />
+          <SectionTransitionBridge />
+          <ExperienceSection />
+          <SectionTransitionBridge />
+          <SkillsSection />
+          <SectionTransitionBridge />
+          <CertificatesSection />
+          <SectionTransitionBridge />
+        </main>
+        <Footer />
+      </AuroraBackground>
+    </CmsDataProvider>
   );
 }

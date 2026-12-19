@@ -2,7 +2,8 @@
 
 import React, { useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { experiences, ExperienceItem } from "@/data/portfolioData";
+import { ExperienceItem } from "@/data/portfolioData";
+import { useCmsData } from "@/context/CmsDataContext";
 import { calculateRoleDuration, calculateTotalExperienceYears } from "@/utils/dateUtils";
 import {
   EditorialHeadingReveal,
@@ -106,6 +107,8 @@ function ExperienceCard({
  */
 export const ExperienceSection = () => {
   const { t, locale } = useTranslation();
+  const { career } = useCmsData();
+  const experiences = career.experiences;
   const timelineRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 

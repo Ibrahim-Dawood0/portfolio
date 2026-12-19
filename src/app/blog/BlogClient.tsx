@@ -29,12 +29,12 @@ import {
 } from "@/components/motion/SectionChoreography";
 import { ArticleBodyRenderer } from "@/features/insight-detail/components/ArticleBodyRenderer";
 import {
-  articles,
   ArticleCategory,
   ArticleModel,
   ARTICLE_TRACKS,
 } from "@/data/insightsData";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 
 const TRACK_ICONS: Record<ArticleCategory, React.ElementType> = {
   "Software Engineering": Layers,
@@ -56,6 +56,7 @@ function trackSlugId(cat: ArticleCategory): string {
  */
 export function BlogClient() {
   const { t, locale } = useTranslation();
+  const { articles } = useCmsData();
   const isAr = locale === "ar";
   const [activeTrack, setActiveTrack] = useState<ArticleCategory>(ARTICLE_TRACKS[0]);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -125,7 +126,7 @@ export function BlogClient() {
         art.category.toLowerCase().includes(query) ||
         art.tags.some((tag) => tag.toLowerCase().includes(query))
     );
-  }, [searchQuery]);
+  }, [articles, searchQuery]);
 
   const trackGroups = useMemo(() => {
     return ARTICLE_TRACKS.map((cat, idx) => ({

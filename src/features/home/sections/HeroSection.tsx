@@ -10,8 +10,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
-import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
+import { useCmsData } from "@/context/CmsDataContext";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { LUXURY_EASE } from "@/components/motion/SectionChoreography";
 
@@ -24,6 +24,8 @@ import { LUXURY_EASE } from "@/components/motion/SectionChoreography";
  */
 export const HeroSection = () => {
   const { t, locale } = useTranslation();
+  const { profile } = useCmsData();
+  const personalInfo = profile.personalInfo;
   const [lightTarget, setLightTarget] = useState<"none" | "both" | "software" | "engineer">("none");
   const [spotlightMounted, setSpotlightMounted] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -320,10 +322,20 @@ export const HeroSection = () => {
               style={{ "--hero-delay": "0.08s" } as React.CSSProperties}
             >
               <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                {profile.isAvailable && (
+                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                )}
+                <span
+                  className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                    profile.isAvailable ? "bg-emerald-400" : "bg-[#DDA15E]"
+                  }`}
+                />
               </span>
-              <span>{t("hero.statusBadge")}</span>
+              <span>
+                {isRtl
+                  ? profile.availabilityTextAr || t("hero.statusBadge")
+                  : profile.availabilityTextEn || t("hero.statusBadge")}
+              </span>
             </div>
 
             <p
