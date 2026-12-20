@@ -93,7 +93,7 @@ export const HeroSection = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full overflow-x-clip pt-[4.25rem] sm:pt-[4.5rem] lg:pt-[4.5rem] xl:pt-[4.75rem] 2xl:pt-20 pb-0 lg:min-h-[calc(100svh-3.75rem)] lg:flex lg:flex-col lg:justify-end"
+      className="relative w-full overflow-x-clip pt-24 sm:pt-28 lg:pt-24 xl:pt-[6.25rem] 2xl:pt-28 pb-0 lg:min-h-[calc(100svh-3.5rem)] lg:flex lg:flex-col"
     >
       {/* Full-Bleed Desktop Background Stage (Unclipped by shell-container max-width) */}
       <div
@@ -204,9 +204,9 @@ export const HeroSection = () => {
       </div>
 
       {/* Constrained Editorial Shell Container */}
-      <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-end">
+      <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-between">
         {/* Top Header Layer Stack (Eyebrow + H1 at z-10 BEHIND Portrait z-20; Interactive Roles at z-30 ABOVE) */}
-        <div className="relative select-none text-center">
+        <div className="relative select-none text-center lg:pt-1 xl:pt-2">
           <m.div
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-10 space-y-1 sm:space-y-1.5"
@@ -314,9 +314,9 @@ export const HeroSection = () => {
         </div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
-        <div className="relative mt-1 sm:mt-2 lg:-mt-10 xl:-mt-12 2xl:-mt-14 rtl:lg:-mt-10 rtl:xl:-mt-12 rtl:2xl:-mt-14 grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-4 sm:gap-6 lg:gap-4">
+        <div className="relative mt-3 sm:mt-5 lg:-mt-7 xl:-mt-9 2xl:-mt-11 rtl:lg:-mt-7 rtl:xl:-mt-9 rtl:2xl:-mt-11 grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-6 lg:gap-5">
           {/* Start Column: Frame-0 Staggered Editorial Pitch (Badge -> Tagline -> CTAs -> Ventures) */}
-          <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:pt-8 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-start">
+          <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:py-8 2xl:py-12 relative z-30 space-y-4 text-center md:text-start">
             <div
               className="hero-rise-stagger inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[10.5px] sm:text-[11px] 2xl:text-xs font-medium backdrop-blur-md"
               style={{ "--hero-delay": "0.08s" } as React.CSSProperties}
@@ -567,7 +567,7 @@ export const HeroSection = () => {
           </m.div>
 
           {/* End Column: Frame-0 Staggered ID Seal, Quote & KPI Metric Wave */}
-          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-6 sm:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-end">
+          <div className="order-3 md:col-span-6 lg:order-3 lg:col-span-4 lg:self-center lg:pt-8 pb-8 sm:pb-10 lg:pb-8 2xl:pb-12 relative z-30 space-y-4 text-center md:text-end">
             {/* Architectural Circular Seal (Frame-0 Scale/Spin Entrance + Hover Pop) */}
             <m.div
               dir="ltr"

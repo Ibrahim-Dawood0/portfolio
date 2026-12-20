@@ -168,7 +168,7 @@ export function BlogClient() {
       <Navbar />
       <RightSectionNav />
 
-      <main className="pt-16">
+      <main className="pt-20 sm:pt-24">
         {/* Section 1: Journal Opening Hero & Asymmetric Featured Spotlight */}
         <section id="featured" className="relative section-spacing shell-container space-y-12">
           <div className="space-y-4 pb-8 border-b border-white/[0.08]">
@@ -317,7 +317,7 @@ export function BlogClient() {
           </div>
 
           {/* Sticky Scroll-Synced Single-Row Track Jump Bar */}
-          <div className="sticky top-16 lg:top-[4.25rem] z-30 bg-[#0C1319]/92 backdrop-blur-md border-b border-white/[0.08]">
+          <div className="sticky top-[4.5rem] lg:top-[4.75rem] z-30 bg-[#0C1319]/92 backdrop-blur-md border-b border-white/[0.08]">
             <div className="shell-container py-1.5 lg:py-2 flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar">
               {ARTICLE_TRACKS.map((cat, idx) => {
                 const isActive = activeTrack === cat;

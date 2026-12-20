@@ -257,7 +257,7 @@ export function ContactClient() {
       <Navbar />
       <RightSectionNav />
 
-      <main className="pt-16">
+      <main className="pt-20">
         {/* Section 1: Scroll-Driven Persuasion Runway (Sticky when runway enabled, Stacked otherwise) */}
         <section
           id="contact-pitch"
@@ -267,8 +267,8 @@ export function ContactClient() {
           <div
             className={
               useRunway
-                ? "lg:sticky lg:top-16 lg:h-[calc(100svh-4rem)] flex items-center py-10 lg:py-0"
-                : "flex items-center py-10 sm:py-14 lg:py-20"
+                ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] flex items-center py-10 lg:py-6"
+                : "flex items-center py-12 sm:py-16 lg:py-20"
             }
           >
             <div className="shell-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

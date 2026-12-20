@@ -25,6 +25,12 @@ export const ResponsiveProvider = ({ children }: { children: React.ReactNode }) 
     html.dataset.orientation = viewport.orientation;
     html.dataset.shortViewport = viewport.isShortViewport ? "true" : "false";
     html.dataset.stickyRunway = viewport.canUseStickyRunway ? "true" : "false";
+
+    // Refresh Framer Motion useScroll({ target }) cached coordinates after runway height toggles
+    const rafId = window.requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [
     viewport.device,
     viewport.tier,
@@ -34,6 +40,31 @@ export const ResponsiveProvider = ({ children }: { children: React.ReactNode }) 
     viewport.isShortViewport,
     viewport.canUseStickyRunway,
   ]);
+
+  // Re-sync scroll target offsets whenever lazy below-the-fold sections mount and expand document height
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const body = document.body;
+    let lastScrollHeight = document.documentElement.scrollHeight;
+    let rafId = 0;
+
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        const nextScrollHeight = document.documentElement.scrollHeight;
+        if (Math.abs(nextScrollHeight - lastScrollHeight) > 2) {
+          lastScrollHeight = nextScrollHeight;
+          window.dispatchEvent(new Event("resize"));
+        }
+      });
+    });
+
+    observer.observe(body);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <ResponsiveContext.Provider value={viewport}>

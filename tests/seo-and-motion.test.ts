@@ -228,4 +228,27 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(folderCard, /mediaParallaxY/);
     assert.match(folderCard, /useReducedMotion/);
   });
+
+  it("preserves scroll-effect target sync, wide-screen workflow reveal, Navbar clearance, and side margins", () => {
+    const responsiveCtx = readSrc("src/context/ResponsiveContext.tsx");
+    const css = readSrc("src/app/globals.css");
+    const hero = readSrc("src/features/home/sections/HeroSection.tsx");
+    const process = readSrc("src/features/home/sections/ProcessWorkflowSection.tsx");
+    const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
+    const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
+
+    assert.match(responsiveCtx, /ResizeObserver/);
+    assert.match(responsiveCtx, /dispatchEvent\(new Event\("resize"\)\)/);
+
+    assert.match(process, /const runwayActive = useRunway;/);
+    assert.match(services, /lg:sticky lg:top-20/);
+    assert.match(featured, /lg:sticky lg:top-20/);
+    assert.match(process, /lg:sticky lg:top-20/);
+
+    assert.match(hero, /pt-24 sm:pt-28/);
+    assert.match(css, /--shell-max-w:\s*86rem/);
+    assert.match(css, /--shell-max-w:\s*92rem/);
+    assert.match(css, /\.hero-role-part-start\s*\{[\s\S]*?backwards;/);
+    assert.match(css, /\.hero-seal-enter\s*\{[\s\S]*?backwards;/);
+  });
 });

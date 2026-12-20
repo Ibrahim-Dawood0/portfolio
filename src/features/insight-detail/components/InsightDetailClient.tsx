@@ -41,7 +41,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
       <CustomCursor />
       <Navbar />
 
-      <main className="pt-16">
+      <main className="pt-20 sm:pt-24">
         <div className="section-spacing shell-container">
           <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
           {/* Navigation Breadcrumbs */}

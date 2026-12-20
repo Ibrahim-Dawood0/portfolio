@@ -35,7 +35,7 @@ export const SectionTransitionBridge = () => {
     <div
       ref={bridgeRef}
       aria-hidden="true"
-      className="relative w-full h-9 sm:h-10 flex items-center justify-center overflow-hidden pointer-events-none select-none"
+      className="relative w-full my-2 sm:my-3 h-9 sm:h-10 flex items-center justify-center overflow-hidden pointer-events-none select-none"
     >
       {prefersReducedMotion ? (
         <>

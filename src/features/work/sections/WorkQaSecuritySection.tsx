@@ -73,7 +73,7 @@ export const WorkQaSecuritySection = () => {
   return (
     <section
       id="qa-security"
-      className="relative bg-[#0C1319]/60 border-y border-white/[0.06] overflow-x-clip"
+      className="relative bg-[#0C1319]/60 border-y border-white/[0.06]"
     >
       <div
         ref={scrollTrackRef}
@@ -84,11 +84,11 @@ export const WorkQaSecuritySection = () => {
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-8 flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-8 flex flex-col justify-center"
               : "flex flex-col justify-center"
           }
         >
-          <div className="shell-container space-y-8">
+          <div className="shell-container space-y-8 overflow-x-clip">
             {/* Section Header + Readiness Telemetry + Skip */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-2.5">

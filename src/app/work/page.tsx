@@ -35,7 +35,7 @@ export default async function WorkPage() {
         <CustomCursor />
         <Navbar />
         <RightSectionNav />
-        <main className="pt-16">
+        <main className="pt-20 sm:pt-24">
           <ProjectsSection />
           <SectionTransitionBridge />
           <WorkDeliveryProofSection />

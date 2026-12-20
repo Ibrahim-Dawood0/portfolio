@@ -174,14 +174,14 @@ export const FeaturedProjectsSection = () => {
       {/* Smooth Desktop Scroll Runway (240vh -> calm 4-folder switch gated by height/pointer/motion) */}
       <div
         ref={scrollTrackRef}
-        className={`relative py-12 sm:py-14 ${
-          useRunway ? "lg:py-0 lg:h-[240vh]" : "lg:py-16"
+        className={`relative py-14 sm:py-16 ${
+          useRunway ? "lg:py-0 lg:h-[240vh]" : "lg:py-20"
         }`}
       >
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
               : "flex flex-col justify-center"
           }
         >

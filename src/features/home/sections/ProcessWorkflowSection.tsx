@@ -207,7 +207,9 @@ export const ProcessWorkflowSection = () => {
   const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
 
-  const runwayActive = useRunway && hasHorizontalOverflow;
+  // Always keep the 4-phase sequential scroll reveal & connecting beam active on desktop runways;
+  // hasHorizontalOverflow solely governs whether trackRef needs horizontal X translation.
+  const runwayActive = useRunway;
 
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -272,7 +274,7 @@ export const ProcessWorkflowSection = () => {
           0,
           trackRef.current.scrollWidth - viewportRef.current.clientWidth
         );
-        const overflows = overflow > 120;
+        const overflows = overflow > 24;
         setHasHorizontalOverflow((prev) => (prev === overflows ? prev : overflows));
 
         if (!useRunway || !overflows) {
@@ -365,17 +367,17 @@ export const ProcessWorkflowSection = () => {
       id="process"
       className="relative bg-[#0C1319]/75 border-y border-white/[0.06]"
     >
-      {/* Desktop Sticky Pinned Runway holding viewport only when overflow exists */}
+      {/* Desktop Sticky Pinned Runway holding viewport until all 4 phases reveal */}
       <div
         ref={runwayRef}
-        className={`relative py-12 sm:py-16 ${
-          runwayActive ? "lg:py-0 lg:h-[260vh]" : "lg:py-16"
+        className={`relative py-14 sm:py-16 ${
+          runwayActive ? "lg:py-0 lg:h-[260vh]" : "lg:py-20"
         }`}
       >
         <div
           className={
             runwayActive
-              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
               : "flex flex-col justify-center"
           }
         >
@@ -448,7 +450,11 @@ export const ProcessWorkflowSection = () => {
             <div
               ref={viewportRef}
               className={`relative overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 ${
-                runwayActive ? "lg:overflow-hidden lg:snap-none" : ""
+                runwayActive
+                  ? hasHorizontalOverflow
+                    ? "lg:overflow-hidden lg:snap-none"
+                    : "lg:overflow-visible lg:snap-none"
+                  : ""
               }`}
             >
               <m.div

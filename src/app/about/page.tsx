@@ -39,7 +39,7 @@ export default async function AboutPage() {
         <CustomCursor />
         <Navbar />
         <RightSectionNav />
-        <main className="pt-16">
+        <main className="pt-20 sm:pt-24">
           <AboutSection />
           <SectionTransitionBridge />
           <ExperienceSection />

@@ -59,21 +59,29 @@ describe("Responsive Breakpoints & Adaptive Tier Matrix", () => {
     assert.equal(cascadeScale, 12);
   });
 
-  it("computes height awareness and gates sticky scroll runways cleanly", () => {
+  it("computes height awareness and preserves sticky scroll runways on scaled 1080p Windows laptops", () => {
     const laptopShort = computeViewportSnapshot(1536, 760, false, false, true);
     assert.equal(laptopShort.isShortViewport, false);
     assert.equal(laptopShort.isCompactHeight, false);
     assert.equal(laptopShort.canUseStickyRunway, true);
 
-    const laptopScaledShort = computeViewportSnapshot(1536, 720, false, false, true);
-    assert.equal(laptopScaledShort.isShortViewport, true);
-    assert.equal(laptopScaledShort.isCompactHeight, false);
-    assert.equal(laptopScaledShort.canUseStickyRunway, false);
+    // 1920x1080 Windows display at 125% OS scaling (~720px browser innerHeight) keeps sticky scroll runways active
+    const laptopScaled125 = computeViewportSnapshot(1536, 720, false, false, true);
+    assert.equal(laptopScaled125.isShortViewport, false);
+    assert.equal(laptopScaled125.isCompactHeight, false);
+    assert.equal(laptopScaled125.canUseStickyRunway, true);
 
-    const laptopCompact = computeViewportSnapshot(1280, 660, false, false, true);
-    assert.equal(laptopCompact.isShortViewport, true);
-    assert.equal(laptopCompact.isCompactHeight, true);
-    assert.equal(laptopCompact.canUseStickyRunway, false);
+    // 1366x768 or 1920x1080 at 150% scaling (~600-660px innerHeight) still supports sticky runways
+    const laptopScaled150 = computeViewportSnapshot(1280, 600, false, false, true);
+    assert.equal(laptopScaled150.isShortViewport, true);
+    assert.equal(laptopScaled150.isCompactHeight, false);
+    assert.equal(laptopScaled150.canUseStickyRunway, true);
+
+    // Ultra-short split-screen window (< 540px) disables tall sticky traps cleanly
+    const ultraCompactWindow = computeViewportSnapshot(1280, 500, false, false, true);
+    assert.equal(ultraCompactWindow.isShortViewport, true);
+    assert.equal(ultraCompactWindow.isCompactHeight, true);
+    assert.equal(ultraCompactWindow.canUseStickyRunway, false);
 
     const ipadLandscape = computeViewportSnapshot(1180, 820, true, true, true);
     assert.equal(ipadLandscape.device, "tablet");

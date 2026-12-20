@@ -23,24 +23,24 @@
   --font-arabic-body: "Readex Pro", var(--next-font-arabic-body), system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-arabic-body);
 
-  /* Centralized Adaptive Layout Spacing Tokens */
-  --shell-max-w: 80rem; /* 1280px (expands to 90rem / 1440px at xxl) */
+  /* Centralized Adaptive Layout Spacing Tokens (Symmetrical Side Gutters + RightSectionNav Safe Corridor) */
+  --shell-max-w: 80rem; /* 1280px (expands to 86rem at 2xl and 92rem at 1920px+) */
   --shell-px: 1.25rem;
-  --section-py-mobile: 2.75rem;
-  --section-py-tablet: 3.5rem;
-  --section-py-desktop: 4.25rem;
-  --section-py-xxl: 5rem;
+  --section-py-mobile: 3.25rem;
+  --section-py-tablet: 4.25rem;
+  --section-py-desktop: 5rem;
+  --section-py-xxl: 5.75rem;
 }
 
 @media (min-width: 40rem) {
   :root {
-    --shell-px: 1.5rem;
+    --shell-px: 1.75rem;
   }
 }
 
 @media (min-width: 48rem) {
   :root {
-    --shell-px: 2rem;
+    --shell-px: 2.25rem;
   }
 }
 
@@ -50,18 +50,24 @@
   }
 }
 
+@media (min-width: 80rem) {
+  :root {
+    --shell-px: 4rem;
+  }
+}
+
 @media (min-width: 96rem) {
   :root {
-    --shell-max-w: 94rem; /* 1504px clean XL/XXL desktop */
+    --shell-max-w: 86rem; /* 1376px balanced editorial stage with generous side margins */
     --shell-px: 4rem;
-    --section-py-xxl: 5.25rem;
+    --section-py-xxl: 5.75rem;
   }
 }
 
 @media (min-width: 120rem) {
   :root {
-    --shell-max-w: 108rem; /* 1728px balanced 2K/QHD stage */
-    --shell-px: 5rem;
+    --shell-max-w: 92rem; /* 1472px 2K/QHD stage preserving full RightSectionNav label corridor */
+    --shell-px: 4.5rem;
   }
 }
 
@@ -405,17 +411,17 @@ body {
 }
 
 .hero-eyebrow-rule {
-  animation: hero-rule-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: hero-rule-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
 }
 
 .hero-name-first {
   display: inline-block;
-  animation: hero-name-first-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-name-first-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-name-second {
   display: inline-block;
-  animation: hero-name-second-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+  animation: hero-name-second-ltr 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.09s backwards;
 }
 
 [dir="rtl"] .hero-name-first {
@@ -427,11 +433,11 @@ body {
 }
 
 .hero-portrait-rise {
-  animation: hero-portrait-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-portrait-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-ring-expand {
-  animation: hero-ring-expand 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-ring-expand 1.05s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-studio-ignite {
@@ -439,11 +445,11 @@ body {
 }
 
 .hero-role-part-start {
-  animation: hero-role-part-start-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: hero-role-part-start-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
 }
 
 .hero-role-part-end {
-  animation: hero-role-part-end-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  animation: hero-role-part-end-ltr 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
 }
 
 [dir="rtl"] .hero-role-part-start {
@@ -455,11 +461,11 @@ body {
 }
 
 .hero-rise-stagger {
-  animation: hero-rise-settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) both;
+  animation: hero-rise-settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) backwards;
 }
 
 .hero-seal-enter {
-  animation: hero-seal-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  animation: hero-seal-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
 }
 
 .hero-cta-sheen-auto {

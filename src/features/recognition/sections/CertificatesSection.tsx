@@ -311,8 +311,9 @@ export const CertificatesSection = () => {
           )}
         </SectionStageEntrance>
       )}
+      </SectionDepthReveal>
 
-      {/* High-Res Lightbox Modal */}
+      {/* High-Res Lightbox Modal (Outside SectionDepthReveal transform so position:fixed anchors to viewport) */}
       <AnimatePresence>
         {activeCert && (
           <div
@@ -389,7 +390,6 @@ export const CertificatesSection = () => {
           </div>
         )}
       </AnimatePresence>
-      </SectionDepthReveal>
     </section>
   );
 };

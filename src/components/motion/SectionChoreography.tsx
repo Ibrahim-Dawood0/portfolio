@@ -147,13 +147,14 @@ export const SectionDepthReveal = ({
   );
 
   return (
-    <m.div
-      ref={containerRef}
-      style={{ scale, y, opacity }}
-      className={`origin-top ${className}`}
-    >
-      {children}
-    </m.div>
+    <div ref={containerRef}>
+      <m.div
+        style={{ scale, y, opacity }}
+        className={`origin-top ${className}`}
+      >
+        {children}
+      </m.div>
+    </div>
   );
 };
 

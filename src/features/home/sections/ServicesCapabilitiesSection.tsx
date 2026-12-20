@@ -255,14 +255,14 @@ export const ServicesCapabilitiesSection = () => {
       {/* Desktop Sticky 4/8 Runway gated by height, pointer, and reduced-motion */}
       <div
         ref={scrollTrackRef}
-        className={`relative py-10 sm:py-12 ${
-          useRunway ? "lg:py-0 lg:h-[225vh]" : "lg:py-16"
+        className={`relative py-14 sm:py-16 ${
+          useRunway ? "lg:py-0 lg:h-[235vh]" : "lg:py-20"
         }`}
       >
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-4 flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
               : "flex flex-col justify-center"
           }
         >

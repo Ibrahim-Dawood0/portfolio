@@ -17,8 +17,8 @@ export const BREAKPOINTS = {
 
 /** Viewport height thresholds for gating tall sticky scroll runways. */
 export const HEIGHT_BREAKPOINTS = {
-  compact: 680,
-  short: 760,
+  compact: 540,
+  short: 620,
 } as const;
 
 /** Per-device internal sub-scale thresholds (SM / MD / LG / XL / XXL inside each device). */
@@ -133,7 +133,7 @@ export function computeViewportSnapshot(
   const orientation: OrientationType = height >= width ? "portrait" : "landscape";
   const isShortViewport = height < HEIGHT_BREAKPOINTS.short;
   const isCompactHeight = height < HEIGHT_BREAKPOINTS.compact;
-  const canUseStickyRunway = isHydrated && device === "desktop" && !isShortViewport;
+  const canUseStickyRunway = isHydrated && device === "desktop" && !isCompactHeight;
 
   return {
     width,

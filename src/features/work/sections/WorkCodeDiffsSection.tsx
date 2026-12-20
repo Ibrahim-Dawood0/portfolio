@@ -93,7 +93,7 @@ export const WorkCodeDiffsSection = () => {
   };
 
   return (
-    <section id="performance-diffs" className="relative overflow-x-clip">
+    <section id="performance-diffs" className="relative">
       <div
         ref={scrollTrackRef}
         className={`relative py-14 sm:py-16 ${
@@ -103,11 +103,11 @@ export const WorkCodeDiffsSection = () => {
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:py-6 flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
               : "flex flex-col justify-center"
           }
         >
-          <div className="shell-container relative z-10">
+          <div className="shell-container relative z-10 overflow-x-clip">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-start lg:items-center">
               {/* START COLUMN (4 Cols): Heading + 4-Benchmark Rail + Stepper */}
               <div className="lg:col-span-4 space-y-4">
