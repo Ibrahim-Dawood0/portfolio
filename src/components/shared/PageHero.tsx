@@ -19,6 +19,14 @@ interface HeroParallaxValue {
 
 const HeroParallaxContext = createContext<HeroParallaxValue | null>(null);
 
+/** Exposes parent `PageHeroShell` scroll progress & reduced-motion state to bespoke parallax planes. */
+export const usePageHeroParallax = (): HeroParallaxValue => {
+  const ctx = useContext(HeroParallaxContext);
+  const fallback = useMotionValue(0);
+  const reduced = Boolean(useReducedMotion());
+  return ctx ?? { progress: fallback, reduced };
+};
+
 interface PageHorizonBackdropProps {
   progress: MotionValue<number>;
 }
@@ -123,6 +131,8 @@ interface PageHeroShellProps {
   /** Element id the bottom scroll cue smooth-scrolls to. */
   cueTarget?: string;
   cueLabel?: string;
+  align?: "center" | "end";
+  cuePosition?: "center" | "end";
   className?: string;
   contentClassName?: string;
   children: React.ReactNode;
@@ -136,6 +146,8 @@ export const PageHeroShell = ({
   id,
   cueTarget,
   cueLabel,
+  align = "center",
+  cuePosition = "center",
   className = "",
   contentClassName = "",
   children,
@@ -157,6 +169,16 @@ export const PageHeroShell = ({
     window.scrollTo({ top: y, behavior: "smooth" });
   };
 
+  const alignClasses =
+    align === "end"
+      ? "justify-start lg:justify-end pb-14 lg:pb-0"
+      : "justify-center pb-24";
+
+  const cueClasses =
+    cuePosition === "end"
+      ? "bottom-3 sm:bottom-5 inset-x-0 mx-auto lg:inset-x-auto lg:end-8 xl:end-12 lg:mx-0"
+      : "bottom-3 sm:bottom-5 inset-x-0 mx-auto";
+
   return (
     <HeroParallaxContext.Provider value={{ progress: scrollYProgress, reduced }}>
       <section
@@ -167,7 +189,7 @@ export const PageHeroShell = ({
         <PageHorizonBackdrop progress={scrollYProgress} />
 
         <div
-          className={`shell-container relative z-10 flex-1 flex flex-col justify-center pb-24 ${contentClassName}`}
+          className={`shell-container relative z-10 flex-1 flex flex-col ${alignClasses} ${contentClassName}`}
         >
           {children}
         </div>
@@ -176,7 +198,7 @@ export const PageHeroShell = ({
           <button
             type="button"
             onClick={handleCue}
-            className="absolute bottom-3 sm:bottom-5 inset-x-0 mx-auto w-fit z-20 inline-flex items-center gap-2 min-h-[44px] px-4 font-mono text-[11px] text-[#98A8B3] hover:text-[#E9B97E] transition-colors cursor-pointer"
+            className={`absolute ${cueClasses} w-fit z-30 inline-flex items-center gap-2 min-h-[44px] px-4 font-mono text-[11px] text-[#98A8B3] hover:text-[#E9B97E] transition-colors cursor-pointer`}
           >
             <span>{cueLabel ?? t("pageHero.scrollCue")}</span>
             <ArrowDown
