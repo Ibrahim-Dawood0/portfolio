@@ -284,5 +284,11 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(aboutHero, /aboutCurtainStart/);
     assert.match(aboutHero, /usePageHeroParallax/);
     assert.doesNotMatch(aboutHero, /rounded-t-full/);
+
+    const workHero = readSrc("src/features/work/sections/WorkHeroSection.tsx");
+    assert.match(workHero, /workCurtainStart/);
+    assert.match(workHero, /ProjectVisualStage/);
+    assert.match(workHero, /usePageHeroParallax/);
+    assert.doesNotMatch(workHero, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
   });
 });
