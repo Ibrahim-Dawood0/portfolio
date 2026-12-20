@@ -93,7 +93,7 @@ export const HeroSection = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full overflow-x-clip pt-24 sm:pt-28 lg:pt-24 xl:pt-[6.25rem] 2xl:pt-28 pb-0 lg:min-h-[calc(100svh-3.5rem)] lg:flex lg:flex-col"
+      className="relative w-full overflow-x-clip pt-24 sm:pt-28 lg:pt-[5.5rem] xl:pt-24 2xl:pt-24 pb-0 lg:min-h-[calc(100svh-3.5rem)] lg:flex lg:flex-col lg:justify-end"
     >
       {/* Full-Bleed Desktop Background Stage (Unclipped by shell-container max-width) */}
       <div
@@ -204,9 +204,9 @@ export const HeroSection = () => {
       </div>
 
       {/* Constrained Editorial Shell Container */}
-      <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-between">
+      <div className="shell-container relative flex-1 flex flex-col justify-start lg:justify-end">
         {/* Top Header Layer Stack (Eyebrow + H1 at z-10 BEHIND Portrait z-20; Interactive Roles at z-30 ABOVE) */}
-        <div className="relative select-none text-center lg:pt-1 xl:pt-2">
+        <div className="relative select-none text-center">
           <m.div
             style={{ y: headerY, opacity: headerOpacity }}
             className="relative z-10 space-y-1 sm:space-y-1.5"
@@ -314,7 +314,7 @@ export const HeroSection = () => {
         </div>
 
         {/* Main 12-Col Overlapping Portrait & Editorial Stage */}
-        <div className="relative mt-3 sm:mt-5 lg:-mt-7 xl:-mt-9 2xl:-mt-11 rtl:lg:-mt-7 rtl:xl:-mt-9 rtl:2xl:-mt-11 grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-6 lg:gap-5">
+        <div className="relative mt-2 sm:mt-3 lg:-mt-12 xl:-mt-14 2xl:-mt-[4.25rem] rtl:lg:-mt-12 rtl:xl:-mt-14 rtl:2xl:-mt-[4.25rem] grid grid-cols-1 md:grid-cols-12 items-start lg:items-end gap-6 lg:gap-5">
           {/* Start Column: Frame-0 Staggered Editorial Pitch (Badge -> Tagline -> CTAs -> Ventures) */}
           <div className="order-2 md:col-span-6 lg:order-1 lg:col-span-4 lg:self-center lg:py-8 2xl:py-12 relative z-30 space-y-4 text-center md:text-start">
             <div
@@ -436,7 +436,7 @@ export const HeroSection = () => {
             </div>
 
             <div
-              className="relative pointer-events-none origin-bottom w-[290px] sm:w-[340px] md:w-[360px] lg:w-[min(420px,34vw)] xl:w-[min(500px,35vw)] 2xl:w-[min(620px,36vw)] h-[340px] sm:h-[400px] md:h-[400px] lg:h-[min(580px,62svh)] xl:h-[min(640px,65svh)] 2xl:h-[min(840px,68svh)] [@media(max-height:759px)]:lg:h-[54svh]"
+              className="relative pointer-events-none origin-bottom w-[310px] sm:w-[370px] md:w-[420px] lg:w-[min(515px,42vw)] xl:w-[min(575px,41vw)] 2xl:w-[min(680px,41vw)] h-[375px] sm:h-[445px] md:h-[510px] lg:h-[min(635px,66svh)] xl:h-[min(705px,69svh)] 2xl:h-[min(880px,72svh)] [@media(max-height:759px)]:lg:h-[63svh]"
             >
               <div className="hero-portrait-rise relative w-full h-full origin-bottom flex items-end justify-center">
               {/* Tight Silhouette Hover Zone (Desktop fine pointer only; prevents stealing touch taps) */}
