@@ -3,6 +3,7 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { AboutHeroSection } from "@/features/about/sections/AboutHeroSection";
 import { AboutSection } from "@/features/about/sections/AboutSection";
 import { ExperienceSection } from "@/features/about/sections/ExperienceSection";
 import { SkillsSection } from "@/features/about/sections/SkillsSection";
@@ -39,7 +40,8 @@ export default async function AboutPage() {
         <CustomCursor />
         <Navbar />
         <RightSectionNav />
-        <main className="pt-20 sm:pt-24">
+        <main>
+          <AboutHeroSection />
           <AboutSection />
           <SectionTransitionBridge />
           <ExperienceSection />

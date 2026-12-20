@@ -44,6 +44,7 @@ import { personalInfo as staticPersonalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
 import { useCmsData } from "@/context/CmsDataContext";
 import { useStickyRunwayEnabled } from "@/core/responsive/useViewport";
+import { PageHorizonBackdrop } from "@/components/shared/PageHero";
 import { submitContactInquiryAction } from "@/features/contact/submitInquiryAction";
 
 /**
@@ -267,11 +268,12 @@ export function ContactClient() {
           <div
             className={
               useRunway
-                ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] flex items-center py-10 lg:py-6"
-                : "flex items-center py-12 sm:py-16 lg:py-20"
+                ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] flex items-center overflow-x-clip py-10 lg:py-6"
+                : "relative flex items-center overflow-x-clip py-12 sm:py-16 lg:py-20"
             }
           >
-            <div className="shell-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <PageHorizonBackdrop progress={scrollYProgress} />
+            <div className="shell-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Narrative Opener (5 cols) */}
               <div className="lg:col-span-5 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10171D]/90 border border-white/10 text-[#E9B97E] font-mono text-[11px] font-medium">
@@ -304,7 +306,7 @@ export function ContactClient() {
                 <div className="pt-1 flex flex-wrap items-center gap-4">
                   <a
                     href="#contact-form"
-                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[42px] px-5 py-2.5 rounded-full bg-[#10171D] border border-[#DDA15E]/55 hover:bg-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-xs font-bold transition-colors group"
+                    className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[42px] px-5 py-2.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold shadow-lg shadow-[#DDA15E]/20 transition-colors group"
                   >
                     <span>{t("contactPage.skipToForm")}</span>
                     <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />

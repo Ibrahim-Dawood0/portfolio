@@ -34,6 +34,7 @@ import {
   ARTICLE_TRACKS,
 } from "@/data/insightsData";
 import { useTranslation } from "@/context/LanguageContext";
+import { HeroLayer, PageHeroShell } from "@/components/shared/PageHero";
 import { useCmsData } from "@/context/CmsDataContext";
 
 const TRACK_ICONS: Record<ArticleCategory, React.ElementType> = {
@@ -168,10 +169,10 @@ export function BlogClient() {
       <Navbar />
       <RightSectionNav />
 
-      <main className="pt-20 sm:pt-24">
+      <main>
         {/* Section 1: Journal Opening Hero & Asymmetric Featured Spotlight */}
-        <section id="featured" className="relative section-spacing shell-container space-y-12">
-          <div className="space-y-4 pb-8 border-b border-white/[0.08]">
+        <PageHeroShell id="featured" cueTarget="articles" contentClassName="space-y-8 sm:space-y-10">
+          <HeroLayer kind="header" className="space-y-4 max-w-4xl">
             <EditorialRuleReveal immediate>
               <span>{t("insights.eyebrow")}</span>
             </EditorialRuleReveal>
@@ -188,10 +189,26 @@ export function BlogClient() {
             <p className="max-w-2xl text-gray-300 text-sm sm:text-base 2xl:text-lg font-light leading-relaxed">
               {t("insights.desc")}
             </p>
-          </div>
+
+            <div className="flex flex-wrap gap-2 pt-2">
+              {ARTICLE_TRACKS.map((cat, idx) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => handleJumpToTrack(cat)}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full border border-white/10 bg-[#10171D]/80 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#E9B97E] font-mono text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <span dir="ltr" className="text-[10px] text-[#DDA15E]">
+                    0{idx + 1}
+                  </span>
+                  <span>{getTrackLabel(cat)}</span>
+                </button>
+              ))}
+            </div>
+          </HeroLayer>
 
           {featuredArticle && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <HeroLayer kind="stage" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Narrative Spotlight (7 cols) */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
@@ -275,9 +292,9 @@ export function BlogClient() {
                   </pre>
                 </div>
               </VisualStageReveal>
-            </div>
+            </HeroLayer>
           )}
-        </section>
+        </PageHeroShell>
 
         <SectionTransitionBridge />
 

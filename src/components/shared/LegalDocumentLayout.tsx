@@ -24,6 +24,7 @@ import {
   EditorialStaggerItem,
   LUXURY_EASE,
 } from "@/components/motion/SectionChoreography";
+import { HeroLayer, PageHeroShell } from "@/components/shared/PageHero";
 import { personalInfo } from "@/data/portfolioData";
 import { useTranslation } from "@/context/LanguageContext";
 import type { LegalDocumentData } from "@/data/legalData";
@@ -59,10 +60,14 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
       <Navbar />
       <RightSectionNav />
 
-      <main className="pt-24 sm:pt-28 overflow-x-clip">
-        {/* Hero & TL;DR Summary Band */}
-        <section id="legal-summary" className="pb-12 sm:pb-16">
-          <div className="shell-container space-y-8">
+      <main className="overflow-x-clip">
+        {/* Full-Viewport Charter Hero & TL;DR Summary */}
+        <PageHeroShell
+          id="legal-summary"
+          cueTarget="legal-clauses"
+          cueLabel={t("pageHero.legalRead")}
+        >
+          <HeroLayer kind="header" className="space-y-8">
             {/* Top Utility Row: Back Home + Privacy/Terms Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
@@ -129,7 +134,9 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                 {isAr ? document.subtitleAr : document.subtitleEn}
               </p>
             </div>
+          </HeroLayer>
 
+          <HeroLayer kind="stage" className="mt-8">
             {/* 3-Point Plain-Language Summary Strip */}
             <EditorialStaggerGroup className="rounded-2xl border border-white/[0.08] bg-[#0C1319]/85 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-white/[0.07]">
               {document.summary.map((point, idx) => (
@@ -148,8 +155,8 @@ export const LegalDocumentLayout = ({ document }: LegalDocumentLayoutProps) => {
                 </EditorialStaggerItem>
               ))}
             </EditorialStaggerGroup>
-          </div>
-        </section>
+          </HeroLayer>
+        </PageHeroShell>
 
         <SectionTransitionBridge />
 

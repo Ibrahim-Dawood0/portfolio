@@ -27,6 +27,7 @@ export const RightSectionNav = () => {
       ];
     } else if (pathname === "/work") {
       return [
+        { id: "work-hero", label: t("rightNav.intro") },
         { id: "projects", label: t("rightNav.caseStudies") },
         { id: "delivery-proof", label: t("rightNav.proof") },
         { id: "engineering", label: t("rightNav.systemDesign") },
@@ -37,6 +38,7 @@ export const RightSectionNav = () => {
       ];
     } else if (pathname === "/about") {
       return [
+        { id: "about-hero", label: t("rightNav.intro") },
         { id: "about", label: t("rightNav.bioMatrix") },
         { id: "experience", label: t("rightNav.timeline") },
         { id: "skills", label: t("rightNav.capabilities") },

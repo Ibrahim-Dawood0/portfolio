@@ -22,7 +22,6 @@ import { EditorialCaseRow } from "@/components/shared/EditorialCaseRow";
 import { ProjectQuickModal } from "@/components/shared/ProjectQuickModal";
 import {
   EditorialHeadingReveal,
-  EditorialRuleReveal,
   SectionStageEntrance,
 } from "@/components/motion/SectionChoreography";
 import { useTranslation } from "@/context/LanguageContext";
@@ -223,35 +222,16 @@ export const ProjectsSection = () => {
       <div className="space-y-6 pb-8 border-b border-white/[0.08]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <EditorialRuleReveal immediate>
-              <span>{t("projects.heroEyebrow")}</span>
-            </EditorialRuleReveal>
-
-            <EditorialHeadingReveal immediate>
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-6xl font-bold text-white tracking-tight leading-[1.08] text-balance">
-                {t("projects.title")}{" "}
-                <span className="block text-[#DDA15E] italic rtl:not-italic font-semibold mt-1">
-                  {t("projects.subtitle")}
-                </span>
-              </h1>
+            <EditorialHeadingReveal>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-[1.1] rtl:leading-[1.25] text-balance">
+                {t("pageHero.workArchiveTitle")}
+              </h2>
             </EditorialHeadingReveal>
-
-            <p className="max-w-2xl text-gray-300 text-sm sm:text-base 2xl:text-lg font-light leading-relaxed">
-              {t("projects.heroDesc")}
-            </p>
           </div>
 
-          {/* Right Action & Architectural Proof Summary (Single Solid Gold CTA) */}
+          {/* Architectural Proof Summary */}
           <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-[#DDA15E]/20 group"
-            >
-              <span>{t("projects.startSimilar")}</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-            </Link>
-
-            <div className="flex flex-wrap items-center gap-5 text-xs border-t border-white/[0.08] pt-3">
+            <div className="flex flex-wrap items-center gap-5 text-xs">
               <div>
                 <span dir="ltr" className="font-mono font-bold text-[#DDA15E] text-sm me-1.5">
                   0{projects.length}

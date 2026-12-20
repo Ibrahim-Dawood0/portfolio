@@ -153,9 +153,9 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
 
     // Above-the-fold inner route H1s opt into immediate={true} so LCP is never delayed at opacity:0
     for (const opener of [
-      "src/features/work/sections/ProjectsSection.tsx",
+      "src/features/work/sections/WorkHeroSection.tsx",
       "src/features/project-detail/components/CaseHeroShowcase.tsx",
-      "src/features/about/sections/AboutSection.tsx",
+      "src/features/about/sections/AboutHeroSection.tsx",
       "src/app/blog/BlogClient.tsx",
       "src/features/insight-detail/components/InsightDetailClient.tsx",
       "src/app/contact/ContactClient.tsx",
@@ -250,5 +250,33 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(css, /--shell-max-w:\s*92rem/);
     assert.match(css, /\.hero-role-part-start\s*\{[\s\S]*?backwards;/);
     assert.match(css, /\.hero-seal-enter\s*\{[\s\S]*?backwards;/);
+  });
+
+  it("gives every route a bespoke 100svh PageHeroShell with scroll parallax and a single h1", () => {
+    const shell = readSrc("src/components/shared/PageHero.tsx");
+    assert.match(shell, /min-h-\[100svh\]/);
+    assert.match(shell, /useScroll/);
+    assert.match(shell, /useReducedMotion/);
+    assert.doesNotMatch(shell, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
+
+    const wired: Array<[string, RegExp]> = [
+      ["src/features/work/sections/WorkHeroSection.tsx", /id="work-hero"/],
+      ["src/features/about/sections/AboutHeroSection.tsx", /id="about-hero"/],
+      ["src/app/blog/BlogClient.tsx", /PageHeroShell id="featured"/],
+      ["src/features/project-detail/components/CaseHeroShowcase.tsx", /id="case-hero"/],
+      ["src/features/insight-detail/components/InsightDetailClient.tsx", /id="article-hero"/],
+      ["src/components/shared/LegalDocumentLayout.tsx", /id="legal-summary"/],
+    ];
+    for (const [file, pattern] of wired) {
+      const src = readSrc(file);
+      assert.match(src, /PageHeroShell/);
+      assert.match(src, pattern);
+      assert.equal((src.match(/<h1\b/g) ?? []).length, 1, `${file} must render exactly one <h1>`);
+    }
+
+    const contact = readSrc("src/app/contact/ContactClient.tsx");
+    assert.match(contact, /PageHorizonBackdrop/);
+    assert.equal((readSrc("src/features/work/sections/ProjectsSection.tsx").match(/<h1\b/g) ?? []).length, 0);
+    assert.equal((readSrc("src/features/about/sections/AboutSection.tsx").match(/<h1\b/g) ?? []).length, 0);
   });
 });

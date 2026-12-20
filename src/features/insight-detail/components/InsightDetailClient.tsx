@@ -15,6 +15,7 @@ import {
   SectionStageEntrance,
 } from "@/components/motion/SectionChoreography";
 import { SectionTransitionBridge } from "@/components/motion/SectionTransitionBridge";
+import { HeroLayer, PageHeroShell } from "@/components/shared/PageHero";
 import { useTranslation } from "@/context/LanguageContext";
 
 interface InsightDetailClientProps {
@@ -41,63 +42,68 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
       <CustomCursor />
       <Navbar />
 
-      <main className="pt-20 sm:pt-24">
-        <div className="section-spacing shell-container">
-          <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
-          {/* Navigation Breadcrumbs */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] font-mono text-xs font-semibold transition-all group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#DDA15E] rtl:rotate-180" />
-              <span>{t("insightDetail.backToAll")}</span>
-            </Link>
+      <main>
+        <PageHeroShell
+          id="article-hero"
+          cueTarget="article-body"
+          cueLabel={t("pageHero.articleBegin")}
+        >
+          <HeroLayer kind="header" className="max-w-4xl mx-auto w-full space-y-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 py-2 rounded-full bg-[#10171D] border border-white/10 hover:border-[#DDA15E]/50 text-gray-300 hover:text-[#DDA15E] font-mono text-xs font-semibold transition-all group"
+              >
+                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform text-[#DDA15E] rtl:rotate-180" />
+                <span>{t("insightDetail.backToAll")}</span>
+              </Link>
 
-            <span className="px-3.5 py-1 rounded-full bg-[#10171D] border border-[#2A6F7D]/45 text-[#98C1C9] font-mono text-xs font-bold">
-              {categoryLabel}
-            </span>
-          </div>
+              <span className="px-3.5 py-1 rounded-full bg-[#10171D] border border-[#2A6F7D]/45 text-[#98C1C9] font-mono text-xs font-bold">
+                {categoryLabel}
+              </span>
+            </div>
 
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-gray-400">
+              <span className="text-[#DDA15E] font-bold">
+                {isAr ? "Ø¥Ø¨Ø±Ø§Ù‡ÙŠÙ… Ø¯Ø§ÙˆØ¯" : "Ibrahim Dawood"}
+              </span>
+              <span aria-hidden="true">Â·</span>
+              <span>{date}</span>
+              <span aria-hidden="true">Â·</span>
+              <div className="inline-flex items-center gap-1.5 text-[#DDA15E]">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{readTime}</span>
+              </div>
+            </div>
+
+            <EditorialHeadingReveal immediate>
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1] rtl:leading-[1.25] text-balance">
+                {title}
+              </h1>
+            </EditorialHeadingReveal>
+
+            <p className="max-w-2xl mx-auto text-gray-300 text-base sm:text-lg font-light leading-relaxed">
+              {excerpt}
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              {article.tags.map((tTag) => (
+                <span
+                  key={tTag}
+                  dir="ltr"
+                  className="rounded-lg border border-white/[0.08] px-3 py-1 font-mono text-xs text-gray-300 bg-[#090D10]/80"
+                >
+                  #{tTag}
+                </span>
+              ))}
+            </div>
+          </HeroLayer>
+        </PageHeroShell>
+
+        <section id="article-body" className="section-spacing shell-container">
+          <div className="max-w-4xl mx-auto">
           {/* Editorial Article Container */}
           <article className="p-4 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl bg-[#0C1319]/90 border border-white/10 shadow-2xl space-y-8">
-            <header className="space-y-4 border-b border-white/[0.08] pb-8">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-gray-400">
-                <span className="text-[#DDA15E] font-bold">
-                  {isAr ? "إبراهيم داود" : "Ibrahim Dawood"}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{date}</span>
-                <span aria-hidden="true">·</span>
-                <div className="inline-flex items-center gap-1.5 text-[#DDA15E]">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{readTime}</span>
-                </div>
-              </div>
-
-              <EditorialHeadingReveal immediate>
-                <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight rtl:leading-[1.22] text-balance">
-                  {title}
-                </h1>
-              </EditorialHeadingReveal>
-
-              <p className="text-gray-300 text-base sm:text-lg font-light leading-relaxed">
-                {excerpt}
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {article.tags.map((tTag) => (
-                  <span
-                    key={tTag}
-                    dir="ltr"
-                    className="rounded-lg border border-white/[0.08] px-3 py-1 font-mono text-xs text-gray-300 bg-[#090D10]/80"
-                  >
-                    #{tTag}
-                  </span>
-                ))}
-              </div>
-            </header>
-
             {/* Real Parsed Article Prose & Code */}
             <SectionStageEntrance delay={0.04}>
               <ArticleBodyRenderer content={content} />
@@ -109,7 +115,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
                 <BrandLogo size={40} variant="badge" />
                 <div>
                   <h4 className="font-display text-base font-bold text-white">
-                    {isAr ? "إبراهيم داود" : "Ibrahim Dawood"}
+                    {isAr ? "Ø¥Ø¨Ø±Ø§Ù‡ÙŠÙ… Ø¯Ø§ÙˆØ¯" : "Ibrahim Dawood"}
                   </h4>
                   <p className="text-xs font-mono text-gray-400">
                     {t("insightDetail.authorRole")}
@@ -126,7 +132,7 @@ export const InsightDetailClient = ({ article }: InsightDetailClientProps) => {
             </footer>
           </article>
           </div>
-        </div>
+        </section>
 
         <SectionTransitionBridge />
       </main>

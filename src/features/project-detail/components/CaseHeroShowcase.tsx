@@ -27,6 +27,7 @@ import { NoorakPhoneMockup } from "@/features/home/sections/noorak-mockups/Noora
 import { NoorakDesktopMockup } from "@/features/home/sections/noorak-mockups/NoorakDesktopMockup";
 import { useTranslation } from "@/context/LanguageContext";
 import { useViewport } from "@/core/responsive/useViewport";
+import { HeroLayer, PageHeroShell } from "@/components/shared/PageHero";
 
 interface CaseHeroShowcaseProps {
   currentIndex: number;
@@ -112,8 +113,9 @@ export const CaseHeroShowcase = ({
   const isNoorak = project.id === "noorak";
 
   return (
-    <section id="case-hero" className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">
-      <div className="shell-container space-y-10">
+    <>
+      <PageHeroShell id="case-hero" cueTarget="case-showcase" cueLabel={t("pageHero.projectExplore")} contentClassName="space-y-8 sm:space-y-10">
+        <HeroLayer kind="header" className="space-y-8 sm:space-y-10">
         {/* Top Breadcrumb & Index Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
           <Link
@@ -225,8 +227,10 @@ export const CaseHeroShowcase = ({
             </Link>
           </div>
         </div>
+        </HeroLayer>
 
         {/* 4-Pillar Proof KPI Strip */}
+        <HeroLayer kind="stage">
         <EditorialStaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {metrics.map((metric, mIdx) => (
             <EditorialStaggerItem key={metric.label} index={mIdx}>
@@ -249,7 +253,11 @@ export const CaseHeroShowcase = ({
             </EditorialStaggerItem>
           ))}
         </EditorialStaggerGroup>
+        </HeroLayer>
+      </PageHeroShell>
 
+      <section id="case-showcase" className="relative pb-12 sm:pb-16">
+      <div className="shell-container space-y-10">
         {/* Multi-Surface Interactive Product Showcase (Noorak Live Switcher OR Tailored Project Stage) */}
         {isNoorak ? (
           <VisualStageReveal immediate>
@@ -396,6 +404,7 @@ export const CaseHeroShowcase = ({
           </VisualStageReveal>
         )}
       </div>
-    </section>
+      </section>
+    </>
   );
 };

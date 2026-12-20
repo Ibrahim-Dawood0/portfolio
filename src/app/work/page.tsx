@@ -3,6 +3,7 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Navbar } from "@/components/shared/Navbar";
 import { RightSectionNav } from "@/components/shared/RightSectionNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { WorkHeroSection } from "@/features/work/sections/WorkHeroSection";
 import { ProjectsSection } from "@/features/work/sections/ProjectsSection";
 import { WorkDeliveryProofSection } from "@/features/work/sections/WorkDeliveryProofSection";
 import { EngineeringEdgeSection } from "@/features/home/sections/EngineeringEdgeSection";
@@ -35,7 +36,8 @@ export default async function WorkPage() {
         <CustomCursor />
         <Navbar />
         <RightSectionNav />
-        <main className="pt-20 sm:pt-24">
+        <main>
+          <WorkHeroSection />
           <ProjectsSection />
           <SectionTransitionBridge />
           <WorkDeliveryProofSection />
