@@ -291,4 +291,21 @@ describe("Bilingual (EN + AR) SEO, GEO & Luxury Motion Choreography", () => {
     assert.match(workHero, /usePageHeroParallax/);
     assert.doesNotMatch(workHero, /from\s+["']framer-motion["'][\s\S]{0,60}\bmotion\b/);
   });
+
+  it("elevates below-the-fold Home sections with studio backdrops, bespoke folder visuals, and Horizon Footer arc", () => {
+    const folder = readSrc("src/features/home/sections/FolderProjectCard.tsx");
+    const services = readSrc("src/features/home/sections/ServicesCapabilitiesSection.tsx");
+    const featured = readSrc("src/features/home/sections/FeaturedProjectsSection.tsx");
+    const process = readSrc("src/features/home/sections/ProcessWorkflowSection.tsx");
+    const testimonials = readSrc("src/features/recognition/sections/TestimonialsSection.tsx");
+    const footer = readSrc("src/components/shared/Footer.tsx");
+
+    assert.match(folder, /ProjectVisualStage/);
+    assert.match(services, /homeWatermarkSolutions/);
+    assert.match(featured, /homeWatermarkWork/);
+    assert.match(process, /homeWatermarkProcess/);
+    assert.match(testimonials, /homeWatermarkProof/);
+    assert.match(footer, /rounded-\[100%\] border-t border-\[#DDA15E\]\/35/);
+    assert.doesNotMatch(footer, /blur-\[130px\]/);
+  });
 });

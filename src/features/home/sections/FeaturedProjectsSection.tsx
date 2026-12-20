@@ -109,6 +109,16 @@ export const FeaturedProjectsSection = () => {
     [segStart, segEnd],
     prefersReducedMotion || !useRunway ? [0, 0] : [10, -10]
   );
+  const watermarkX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion || !useRunway ? [0, 0] : isAr ? [-42, 42] : [42, -42]
+  );
+  const haloRotate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion || !useRunway ? [0, 0] : [-12, 16]
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!useRunway || total <= 1) return;
@@ -181,20 +191,48 @@ export const FeaturedProjectsSection = () => {
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
-              : "flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center overflow-hidden"
+              : "relative flex flex-col justify-center overflow-hidden"
           }
         >
-          <div className="shell-container">
+          {/* Ambient 3D Studio Backdrop Behind Folder Deck (Zero CSS Blur Overhead) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+          >
+            <m.div
+              style={{ rotate: haloRotate }}
+              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[620px] xl:w-[760px] aspect-square rounded-full border border-white/[0.035]"
+            >
+              <div className="w-[82%] h-[82%] m-[9%] rounded-full border border-dashed border-[#DDA15E]/[0.06]" />
+            </m.div>
+
+            <div
+              className="hidden lg:block absolute left-1/2 -translate-x-1/2 bottom-0 w-[680px] h-[360px] transition-opacity duration-500"
+              style={{
+                background:
+                  activeIndex % 2 === 0
+                    ? "radial-gradient(ellipse closest-side at 50% 60%, rgba(42,111,125,0.22) 0%, rgba(221,161,94,0.10) 52%, transparent 100%)"
+                    : "radial-gradient(ellipse closest-side at 50% 60%, rgba(221,161,94,0.20) 0%, rgba(42,111,125,0.12) 52%, transparent 100%)",
+              }}
+            />
+
+            <m.span
+              style={{ x: watermarkX }}
+              className="hidden xl:block absolute top-14 start-8 font-display font-bold uppercase rtl:normal-case tracking-[0.08em] rtl:tracking-normal text-[clamp(4.5rem,7vw,7.5rem)] leading-none text-white/[0.025] [-webkit-text-stroke:1px_rgba(255,255,255,0.06)]"
+            >
+              {t("pageHero.homeWatermarkWork")}
+            </m.span>
+          </div>
+
+          <div className="shell-container relative z-10">
             {/* Airy Header Row + Direct Next-Section Skip Button */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
-              <div className="max-w-2xl space-y-2">
-                <EditorialRuleReveal withRule={false}>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                    <span className="text-[#98A8B3] font-mono font-bold">{"// 02"}</span>
-                    <span className="text-white/20">|</span>
-                    <span>{t("featuredProjects.badge")}</span>
-                  </span>
+              <div className="max-w-2xl space-y-2.5">
+                <EditorialRuleReveal>
+                  <span className="text-[#98A8B3] font-bold">{"// 02"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("featuredProjects.badge")}</span>
                 </EditorialRuleReveal>
 
                 <EditorialHeadingReveal>

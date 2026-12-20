@@ -298,12 +298,10 @@ export const TestimonialsSection = () => {
         {/* Top Editorial Header + Dual-Lens Filter & Stepper */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10">
           <div className="max-w-3xl space-y-3">
-            <EditorialRuleReveal withRule={false}>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                <span className="text-[#98A8B3] font-mono font-bold">{"// 04"}</span>
-                <span className="text-white/20">|</span>
-                <span>{t("testimonials.badge")}</span>
-              </span>
+            <EditorialRuleReveal>
+              <span className="text-[#98A8B3] font-bold">{"// 04"}</span>
+              <span className="text-white/20">|</span>
+              <span>{t("testimonials.badge")}</span>
             </EditorialRuleReveal>
 
             <EditorialHeadingReveal>
@@ -396,15 +394,21 @@ export const TestimonialsSection = () => {
             />
           )}
 
-          {/* Soft Studio Radial Gradient (Zero GPU Blur Overhead) */}
+          {/* Soft Studio Radial Gradient & Watermark (Zero GPU Blur Overhead) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 start-1/4 w-[480px] h-[280px] rounded-full opacity-35"
+            className="pointer-events-none select-none absolute -top-24 start-1/4 w-[480px] h-[280px] rounded-full opacity-40"
             style={{
               background:
-                "radial-gradient(ellipse closest-side at 50% 50%, rgba(42,111,125,0.32) 0%, rgba(221,161,94,0.14) 55%, transparent 100%)",
+                "radial-gradient(ellipse closest-side at 50% 50%, rgba(42,111,125,0.34) 0%, rgba(221,161,94,0.16) 55%, transparent 100%)",
             }}
           />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden xl:block absolute bottom-6 end-8 font-display font-bold uppercase rtl:normal-case tracking-[0.08em] rtl:tracking-normal text-[clamp(4rem,6vw,6.75rem)] leading-none text-white/[0.02] [-webkit-text-stroke:1px_rgba(221,161,94,0.08)]"
+          >
+            {t("pageHero.homeWatermarkProof")}
+          </span>
 
           <AnimatePresence mode="wait">
             <m.div
@@ -566,12 +570,16 @@ export const TestimonialsSection = () => {
                     {current.kind === "project-review" && current.projectId ? (
                       <Link
                         href={`/project/${current.projectId}`}
-                        className="px-5 py-3.5 border-t border-white/[0.08] bg-[#080D11]/80 hover:bg-[#152129] flex items-center justify-between font-mono text-xs font-bold text-[#E9B97E] hover:text-white transition-colors group"
+                        className="relative overflow-hidden px-5 py-3.5 border-t border-white/[0.08] bg-[#080D11]/80 hover:bg-[#152129] flex items-center justify-between font-mono text-xs font-bold text-[#E9B97E] hover:text-white transition-colors group"
                       >
-                        <span>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-[#DDA15E]/25 to-transparent translate-x-[-140%] group-hover:translate-x-[520%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-520%] transition-transform duration-700 ease-out"
+                        />
+                        <span className="relative z-10">
                           {t("testimonials.viewCaseStudy")} · {displayProject}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#DDA15E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                        <ArrowUpRight className="relative z-10 w-4 h-4 text-[#DDA15E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                       </Link>
                     ) : (
                       <a
@@ -581,10 +589,14 @@ export const TestimonialsSection = () => {
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-3.5 border-t border-white/[0.08] bg-[#080D11]/80 hover:bg-[#152129] flex items-center justify-between font-mono text-xs font-bold text-[#E9B97E] hover:text-white transition-colors group"
+                        className="relative overflow-hidden px-5 py-3.5 border-t border-white/[0.08] bg-[#080D11]/80 hover:bg-[#152129] flex items-center justify-between font-mono text-xs font-bold text-[#E9B97E] hover:text-white transition-colors group"
                       >
-                        <span>{t("testimonials.verifyOnLinkedin")}</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#DDA15E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-[#DDA15E]/25 to-transparent translate-x-[-140%] group-hover:translate-x-[520%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-520%] transition-transform duration-700 ease-out"
+                        />
+                        <span className="relative z-10">{t("testimonials.verifyOnLinkedin")}</span>
+                        <ArrowUpRight className="relative z-10 w-4 h-4 text-[#DDA15E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                       </a>
                     )}
                   </div>

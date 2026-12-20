@@ -46,8 +46,18 @@ export const ImpactMetricsSection = () => {
     <section
       id="impact"
       aria-label={t("marquee.ariaLabel")}
-      className="marquee-wrapper relative w-full bg-[#0C1217]/95 border-t border-white/[0.08] border-b border-b-[#DDA15E]/45 py-3.5 sm:py-4 overflow-hidden select-none"
+      className="marquee-wrapper relative w-full bg-[#0A1015]/95 border-y border-white/[0.08] py-3.5 sm:py-4 overflow-hidden select-none"
     >
+      {/* Top & Bottom Edge-Masked Champagne Horizon Hairlines Anchoring the Hero Crescent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#DDA15E]/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#DDA15E]/60 to-transparent"
+      />
+
       <div
         className="marquee-mask w-full overflow-hidden"
         dir={locale === "ar" ? "rtl" : "ltr"}

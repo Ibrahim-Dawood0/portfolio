@@ -68,22 +68,34 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
       id={hideContactCard ? undefined : "contact"}
       className="relative z-10 border-t border-white/10 bg-[#090D10] text-gray-300 pt-14 sm:pt-20 pb-10 overflow-hidden"
     >
-      {/* Subtle Bottom-Right Warm Amber Ambient Glow */}
+      {/* Signature Horizon Crescent Finale Arc & Orbital Geometry (Zero Heavy Blur Overhead) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[220px] bg-[#DDA15E]/8 blur-[130px] rounded-full"
-      />
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+      >
+        <div className="hidden lg:block absolute end-[-10%] -top-24 w-[480px] aspect-square rounded-full border border-white/[0.035]">
+          <div className="w-[80%] h-[80%] m-[10%] rounded-full border border-dashed border-[#DDA15E]/[0.06]" />
+        </div>
+        <div
+          className="absolute left-1/2 -translate-x-1/2 -bottom-[320px] sm:-bottom-[370px] w-[145vw] max-w-[2200px] h-[440px] sm:h-[510px] rounded-[100%] border-t border-[#DDA15E]/35 [mask-image:linear-gradient(to_right,transparent_4%,black_20%,black_80%,transparent_96%)] [-webkit-mask-image:linear-gradient(to_right,transparent_4%,black_20%,black_80%,transparent_96%)]"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(221,161,94,0.14) 0%, rgba(42,111,125,0.10) 42%, rgba(9,13,16,0) 76%)",
+          }}
+        />
+      </div>
 
       <div className="shell-container space-y-14 sm:space-y-16 relative z-10">
         {/* Editorial Conversion CTA Band */}
         {!hideContactCard && (
           <EditorialFadeRise className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <EditorialRuleReveal withRule={false}>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] font-mono text-xs font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#DDA15E]" aria-hidden="true" />
-                  <span>{t("footer.available")}</span>
+              <EditorialRuleReveal>
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
+                <span>{t("footer.available")}</span>
               </EditorialRuleReveal>
 
               <EditorialHeadingReveal>
@@ -104,10 +116,14 @@ export const Footer = ({ hideContactCard = false }: FooterProps) => {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-[#DDA15E]/20 group"
+                  className="relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-black font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-[#DDA15E]/25 group"
                 >
-                  <span>{t("footer.startProject")}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent translate-x-[-140%] group-hover:translate-x-[420%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-420%] transition-transform duration-700 ease-out"
+                  />
+                  <span className="relative z-10">{t("footer.startProject")}</span>
+                  <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                 </Link>
 
                 <a

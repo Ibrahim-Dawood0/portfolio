@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   m,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -32,6 +33,8 @@ export const ServicesCapabilitiesSection = () => {
   const { t, locale } = useTranslation();
   const isAr = locale === "ar";
   const useRunway = useStickyRunwayEnabled();
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const isRtl = isAr;
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [mobileOpenIndex, setMobileOpenIndex] = useState<number>(0);
@@ -187,6 +190,16 @@ export const ServicesCapabilitiesSection = () => {
   });
 
   const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const watermarkX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion || !useRunway ? [0, 0] : isRtl ? [-36, 36] : [36, -36]
+  );
+  const haloRotate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion || !useRunway ? [0, 0] : [-10, 14]
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!useRunway) return;
@@ -262,21 +275,49 @@ export const ServicesCapabilitiesSection = () => {
         <div
           className={
             useRunway
-              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
-              : "flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center overflow-hidden"
+              : "relative flex flex-col justify-center overflow-hidden"
           }
         >
-          <div className="shell-container">
+          {/* Ambient 3D Studio Backdrop: Orbital Dial, Dynamic Gold/Petrol Key-Light & Drifting Watermark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+          >
+            <m.div
+              style={{ rotate: haloRotate }}
+              className="hidden lg:block absolute -end-24 top-1/2 -translate-y-1/2 w-[560px] xl:w-[680px] aspect-square rounded-full border border-white/[0.03]"
+            >
+              <div className="w-[82%] h-[82%] m-[9%] rounded-full border border-dashed border-[#DDA15E]/[0.06]" />
+            </m.div>
+
+            <div
+              className="hidden lg:block absolute end-[8%] top-1/2 -translate-y-1/2 w-[540px] h-[440px] rounded-full transition-opacity duration-500"
+              style={{
+                background:
+                  activeIndex % 2 === 0
+                    ? "radial-gradient(ellipse closest-side at 50% 50%, rgba(42,111,125,0.22) 0%, rgba(221,161,94,0.10) 52%, transparent 100%)"
+                    : "radial-gradient(ellipse closest-side at 50% 50%, rgba(221,161,94,0.18) 0%, rgba(42,111,125,0.12) 52%, transparent 100%)",
+              }}
+            />
+
+            <m.span
+              style={{ x: watermarkX }}
+              className="hidden xl:block absolute top-10 end-8 font-display font-bold uppercase rtl:normal-case tracking-[0.08em] rtl:tracking-normal text-[clamp(4.5rem,7vw,7.5rem)] leading-none text-white/[0.025] [-webkit-text-stroke:1px_rgba(221,161,94,0.09)]"
+            >
+              {t("pageHero.homeWatermarkSolutions")}
+            </m.span>
+          </div>
+
+          <div className="shell-container relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 xl:gap-10 items-start lg:items-center">
               {/* START COLUMN (4 cols): Fixed Section Header, 4-Step Index & Stepper */}
               <div className="lg:col-span-4 space-y-4">
-                <div className="space-y-2">
-                  <EditorialRuleReveal withRule={false}>
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-[11px] font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                      <span className="text-[#98A8B3] font-mono font-bold">{"// 01"}</span>
-                      <span className="text-white/20">|</span>
-                      <span>{t("services.badge")}</span>
-                    </span>
+                <div className="space-y-2.5">
+                  <EditorialRuleReveal>
+                    <span className="text-[#98A8B3] font-bold">{"// 01"}</span>
+                    <span className="text-white/20">|</span>
+                    <span>{t("services.badge")}</span>
                   </EditorialRuleReveal>
 
                   <EditorialHeadingReveal>

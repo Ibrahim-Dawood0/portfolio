@@ -61,12 +61,12 @@ export const SolutionEditorialChapter = ({
       transition={{ duration: 0.22, ease: LUXURY_EASE }}
       className="space-y-3.5 min-[2000px]:space-y-4"
     >
-      {/* Top Solution Bar: Step + Badge + 3 Concise Tags */}
+      {/* Top Solution Bar: Step + Badge + Sharp 1px Architectural Meta Tags */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
           <span
             dir="ltr"
-            className="font-display text-2xl sm:text-[1.65rem] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#DDA15E] via-[#DDA15E]/55 to-white/15 select-none tabular-nums"
+            className="font-display text-2xl sm:text-[1.75rem] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#DDA15E] via-[#DDA15E]/55 to-white/15 select-none tabular-nums"
           >
             {chapter.step}
           </span>
@@ -79,11 +79,14 @@ export const SolutionEditorialChapter = ({
           </div>
         </div>
 
-        <div dir="ltr" className="hidden sm:flex flex-wrap items-center gap-1.5">
+        <div
+          dir="ltr"
+          className="hidden sm:flex flex-wrap items-center divide-x divide-white/10 border border-white/[0.08] bg-[#090D10]/75"
+        >
           {topDeliverables.map((item) => (
             <span
               key={item}
-              className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[10px] text-gray-300"
+              className="px-2.5 py-1 font-mono text-[10px] text-gray-300"
             >
               {item}
             </span>
@@ -176,10 +179,14 @@ export const SolutionEditorialChapter = ({
           <div className="pt-1">
             <Link
               href={`/contact?scope=${chapter.contactScope}`}
-              className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] hover:bg-[#DDA15E] border border-[#DDA15E]/45 hover:border-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-[11px] font-bold transition-colors group"
+              className="relative overflow-hidden inline-flex items-center gap-2 min-h-[44px] md:min-h-[38px] px-4 py-1.5 rounded-full bg-[#10171D] hover:bg-[#DDA15E] border border-[#DDA15E]/45 hover:border-[#DDA15E] text-[#E9B97E] hover:text-[#090D10] font-mono text-[11px] font-bold transition-colors group"
             >
-              <span>{labels.discussSolution}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent translate-x-[-140%] group-hover:translate-x-[420%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-420%] transition-transform duration-700 ease-out"
+              />
+              <span className="relative z-10">{labels.discussSolution}</span>
+              <ArrowUpRight className="relative z-10 w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
             </Link>
           </div>
         </div>

@@ -7,17 +7,14 @@ import { m, MotionValue, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Calendar,
-  Cpu,
-  Database,
   ExternalLink,
   Eye,
   Globe,
-  Layers,
   Monitor,
-  Server,
   Smartphone,
 } from "lucide-react";
 import { PlatformDiscipline, ProjectModel } from "@/data/portfolioData";
+import { ProjectVisualStage } from "@/components/shared/ProjectVisualStage";
 import { LUXURY_EASE } from "@/components/motion/SectionChoreography";
 
 const PLATFORM_META: Record<
@@ -72,7 +69,7 @@ function interiorMotionProps(slot: number, reduced: boolean) {
   };
 }
 
-/** Clean visual frame: real screenshot when available, or uncluttered dark product showcase. */
+/** Clean visual frame: real screenshot when available, or bespoke shipped-UI stage via ProjectVisualStage. */
 function FolderVisualFrame({
   project,
   isAr,
@@ -113,88 +110,27 @@ function FolderVisualFrame({
     );
   }
 
-  const iconById: Record<string, React.ElementType> = {
-    mot7km: Server,
-    studysync: Cpu,
-    "client-portfolio-admin": Globe,
-    "donors-management": Database,
-    "student-info-system": Monitor,
-    "portfolio-web": Globe,
-  };
-  const Icon = iconById[project.id] ?? Layers;
-
-  const shortHeadline = isAr
-    ? (project.nameAr ?? project.name).split("—")[0].trim()
-    : project.name.split("—")[0].trim();
-
-  const subtitleStrip =
-    project.id === "mot7km"
-      ? "FLUTTER POS · .NET CORE · SIGNALR"
-      : project.id === "studysync"
-      ? "OFFLINE FLUTTER · CHROMADB ONNX · BM25"
-      : project.id === "client-portfolio-admin"
-      ? "NEXT.JS 16 · SUPABASE AUTH & RLS · ADMIN CMS"
-      : project.id === "donors-management"
-      ? "ANDROID · WINDOWS DESKTOP · C# API"
-      : project.id === "student-info-system"
-      ? "FLUTTER WINDOWS · MVVM · 500+ RECORDS"
-      : "NEXT.JS 16 · TYPESCRIPT · RTL / LTR";
+  const displayName = isAr ? project.nameAr ?? project.name : project.name;
+  const displayStatus = isAr
+    ? project.statusBadgeAr ?? project.statusBadge
+    : project.statusBadge;
 
   return (
-    <div className="relative min-h-[235px] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#0F1820] via-[#090E13] to-[#06090C] p-4 sm:p-5 flex flex-col justify-between shadow-2xl">
-      {/* Subtle Petrol-Gold Backlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -end-12 w-48 h-48 rounded-full opacity-35 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(42,111,125,0.6) 0%, rgba(221,161,94,0.28) 55%, transparent 80%)",
-        }}
-      />
-
-      {/* Minimal Floating Product Window Mockup */}
+    <div className="relative min-h-[250px] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/12 bg-[#070B0E] shadow-2xl">
       <m.div
         style={parallaxStyle}
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
         transition={{ duration: reducedMotion ? 0.15 : 0.42, ease: LUXURY_EASE }}
-        className="relative z-10 flex-1 rounded-xl border border-[#DDA15E]/20 bg-[#0A1015]/95 p-4 flex flex-col justify-between shadow-inner"
+        className="w-full h-full [&>div]:!h-full [&>div]:!min-h-0"
       >
-        <div className="flex items-center justify-between gap-2" dir="ltr">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2 h-2 rounded-full bg-white/15" />
-            <span className="w-2 h-2 rounded-full bg-white/15" />
-            <span className="w-2 h-2 rounded-full bg-[#DDA15E]" />
-          </div>
-          <span className="font-mono text-[9.5px] text-[#98A8B3]">
-            {project.statusBadge || "Production"}
-          </span>
-        </div>
-
-        <div className="my-auto py-3 text-center space-y-2">
-          <div className="mx-auto w-11 h-11 rounded-2xl bg-[#10171D] border border-[#DDA15E]/35 flex items-center justify-center text-[#DDA15E] shadow-lg">
-            <Icon className="w-5 h-5" />
-          </div>
-          <div className="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
-            {shortHeadline}
-          </div>
-          <div
-            dir="ltr"
-            className="font-mono text-[9.5px] tracking-[0.14em] text-[#2A6F7D] font-semibold"
-          >
-            {subtitleStrip}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.06] font-mono text-[9.5px] text-gray-400">
-          <span className="inline-flex items-center gap-1.5 text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span>Clean Architecture</span>
-          </span>
-          <span dir="ltr" className="text-[#E9B97E]">
-            {project.timeline || "2025 – 2026"}
-          </span>
-        </div>
+        <ProjectVisualStage
+          project={project}
+          displayName={displayName}
+          displayStatus={displayStatus}
+          isAr={isAr}
+          variant="spotlight"
+        />
       </m.div>
     </div>
   );
@@ -342,10 +278,14 @@ export const FolderProjectCard = ({
           >
             <Link
               href={`/project/${project.id}`}
-              className="inline-flex items-center gap-2.5 min-h-[44px] ps-4 pe-1.5 py-1.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-all shadow-lg shadow-[#DDA15E]/15 group"
+              className="relative overflow-hidden inline-flex items-center gap-2.5 min-h-[44px] ps-4 pe-1.5 py-1.5 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-all shadow-lg shadow-[#DDA15E]/20 group"
             >
-              <span>{labels.viewCaseStudy}</span>
-              <span className="w-7 h-7 rounded-full bg-[#090D10] text-[#DDA15E] flex items-center justify-center transition-transform group-hover:scale-105">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent translate-x-[-140%] group-hover:translate-x-[420%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-420%] transition-transform duration-700 ease-out"
+              />
+              <span className="relative z-10">{labels.viewCaseStudy}</span>
+              <span className="relative z-10 w-7 h-7 rounded-full bg-[#090D10] text-[#DDA15E] flex items-center justify-center transition-transform group-hover:scale-105">
                 <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
               </span>
             </Link>

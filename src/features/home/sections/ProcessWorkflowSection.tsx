@@ -2,7 +2,15 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { m, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import {
+  m,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -117,13 +125,23 @@ function HorizontalSlabCard({
           style={{ clipPath: chamferClip }}
           className="relative h-full bg-[#10171D]/95 p-5 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden"
         >
-          {/* Top Accent Spec Rule */}
+          {/* Top Accent Spec Rule & Active Studio Key-Light Pool */}
           <span
             aria-hidden="true"
             className={`pointer-events-none absolute top-0 start-0 h-[2px] w-2/5 bg-gradient-to-r rtl:bg-gradient-to-l from-[#DDA15E] via-[#2A6F7D] to-transparent transition-opacity duration-300 ${
               isCurrent ? "opacity-100" : "opacity-45"
             }`}
           />
+          {isCurrent && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-12 -end-10 w-44 h-44 rounded-full opacity-75"
+              style={{
+                background:
+                  "radial-gradient(circle closest-side at 50% 50%, rgba(221,161,94,0.18) 0%, rgba(42,111,125,0.10) 55%, transparent 100%)",
+              }}
+            />
+          )}
 
           {/* Ghosted Oversized Step Numeral */}
           <span
@@ -204,6 +222,7 @@ export const ProcessWorkflowSection = () => {
   const isAr = locale === "ar";
   const { isDesktop } = useViewport();
   const useRunway = useStickyRunwayEnabled();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
 
@@ -317,6 +336,12 @@ export const ProcessWorkflowSection = () => {
     offset: ["start start", "end end"],
   });
 
+  const watermarkX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion || !runwayActive ? [0, 0] : isAr ? [-44, 44] : [44, -44]
+  );
+
   // Unlock phases sequentially across [0 -> 0.80], holding [0.80 -> 1.00] before releasing downward
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!runwayActive) return;
@@ -377,20 +402,38 @@ export const ProcessWorkflowSection = () => {
         <div
           className={
             runwayActive
-              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center"
-              : "flex flex-col justify-center"
+              ? "lg:sticky lg:top-20 lg:min-h-[calc(100svh-5rem)] lg:py-6 flex flex-col justify-center overflow-hidden"
+              : "relative flex flex-col justify-center overflow-hidden"
           }
         >
-          <div className="shell-container">
+          {/* Ambient Drifting Studio Watermark & Key Light Behind Pipeline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+          >
+            <div
+              className="hidden lg:block absolute start-1/2 -translate-x-1/2 bottom-0 w-[620px] h-[280px] opacity-60"
+              style={{
+                background:
+                  "radial-gradient(ellipse closest-side at 50% 60%, rgba(221,161,94,0.14) 0%, rgba(42,111,125,0.12) 55%, transparent 100%)",
+              }}
+            />
+            <m.span
+              style={{ x: watermarkX }}
+              className="hidden xl:block absolute top-10 end-8 font-display font-bold uppercase rtl:normal-case tracking-[0.08em] rtl:tracking-normal text-[clamp(4.5rem,7vw,7.5rem)] leading-none text-white/[0.025] [-webkit-text-stroke:1px_rgba(221,161,94,0.08)]"
+            >
+              {t("pageHero.homeWatermarkProcess")}
+            </m.span>
+          </div>
+
+          <div className="shell-container relative z-10">
             {/* Editorial Section Header + Disclaimer + Phase Jumpers & Skip Button */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
-              <div className="max-w-2xl space-y-2">
-                <EditorialRuleReveal withRule={false}>
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDA15E]/10 border border-[#DDA15E]/20 text-[#DDA15E] text-xs font-mono font-semibold uppercase rtl:normal-case tracking-[0.18em] rtl:tracking-normal">
-                    <span className="text-[#98A8B3] font-mono font-bold">{"// 03"}</span>
-                    <span className="text-white/20">|</span>
-                    <span>{t("workflow.badge")}</span>
-                  </span>
+              <div className="max-w-2xl space-y-2.5">
+                <EditorialRuleReveal>
+                  <span className="text-[#98A8B3] font-bold">{"// 03"}</span>
+                  <span className="text-white/20">|</span>
+                  <span>{t("workflow.badge")}</span>
                 </EditorialRuleReveal>
 
                 <EditorialHeadingReveal>
@@ -437,10 +480,14 @@ export const ProcessWorkflowSection = () => {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-colors shadow-lg shadow-[#DDA15E]/15 group"
+                  className="relative overflow-hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#DDA15E] hover:bg-[#E9B97E] text-[#090D10] font-mono text-xs font-bold transition-colors shadow-lg shadow-[#DDA15E]/20 group"
                 >
-                  <span>{t("workflow.startPhaseCta")}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -start-10 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent translate-x-[-140%] group-hover:translate-x-[420%] rtl:translate-x-[140%] rtl:group-hover:translate-x-[-420%] transition-transform duration-700 ease-out"
+                  />
+                  <span className="relative z-10">{t("workflow.startPhaseCta")}</span>
+                  <ArrowUpRight className="relative z-10 w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                 </Link>
               </div>
             </div>
